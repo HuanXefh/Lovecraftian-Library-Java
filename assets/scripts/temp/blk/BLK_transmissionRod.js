@@ -124,6 +124,18 @@
     };
 
 
+    function comp_drawSelect(b) {
+        if(b.delegee.graphCur != null && b.delegee.graphCur.getSize() > 1) {
+            SLCDrawf.textSelect(b, MDL_bundle.getInfo("lovec", "text-rod-len") + " " + b.delegee.graphCur.getSize(), b.delegee.graphCur.getSize() <= b.block.delegee.maxRodAmt);
+            b.delegee.graphCur.each((ob, vert) => {
+                Tmp.c1.set(GLB_color.accent);
+                Tmp.c1.a = Mathf.absin(4.0, 1.0);
+                Drawf.selected(ob, Tmp.c1);
+            });
+        };
+    };
+
+
     /**
      * @private
      * @param {BTransmissionRod} b
@@ -368,6 +380,11 @@
             .setProp({
                 noSuper: true,
             }),
+
+
+            drawSelect: function() {
+                comp_drawSelect(this);
+            },
 
 
             /**
