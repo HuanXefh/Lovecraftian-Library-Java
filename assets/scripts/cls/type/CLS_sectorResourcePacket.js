@@ -136,8 +136,6 @@
         pn.setScrollingDisabled(true, false);
         pn.setFadeScrollBars(false);
 
-        /** @type {Array<{packet: CLS_sectorResourcePacket, lab: Label}>} */
-        let entries = [];
         /** @type {Array<CLS_sectorResourcePacket>} */
         let lastPackets = null;
 
@@ -177,14 +175,16 @@
             return packets;
         };
 
-        let getTimeText = function(packet) {
-            return Strings.fixed(packet.timeSpent / 60.0, 1) + " / " +
-                Strings.fixed(packet.timeReq / 60.0, 1) + " " + StatUnit.seconds.localized();
+        let getBarText = function(packet) {
+            return Strings.fixed(packet.timeReq / 60.0, 1) + " " + StatUnit.seconds.localized();
         };
 
-        let updateTime = function(entry) {
-            entry.lab.setText(getTimeText(entry.packet));
-            entry.lab.setColor(entry.packet.isCompleted() ? GLB_color.heal : Color.white);
+        let getBarColor = function(packet) {
+            return packet.isCompleted() ? GLB_color.heal : GLB_color.ammo;
+        };
+
+        let getBarFrac = function(packet) {
+            return Mathf.clamp(packet.timeSpent / packet.timeReq, 0.135, 1.0);
         };
 
         let buildItems = function(packet) {
@@ -223,7 +223,6 @@
         };
 
         let buildCard = function(packet) {
-            let lab;
             listTb.table(Styles.grayPanel, card => {
                 card.add(CLS_sectorResourcePacket.getLocalizedSecName(packet.from) + "  ->  " + CLS_sectorResourcePacket.getLocalizedSecName(packet.to))
                 .color(GLB_color.accent)
@@ -240,7 +239,23 @@
                     .color(GLB_color.gray)
                     .padRight(6.0)
                     .top();
-                    lab = st.add("").top().get();
+                    let barBg = Tex.bar.tint(Color.black);
+                    barBg.setLeftWidth(0);
+                    barBg.setRightWidth(0);
+                    barBg.setTopHeight(0);
+                    barBg.setBottomHeight(0);
+                    let barTb = new Table(barBg);
+                    barTb.add(new Bar(
+                        prov(() => getBarText(packet)),
+                        prov(() => getBarColor(packet)),
+                        () => getBarFrac(packet),
+                    ))
+                    .grow()
+                    .pad(2.0);
+                    st.add(barTb)
+                    .width(240.0)
+                    .height(26.0)
+                    .top();
                     st.row();
 
                     let itemsTb = buildItems(packet);
@@ -262,8 +277,6 @@
             .growX()
             .top()
             .uniformX();
-
-            entries.push({packet: packet, lab: lab});
         };
 
         let rebuild = function() {
@@ -288,7 +301,6 @@
             if(!same) {
                 let scrollY = pn.getScrollY();
                 listTb.clearChildren();
-                entries = [];
                 if(packets.length === 0) {
                     listTb.add(MDL_bundle.getInfo("lovec", "nothing").color(Color.gray)).pad(8.0).center();
                 } else {
@@ -301,24 +313,22 @@
                         };
                         i++;
                     };
+                    if(iCap % 2 === 1) {
+                        listTb.add()
+                        .growX()
+                        .uniformX();
+                    };
                 };
                 Core.app.post(() => {
                     pn.setScrollY(scrollY);
                 });
-            };
-
-            i = 0;
-            iCap = entries.iCap();
-            while(i < iCap) {
-                updateTime(entries[i]);
-                i++;
             };
         };
 
         rebuild();
 
         listTb.update(() => {
-            if(GLB_timer.frameFour) {
+            if(GLB_timer.secFive) {
                 rebuild();
             };
         });
