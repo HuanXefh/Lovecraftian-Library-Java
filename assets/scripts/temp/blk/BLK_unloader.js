@@ -96,6 +96,17 @@
         .setMethod({
 
 
+            updateTile: function() {
+                // The vanilla way will cause severe FPS drop
+                if(this.sortItem != null) {
+                    this.super$updateTile();
+                };
+            }
+            .setProp({
+                noSuper: true,
+            }),
+
+
             buildConfiguration: function(tb) {
                 comp_buildConfiguration(this, tb);
             }
