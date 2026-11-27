@@ -159,7 +159,7 @@
         };
 
         // Update furnace efficiency
-        b.delegee.furnEffc = b.cheating() ?
+        b.delegee.furnEffc = b.cheating() || b.self.ex_getHeatTarget() < 0.0001 ?
             1.0 :
             Mathf.clamp(Math.min(
                 Math.pow(b.delegee.tempCur / b.self.ex_getHeatTarget(), 1.5),
@@ -170,7 +170,7 @@
         if(b.delegee.furnEffc < 0.15) {
             b.delegee.furnEffc = 0.0;
         };
-        if(b.delegee.tempExt <= b.delegee.tempFuel && b.delegee.maxHeaterProd <= b.delegee.tempFuel) {
+        if(b.delegee.tempExt <= b.delegee.tempFuel && b.delegee.maxHeaterProd <= b.delegee.tempFuel && b.self.ex_getHeatTarget() >= 0.0001) {
             b.delegee.furnEffc *= b.delegee.fuelEffc;
         };
     };
@@ -219,6 +219,7 @@
      */
     function comp_ex_updateFuelConsumption(b, fuel, pon) {
         b.delegee.fuelEffc = 1.0;
+        if(b.self.ex_getHeatTarget() < 0.0001) return;
         if(fuel instanceof Item) {
             if(b.delegee.fuelPonCur < 1.0 && pon > 0.0 && FRAG_item.consumeItem(b, fuel, 1)) {
                 b.delegee.fuelPonCur += pon;

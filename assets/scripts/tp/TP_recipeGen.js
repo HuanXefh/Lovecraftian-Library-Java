@@ -86,6 +86,7 @@
 
     /**
      * Recipe generator: cooler.
+     * Cools hot materials, or freezes something.
      * @this {CLS_recipeGenerator}
      * @param {RecipeRC} rc
      * @param {RecipeMetaObject} metaObj
@@ -238,7 +239,47 @@
 
 
     /**
+     * Recipe generator: evaporator.
+     * Evaporates fluid to yield the soluble.
+     * @this {CLS_recipeGenerator}
+     * @param {RecipeRC} rc
+     * @param {RecipeMetaObject} metaObj
+     * @return {void}
+     */
+    const evaporator = function(rc, metaObj) {
+        this.setCateg("evaporation");
+        this.handle2Arr(
+            rc,
+            DB_recipe.db["genData"]["heating"]["evaporation"],
+            null,
+            metaObj,
+        );
+        this.handleCtLi(
+            rc,
+            GLB_varGen.tagIntmdsMap.get("rs-sol").filter(liq => liq.delegee.intmdParent != null && SLCDBFileHandler.read("liquid-solvent", liq.delegee.solvent) != null),
+            null,
+            metaObj,
+            (liq, metaObj) => {
+                let liqSolv = SLCDBFileHandler.read("liquid-solvent", liq.delegee.solvent);
+                let liqSolvGas = SLCDBFileHandler.read("liquid-solvent-gas", liq.delegee.solvent, null);
+                return {
+                    tag: liqSolv.name,
+                    tempReq: MDL_flow.getBoilPon(liqSolv),
+                    liqI: liq,
+                    itemO: liq.delegee.intmdParent,
+                    liqO: liqSolvGas,
+                };
+            },
+            liq => liq.name,
+        );
+    };
+    newRecipeGenerator("lovec", "evaporator", evaporator);
+    exports.evaporator = evaporator;
+
+
+    /**
      * Recipe generator: filter.
+     * Separates insoluble from a fluid.
      * @this {CLS_recipeGenerator}
      * @param {RecipeRC} rc
      * @param {RecipeMetaObject} metaObj
@@ -342,8 +383,8 @@
                 let liqSolv = SLCDBFileHandler.read("liquid-solvent", liq.delegee.solvent);
                 return {
                     tag: liqSolv.name,
-                    liqI: liqSolv,
                     itemI: liq.delegee.intmdParent,
+                    liqI: liqSolv,
                     liqO: liq,
                 };
             },
@@ -509,7 +550,7 @@
 
     /**
      * Recipe generator: roasting furnace.
-     * Converts items to their roasted form.
+     * Converts items into their roasted form.
      * @this {CLS_recipeGenerator}
      * @param {RecipeRC} rc
      * @param {RecipeMetaObject} metaObj

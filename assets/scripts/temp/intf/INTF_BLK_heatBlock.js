@@ -190,7 +190,9 @@
 
         // Update heat state
         if(GLB_timer.secQuarter) {
-            b.delegee.heatBlkHeatFrac = Mathf.clamp(b.delegee.tempCur / Math.max(b.self.ex_getHeatTarget(), 100.0));
+            b.delegee.heatBlkHeatFrac = b.self.ex_getHeatTarget() < 0.0001 ?
+                1.0 :
+                Mathf.clamp(b.delegee.tempCur / Math.max(b.self.ex_getHeatTarget(), 100.0));
             b.delegee.heatSupplied = b.self.ex_calcHeatSupplied();
         };
 

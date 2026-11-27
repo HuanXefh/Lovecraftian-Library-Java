@@ -49,6 +49,9 @@
         this.addReader("liquid-solvent", (obj, solvent, def) => {
             return tryVal(findContent(tryVal(obj[solvent], null)), def);
         });
+        this.addReader("liquid-solvent-gas", (obj, solvent, def) => {
+            return tryVal(findContent(tryVal(obj[solvent], null)), def);
+        });
 
 
     });

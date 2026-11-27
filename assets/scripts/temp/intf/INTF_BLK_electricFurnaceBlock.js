@@ -83,10 +83,12 @@
         if(DEBUG.skipFurnUpdate) return;
 
         // Update furnace efficiency
-        b.delegee.furnEffc = Mathf.clamp(Math.min(
-            Math.pow(b.delegee.tempCur / b.self.ex_getHeatTarget(), 1.5),
-            !isFinite(b.self.ex_getHeatAllowed()) ? Infinity : (b.self.ex_getHeatAllowed() - 2.0 * b.delegee.tempCur) / b.self.ex_getHeatAllowed() + 2.0,
-        ));
+        b.delegee.furnEffc = b.self.ex_getHeatTarget() < 0.0001 ?
+            1.0 :
+            Mathf.clamp(Math.min(
+                Math.pow(b.delegee.tempCur / b.self.ex_getHeatTarget(), 1.5),
+                !isFinite(b.self.ex_getHeatAllowed()) ? Infinity : (b.self.ex_getHeatAllowed() - 2.0 * b.delegee.tempCur) / b.self.ex_getHeatAllowed() + 2.0,
+            ));
         if(b.delegee.furnEffc < 0.15) {
             b.delegee.furnEffc = 0.0;
         };

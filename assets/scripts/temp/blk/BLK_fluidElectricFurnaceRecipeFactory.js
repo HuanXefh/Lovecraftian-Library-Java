@@ -9,17 +9,17 @@
 
 
     /**
-     * @typedef {TemplateInstance<GenericCrafter, BLK_chemicalReactor>} BLKChemicalReactor
+     * @typedef {TemplateInstance<GenericCrafter, BLK_fluidFurnaceRecipeFactory>} BLKFluidFurnaceRecipeFactory
      */
 
 
     /**
-     * @typedef {TemplateInstance<GenericCrafter.GenericCrafterBuild, B_chemicalReactor>} BChemicalReactor
-     * @prop {BLKChemicalReactor} block
+     * @typedef {TemplateInstance<GenericCrafter.GenericCrafterBuild, B_fluidFurnaceRecipeFactory>} BFluidFurnaceRecipeFactory
+     * @prop {BLKFluidFurnaceRecipeFactory} block
      */
 
 
-    const PARENT = require("lovec/temp/blk/BLK_furnaceRecipeFactory");
+    const PARENT = require("lovec/temp/blk/BLK_electricFurnaceRecipeFactory");
     const INTF_BLK_corrosionAcceptor = require("lovec/temp/intf/INTF_BLK_corrosionAcceptor");
     const INTF_BLK_fluidHeatAcceptor = require("lovec/temp/intf/INTF_BLK_fluidHeatAcceptor");
 
@@ -38,14 +38,14 @@
 
 
         /**
-         * Essentially an externally heated furnace with fluid block mechanics.
-         * @class BLK_chemicalReactor
-         * @extends BLK_furnaceRecipeFactory
+         * {@link BLK_electricFurnaceRecipeFactory} with fluid block mechanics.
+         * @class BLK_fluidElectricFurnaceRecipeFactory
+         * @extends BLK_electricFurnaceRecipeFactory
          * @extends INTF_BLK_corrosionAcceptor
          * @extends INTF_BLK_fluidHeatAcceptor
          */
         newClass()
-        .extendClass(PARENT[0], "BLK_chemicalReactor")
+        .extendClass(PARENT[0], "BLK_fluidElectricFurnaceRecipeFactory")
         .implement(INTF_BLK_corrosionAcceptor[0])
         .implement(INTF_BLK_fluidHeatAcceptor[0])
         .initTemplate()
@@ -54,28 +54,17 @@
         .setParam({
 
 
-            /**
-             * @override
-             * @memberof BLK_chemicalReactor
-             * @instance
-             * @type {number}
-             * @default 0.3
-             */
-            furnHeatA: 0.3,
-
-
             /* <------------------------------ internal ------------------------------> */
 
 
             /**
              * `INTERNAL`
              * <br> `REALIZED`
-             * @override
-             * @memberof BLK_chemicalReactor
+             * @memberof BLK_fluidElectricFurnaceRecipeFactory
              * @instance
              * @type {boolean}
              */
-            noFuelInput: true,
+            corForAllLiqs: true,
 
 
         })
@@ -83,13 +72,13 @@
 
 
         /**
-         * @class B_chemicalReactor
-         * @extends B_furnaceRecipeFactory
+         * @class B_fluidElectricFurnaceRecipeFactory
+         * @extends B_electricFurnaceRecipeFactory
          * @extends INTF_B_corrosionAcceptor
          * @extends INTF_B_fluidHeatAcceptor
          */
         newClass()
-        .extendClass(PARENT[1], "B_chemicalReactor")
+        .extendClass(PARENT[1], "B_fluidElectricFurnaceRecipeFactory")
         .implement(INTF_BLK_corrosionAcceptor[1])
         .implement(INTF_BLK_fluidHeatAcceptor[1])
         .initTemplate()

@@ -45,7 +45,7 @@
      * @returns {String|null}
      */
     const getEleGrp = function(liq_gn) {
-        let liq = MDL_content.getCt(liq_gn, ContentGetModes.RS);
+        let liq = findContent(liq_gn);
         if(liq == null) return null;
         let obj = DB_fluid.db["group"]["elementary"];
         for(let key in obj) {
@@ -79,7 +79,7 @@
      * @returns {String|null}
      */
     const getMatGrp = function(blk_gn) {
-        let blk = MDL_content.getCt(blk_gn, ContentGetModes.BLK);
+        let blk = findContent(blk_gn);
         if(blk == null) return null;
         let obj = DB_block.db["group"]["material"];
         for(let key in obj) {
@@ -113,7 +113,7 @@
      */
     const getFTags = function(liq_gn) {
         let arr0 = [];
-        let liq = MDL_content.getCt(liq_gn, ContentGetModes.RS);
+        let liq = findContent(liq_gn);
         if(liq == null) return arr0;
         Object.eachPair(DB_fluid.db["group"]["fTag"], (key, arr) => {
             if(arr.includes(liq.name)) arr0.push(key);
@@ -150,7 +150,7 @@
      */
     const getDens = function thisFun(liq_gn) {
         let dens = 1.0;
-        let liq = MDL_content.getCt(liq_gn, ContentGetModes.RS);
+        let liq = findContent(liq_gn);
         if(liq == null) return dens;
         dens = SLCDBFileHandler.read("liquid-density", liq);
         if(dens == null) {
@@ -184,7 +184,7 @@
      */
     const getBoilPon = function thisFun(liq_gn) {
         let boilPon = thisFun.defBoilPon;
-        let liq = MDL_content.getCt(liq_gn, ContentGetModes.RS);
+        let liq = findContent(liq_gn);
         if(liq == null) return boilPon;
         if(liq.solvent != null) {
             boilPon = DB_fluid.db["grpParam"]["solventBoil"].read(liq.solvent);
@@ -218,7 +218,7 @@
      */
     const getFHeat = function thisFun(liq_gn) {
         let fHeat = thisFun.defFHeat;
-        let liq = MDL_content.getCt(liq_gn, ContentGetModes.RS);
+        let liq = findContent(liq_gn);
         if(liq == null) return fHeat;
         fHeat = SLCDBFileHandler.read("liquid-fluid-heat", liq, thisFun.defFHeat);
         return fHeat;
@@ -266,7 +266,7 @@
      */
     const getViscWrap = function thisFun(liq_gn) {
         let viscWrap = thisFun.defLiqViscWrap;
-        let liq = MDL_content.getCt(liq_gn, ContentGetModes.RS);
+        let liq = findContent(liq_gn);
         if(liq == null) return viscWrap;
         let visc = SLCDBFileHandler.read("liquid-viscosity", liq);
         if(visc != null) {
@@ -315,7 +315,7 @@
      */
     const getPresRes = function thisFun(blk_gn) {
         let res = thisFun.defRes;
-        let blk = MDL_content.getCt(blk_gn, ContentGetModes.BLK);
+        let blk = findContent(blk_gn);
         if(blk == null) return res;
         res = SLCDBFileHandler.read("block-pressure-resistance", blk);
         if(res == null) {
@@ -343,7 +343,7 @@
      */
     const getVacRes = function thisFun(blk_gn) {
         let res = thisFun.defRes;
-        let blk = MDL_content.getCt(blk_gn, ContentGetModes.BLK);
+        let blk = findContent(blk_gn);
         if(blk == null) return res;
         res = SLCDBFileHandler.read("block-vacuum-resistance", blk);
         if(res == null) {
@@ -388,7 +388,7 @@
      */
     const getCorPow = function thisFun(liq_gn) {
         let corPow = thisFun.defCorPow;
-        let liq = MDL_content.getCt(liq_gn, ContentGetModes.RS);
+        let liq = findContent(liq_gn);
         if(liq == null) return corPow;
         corPow = SLCDBFileHandler.read("liquid-corrosion-power", liq);
         if(corPow == null) {
@@ -417,8 +417,8 @@
     const calcCorMtp = function thisFun(blk_gn, liq_gn) {
         let
             corMtp = thisFun.defCorMtp,
-            blk = MDL_content.getCt(blk_gn, ContentGetModes.BLK),
-            liq = MDL_content.getCt(liq_gn, ContentGetModes.RS);
+            blk = findContent(blk_gn),
+            liq = findContent(liq_gn);
 
         if(blk == null || liq == null) return corMtp;
         let eleGrp = tryJsProp(liq, "eleGrp", null);
@@ -457,7 +457,7 @@
      */
     const getCorRes = function thisFun(blk_gn) {
         let corRes = thisFun.defCorRes;
-        let blk = MDL_content.getCt(blk_gn, ContentGetModes.BLK);
+        let blk = findContent(blk_gn);
         if(blk == null) return corRes;
         corRes = SLCDBFileHandler.read("block-corrosion-resistance", blk);
         if(corRes == null) {
@@ -532,7 +532,7 @@
      */
     const getHeatRes = function thisFun(blk_gn) {
         let heatRes = thisFun.defHeatRes;
-        let blk = MDL_content.getCt(blk_gn, ContentGetModes.BLK);
+        let blk = findContent(blk_gn);
         if(blk == null) return heatRes;
         heatRes = SLCDBFileHandler.read("block-heat-resistance", blk);
         if(heatRes == null) {

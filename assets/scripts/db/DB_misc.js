@@ -15,7 +15,7 @@ const db = {
 
         /**
          * Maps a block/unit name before change to the changed name.
-         * Used when internal name of some block is changed.
+         * Used when internal name of some block/unit is changed.
          * <br> `ROW`: namePrev, nameCur.
          * @type {F2Array<string, string>}
          */
@@ -109,7 +109,8 @@ const db = {
              */
             init: [
 
-                "cable", function(graph) {
+                "cable",
+                function(graph) {
                     graph.graphData.overloadFrac = 0.0;
                     graph.graphData.overloadTimeCur = 0.0;
                     graph.graphData.maxPowProdAllowed = graph.getData(0).self.ex_getMaxPowProdAllowed();
@@ -126,11 +127,13 @@ const db = {
              */
             update: [
 
-                "test", function(graph) {
+                "test",
+                function(graph) {
                     if(GLB_timer.secTwo) print(graph);
                 },
 
-                "cable", function(graph) {
+                "cable",
+                function(graph) {
                     if(GLB_param.UPDATE_DEEP_SUPPRESSED || !isFinite(graph.graphData.maxPowProdAllowed) || graph.getSize() === 0) return;
 
                     let powProd = graph.getData(0).power.graph.getLastPowerProduced() / Time.delta;
@@ -150,7 +153,8 @@ const db = {
                     };
                 },
 
-                "torque-rod", function(graph) {
+                "torque-rod",
+                function(graph) {
                     let rodProg = graph.getData(0).delegee.rodProg;
                     graph.each((ob, vert) => ob.delegee.rodProg = rodProg);
                 },
@@ -255,7 +259,8 @@ const db = {
             base: [
 
 
-                "lovec-setting-recipe-icon", {
+                "lovec-setting-recipe-icon",
+                {
                     rowInd: 0,
                     icon: "lovec-icon-alt",
                     isToggle: true,
@@ -268,7 +273,8 @@ const db = {
                     },
                 },
 
-                "lovec-setting-unit-health", {
+                "lovec-setting-unit-health",
+                {
                     rowInd: 0,
                     icon: "lovec-icon-health",
                     isToggle: true,
@@ -281,7 +287,8 @@ const db = {
                     },
                 },
 
-                "lovec-setting-unit-range", {
+                "lovec-setting-unit-range",
+                {
                     rowInd: 0,
                     icon: "lovec-icon-range",
                     isToggle: true,
@@ -294,7 +301,8 @@ const db = {
                     },
                 },
 
-                "lovec-setting-extra-info", {
+                "lovec-setting-extra-info",
+                {
                     rowInd: 0,
                     icon: "lovec-icon-extra-info",
                     isToggle: true,
@@ -307,7 +315,8 @@ const db = {
                     },
                 },
 
-                "lovec-info-wave-enemies", {
+                "lovec-info-wave-enemies",
+                {
                     rowInd: 0,
                     icon: "units",
                     clickScr: function() {
@@ -315,7 +324,8 @@ const db = {
                     },
                 },
 
-                "lovec-info-info-list", {
+                "lovec-info-info-list",
+                {
                     rowInd: 0,
                     icon: "lovec-icon-info-panel",
                     clickScr: function() {
@@ -323,7 +333,8 @@ const db = {
                     },
                 },
 
-                "lovec-player-detach-camera", {
+                "lovec-player-detach-camera",
+                {
                     rowInd: 1,
                     icon: "lovec-icon-detach-camera",
                     isToggle: true,
@@ -333,7 +344,8 @@ const db = {
                     },
                 },
 
-                "lovec-player-dump-item-to-core", {
+                "lovec-player-dump-item-to-core",
+                {
                     rowInd: 1,
                     icon: "lovec-icon-to-core",
                     clickScr: function() {
@@ -345,7 +357,8 @@ const db = {
                     },
                 },
 
-                "lovec-player-teleport", {
+                "lovec-player-teleport",
+                {
                     rowInd: 2,
                     icon: "lovec-icon-teleport",
                     isToggle: true,
@@ -376,7 +389,8 @@ const db = {
                     },
                 },
 
-                "lovec-player-team-change", {
+                "lovec-player-team-change",
+                {
                     rowInd: 2,
                     icon: "lovec-icon-flag",
                     clickScr: function() {
@@ -388,7 +402,8 @@ const db = {
                     },
                 },
 
-                "lovec-player-cheat-production", {
+                "lovec-player-cheat-production",
+                {
                     rowInd: 2,
                     icon: "lovec-icon-infinity",
                     isToggle: true,
@@ -418,7 +433,8 @@ const db = {
              */
             modded: [
 
-                "lovec-player-take-loot", {
+                "lovec-player-take-loot",
+                {
                     rowInd: 1,
                     icon: "lovec-icon-take-loot",
                     clickScr: function() {
@@ -432,7 +448,8 @@ const db = {
                     },
                 },
 
-                "lovec-player-drop-loot", {
+                "lovec-player-drop-loot",
+                {
                     rowInd: 1,
                     icon: "lovec-icon-drop-loot",
                     clickScr: function() {
@@ -447,7 +464,8 @@ const db = {
                     },
                 },
 
-                "lovec-player-destroy-loot", {
+                "lovec-player-destroy-loot",
+                {
                     rowInd: 1,
                     icon: "lovec-icon-destroy-loot",
                     clickScr: function() {
@@ -482,13 +500,9 @@ const db = {
         tag: [
 
             "no:", (ct, str) => !ct.name.toLowerCase().includes(str) && !Strings.stripColors(ct.localizedName).toLowerCase().includes(str) && (Core.settings.getString("locale") !== "zh_CN" || !LIB_pinyin.fetchPinyin(Strings.stripColors(ct.localizedName)).toLowerCase().includes(str)),
-
             "mod:", (ct, str) => str.equalsAny("none", "vanilla", "mindustry") ? ct.minfo.mod == null : (ct.minfo.mod !== null && ct.minfo.mod.name === str),
-
             "type:", (ct, str) => ct.getContentType().toString() === str,
-
             "hardness:", (ct, str) => ct instanceof Item && ct.hardness == str,
-
             "group:", (ct, str) => db["search"]["group"].read(str, Function.airFalse)(ct),
 
         ],
@@ -684,7 +698,9 @@ mergeDB(db, "DB_misc");
 
 
 Vars.mods.eachEnabled(mod => {
-    if(mod.meta.dependencies.contains("lovec") || mod.meta.softDependencies.contains("lovec")) db["mod"]["lovecMod"].push(mod.name);
+    if(mod.meta.dependencies.contains("lovec") || mod.meta.softDependencies.contains("lovec")) {
+        db["mod"]["lovecMod"].push(mod.name);
+    };
 });
 
 

@@ -259,7 +259,8 @@ const db = {
          */
         tree: [
 
-            "tree", {
+            "tree",
+            {
                 scl: 1.0,
                 mag: 1.0,
                 wob: 1.0,
@@ -269,14 +270,16 @@ const db = {
                 ],
             },
 
-            "bush", {
+            "bush",
+            {
                 scl: 0.5,
                 mag: 1.5,
                 wob: 0.7,
                 attrsF: () => DB_item.db["map"]["attr"]["bush"].readCol(2, 0),
             },
 
-            "fungi", {
+            "fungi",
+            {
                 scl: 3.0,
                 mag: 0.4,
                 wob: 0.3,

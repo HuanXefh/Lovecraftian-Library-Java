@@ -59,23 +59,42 @@
     function comp_updateTile(b) {
         if(b.liquids == null || GLB_param.UPDATE_SUPPRESSED || !GLB_timer.secQuarter) return;
 
-        let
-            liqCur = b.liquids.current(),
-            amt = b.liquids.currentAmount();
+        if(!b.block.delegee.corForAllLiqs) {
+            let
+                liq = b.liquids.current(),
+                amt = b.liquids.currentAmount();
 
-        MDL_flow.updateCorrosion(b, liqCur, amt);
-        if(b.block.delegee.cloggable) {
-            MDL_flow.updateClogging(b, liqCur, amt);
-        };
+            MDL_flow.updateCorrosion(b, liq, amt);
+            if(b.block.delegee.cloggable) {
+                MDL_flow.updateClogging(b, liq, amt);
+            };
 
-        if(
-            !Vars.net.client()
-                && b.block.delegee.matGrp != null
-                && Mathf.chanceDelta(0.1)
-                && !b.block.consumesLiquid(liqCur)
-                && amt > b.block.liquidCapacity * 0.1
-        ) {
-            MDL_reaction.handleReaction("MATERIAL: " + b.block.delegee.matGrp, liqCur, 10.0, b);
+            if(
+                !Vars.net.client()
+                    && b.block.delegee.matGrp != null
+                    && Mathf.chanceDelta(0.1)
+                    && !b.block.consumesLiquid(liq)
+                    && amt > 0.5
+            ) {
+                MDL_reaction.handleReaction("MATERIAL: " + b.block.delegee.matGrp, liq, 10.0, b);
+            };
+        } else {
+            b.liquids.each((liq, amt) => {
+                MDL_flow.updateCorrosion(b, liq, amt);
+                if(b.block.delegee.cloggable) {
+                    MDL_flow.updateClogging(b, liq, amt);
+                };
+
+                if(
+                    !Vars.net.client()
+                        && b.block.delegee.matGrp != null
+                        && Mathf.chanceDelta(0.1)
+                        && !b.block.consumesLiquid(liq)
+                        && amt > 0.5
+                ) {
+                    MDL_reaction.handleReaction("MATERIAL: " + b.block.delegee.matGrp, liq, 10.0, b);
+                };
+            });
         };
     };
 
@@ -125,6 +144,13 @@
                      * @type {boolean}
                      */
                     cloggable: false,
+                    /**
+                     * `INTERNAL`: If true, corrosion is applied with every liquid stored, not only current liquid.
+                     * @memberof INTF_BLK_corrosionAcceptor
+                     * @instance
+                     * @type {boolean}
+                     */
+                    corForAllLiqs: false,
 
 
                 };

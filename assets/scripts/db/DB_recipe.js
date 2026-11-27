@@ -41,49 +41,58 @@ const db = {
 
                 /* <------------------------------ item ------------------------------> */
 
-                ConsumeItemFilter, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeItemFilter,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     Vars.content.items().each(item => {
                         if(blk.itemFilter[item.id]) dictConsItem[item.id].push(blk, 1, mergeObj({icon: MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
                     });
                 },
 
-                ConsumeItems, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeItems,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     cons.items.forEachFast(itemStack => {
                         if(itemStack.amount <= 0) return;
                         dictConsItem[itemStack.item.id].push(blk, itemStack.amount, mergeObj({icon: cons.optional ? "lovec-icon-boost" : MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
                     }, true);
                 },
 
-                ConsumeItemFlammable, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeItemFlammable,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     Vars.content.items().each(item => item.flammability >= cons.minFlammability, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
                 },
 
-                ConsumeItemExplosive, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeItemExplosive,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     Vars.content.items().each(item => item.explosiveness >= cons.minExplosiveness, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
                 },
 
-                ConsumeItemRadioactive, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeItemRadioactive,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     Vars.content.items().each(item => item.radioactivity >= cons.minRadioactivity, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
                 },
 
-                ConsumeItemCharged, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeItemCharged,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     Vars.content.items().each(item => item.charge >= cons.minCharge, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
                 },
 
-                ConsumeItemExplode, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeItemExplode,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     // Do nothing
                 },
 
                 /* <------------------------------ liquid ------------------------------> */
 
-                ConsumeLiquidFilter, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeLiquidFilter,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     Vars.content.liquids().each(liq => {
                         if(cons.amount < 0.0001) return;
                         if(blk.liquidFilter[liq.id]) dictConsFld[liq.id].push(blk, cons.amount, mergeObj({icon: MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
                     });
                 },
 
-                ConsumeLiquid, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeLiquid,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     if(blk instanceof LandingPad) {
                         // Why is it not another consumer class...
                         dictConsFld[blk.consumeLiquid.id].push(blk, blk.consumeLiquidAmount / blk.cooldownTime, {});
@@ -93,35 +102,40 @@ const db = {
                     };
                 },
 
-                ConsumeLiquids, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeLiquids,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     cons.liquids.forEachFast(liqStack => {
                         if(liqStack.amount < 0.0001) return;
                         dictConsFld[liqStack.liquid.id].push(blk, liqStack.amount, mergeObj({icon: cons.optional ? "lovec-icon-boost" : MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
                     }, true);
                 },
 
-                ConsumeCoolant, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeCoolant,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     if(cons.amount < 0.0001) return;
                     Vars.content.liquids().each(liq => liq.coolant && (!liq.gas && cons.allowLiquid || liq.gas && cons.allowGas) && liq.temperature <= cons.maxTemp && liq.flammability < cons.maxFlammability, liq => {
                         dictConsFld[liq.id].push(blk, cons.amount, mergeObj({icon: "lovec-icon-coolant"}, data));
                     });
                 },
 
-                ConsumeLiquidFlammable, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumeLiquidFlammable,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     if(cons.amount < 0.0001) return;
                     Vars.content.liquids().each(liq => liq.flammability >= cons.minFlammability, liq => dictConsFld[liq.id].push(blk, cons.amount, mergeObj(data)));
                 },
 
                 /* <------------------------------ power ------------------------------> */
 
-                ConsumePower, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumePower,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     if(cons.usage < 0.0001 || cons.buffered || blk instanceof PowerVoid) return;
                     MDL_recipeDict.addCustomConsTerm(blk, "power", cons.usage, mergeObj(data));
                 },
 
                 /* <------------------------------ payload ------------------------------> */
 
-                ConsumePayloads, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                ConsumePayloads,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     cons.payloads.each(payStack => {
                         if(payStack.amount <= 0) return;
                         (payStack.item instanceof Block ? dictConsBlk : dictConsUtp)[payStack.item.id].push(blk, payStack.amount, mergeObj({icon: MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
@@ -130,12 +144,14 @@ const db = {
 
                 /* <------------------------------ block ------------------------------> */
 
-                HeatCrafter, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                HeatCrafter,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     if(blk.heatRequirement < 0.0001) return;
                     MDL_recipeDict.addCustomConsTerm(blk, "heat", blk.heatRequirement, mergeObj(data));
                 },
 
-                UnitFactory, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                UnitFactory,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     blk.plans.each(uPlan => {
                         uPlan.requirements.forEachFast(itemStack => {
                             if(itemStack.amount <= 0) return;
@@ -144,7 +160,8 @@ const db = {
                     });
                 },
 
-                UnitAssembler, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                UnitAssembler,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     blk.plans.each(uPlan => {
                         if(uPlan.itemReq != null) uPlan.itemReq.forEachFast(itemStack => {
                             if(itemStack.amount <= 0) return;
@@ -161,7 +178,8 @@ const db = {
                     });
                 },
 
-                Reconstructor, function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                Reconstructor,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     blk.upgrades.each(arr => {
                         dictConsUtp[arr[0].id].push(blk, 1, mergeObj({ct: arr[1]}, data));
                     });
@@ -169,25 +187,29 @@ const db = {
 
                 /* <------------------------------ Carpe Diem (consumer) ------------------------------> */
 
-                fetchClass("carpediem.world.consumers.ConsumeItemsUses", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("carpediem.world.consumers.ConsumeItemsUses", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     cons.items.forEachFast(itemStack => {
                         if(itemStack.amount <= 0) return;
                         dictConsItem[itemStack.item.id].push(blk, itemStack.amount / cons.uses, mergeObj({icon: cons.optional ? "lovec-icon-boost" : MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
                     }, true);
                 },
 
-                fetchClass("carpediem.world.consumers.ConsumePressure", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("carpediem.world.consumers.ConsumePressure", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     if(cons.usage < 0.0001) return;
                     MDL_recipeDict.addCustomConsTerm(blk, "cd-pressure", cons.usage, mergeObj({icon: cons.optional ? "lovec-icon-boost" : null}, data));
                 },
 
                 /* <------------------------------ Carpe Diem ------------------------------> */
 
-                fetchClass("carpediem.world.blocks.storage.LandingPod", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("carpediem.world.blocks.storage.LandingPod", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     db["dict"]["reader"]["consume"].read(fetchClass("carpediem.world.blocks.crafting.RecipeCrafter"), Function.air).apply(this, arguments);
                 },
 
-                fetchClass("carpediem.world.blocks.crafting.RecipeCrafter", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("carpediem.world.blocks.crafting.RecipeCrafter", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     let dictC;
                     blk.recipes.each(rc => {
                         rc.consumes.each(rcI => {
@@ -199,11 +221,13 @@ const db = {
                     });
                 },
 
-                fetchClass("carpediem.world.blocks.payloads.PayloadBurner", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("carpediem.world.blocks.payloads.PayloadBurner", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     dictConsBlk[blk.consumedBlock.id].push(blk, 1, mergeObj(data));
                 },
 
-                fetchClass("carpediem.world.blocks.payloads.FanBlock", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("carpediem.world.blocks.payloads.FanBlock", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     let ProcessableBlock = fetchClass("carpediem.world.blocks.payloads.ProcessableBlock");
                     Vars.content.blocks().each(
                         oblk => oblk instanceof ProcessableBlock,
@@ -213,7 +237,8 @@ const db = {
 
                 /* <------------------------------ MultiCrafter ------------------------------> */
 
-                fetchClass("dev.jojofr.multicrafter.MultiCrafterBlock", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("dev.jojofr.multicrafter.MultiCrafterBlock", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     let i = 0, ordText;
                     blk.recipes.each(rc => {
                         i++;
@@ -247,7 +272,8 @@ const db = {
 
                 /* <------------------------------ New Horizon ------------------------------> */
 
-                fetchClass("newhorizon.expand.block.production.factory.RecipeGenericCrafter", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("newhorizon.expand.block.production.factory.RecipeGenericCrafter", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     let i = 0, ordText;
                     blk.recipes.each(rc => {
                         i++;
@@ -267,7 +293,8 @@ const db = {
                     });
                 },
 
-                fetchClass("newhorizon.expand.block.special.JumpGate", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("newhorizon.expand.block.special.JumpGate", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     let rc;
                     blk.recipeList.each(unitRc => {
                         rc = unitRc.recipe;
@@ -288,7 +315,8 @@ const db = {
 
                 /* <------------------------------ Vanilla Expansion ------------------------------ */
 
-                fetchClass("VanillaExpansion.MultiCrafter", true), function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                fetchClass("VanillaExpansion.MultiCrafter", true),
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     let i = 0, ordText;
                     blk.recipes.each(rc => {
                         i++;
@@ -327,7 +355,8 @@ const db = {
              */
             produce: [
 
-                Drill, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                Drill,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     if(tryJsProp(blk, "shouldDropPay", false)) return;
                     Vars.content.items().each(item => {
                         if(blk.blockedItems != null && blk.blockedItems.contains(item)) return;
@@ -338,7 +367,8 @@ const db = {
                     });
                 },
 
-                BeamDrill, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                BeamDrill,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     if(tryJsProp(blk, "shouldDropPay", false)) return;
                     Vars.content.items().each(item => {
                         if(blk.blockedItems != null && blk.blockedItems.contains(item)) return;
@@ -349,14 +379,16 @@ const db = {
                     });
                 },
 
-                WallCrafter, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                WallCrafter,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     let oblks = Vars.content.blocks().select(oblk => oblk.solid && !(oblk instanceof Floor) && oblk.attributes.get(blk.attribute) > 0.0).toArray();
                     if(oblks.length > 0) {
                         dictProdItem[blk.output.id].push(blk, tryFun(blk.ex_getRcDictOutputScl, blk, 1.0), mergeObj({icon: "lovec-icon-mining", iconCts: oblks}, data));
                     };
                 },
 
-                Pump, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                Pump,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     Vars.content.liquids().each(liq => {
                         let oblks = Vars.content.blocks().select(oblk => oblk instanceof Floor && oblk.liquidDrop === liq).toArray();
                         if(oblks.length > 0) {
@@ -365,38 +397,44 @@ const db = {
                     });
                 },
 
-                SolidPump, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                SolidPump,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     let oblks = Vars.content.blocks().select(oblk => oblk instanceof Floor && oblk.attributes.get(blk.attribute) > 0.0).toArray();
                     if(oblks.length > 0) {
                         dictProdFld[blk.result.id].push(blk, blk.pumpAmount * Math.pow(blk.size, 2) * tryFun(blk.ex_getRcDictOutputScl, blk, 1.0), mergeObj({icon: "lovec-icon-pumping", iconCts: oblks}, data));
                     };
                 },
 
-                PowerGenerator, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                PowerGenerator,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     if(blk.powerProduction < 0.0001) return;
                     MDL_recipeDict.addCustomProdTerm(blk, "power", blk.powerProduction * tryFun(blk.ex_getRcDictPowOutputScl, blk, 1.0), mergeObj(data));
                 },
 
-                ConsumeGenerator, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                ConsumeGenerator,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     db["dict"]["reader"]["produce"].read(PowerGenerator).apply(this, arguments);
                     if(blk.outputLiquid != null) dictProdFld[blk.outputLiquid.liquid.id].push(blk, blk.outputLiquid.amount * tryFun(blk.ex_getRcDictOutputScl, blk, 1.0), mergeObj(data));
                 },
 
-                ThermalGenerator, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                ThermalGenerator,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     if(blk.powerProduction > 0.0) {
                         MDL_recipeDict.addCustomProdTerm(blk, "power", blk.powerProduction / blk.displayEfficiencyScale * tryFun(blk.ex_getRcDictPowOutputScl, blk, 1.0), mergeObj(data));
                     };
                     if(blk.outputLiquid != null) dictProdFld[blk.outputLiquid.liquid.id].push(blk, blk.outputLiquid.amount * Math.pow(blk.size, 2) * tryFun(blk.ex_getRcDictOutputScl, blk, 1.0), mergeObj(data));
                 },
 
-                Separator, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                Separator,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     let totalAmt = blk.results.sum(itemStack => itemStack.amount);
                     blk.results.forEachFast(itemStack => {
                         dictProdItem[itemStack.item.id].push(blk, itemStack.amount / totalAmt, mergeObj(data));
                     }, true);
                 },
 
-                GenericCrafter, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                GenericCrafter,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     let amt;
                     if(blk.outputItems != null) blk.outputItems.forEachFast(itemStack => {
                         amt = itemStack.amount * tryFun(blk.ex_getRcDictOutputScl, blk, 1.0);
@@ -410,33 +448,38 @@ const db = {
                     }, true);
                 },
 
-                HeatProducer, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                HeatProducer,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     db["dict"]["reader"]["produce"].read(GenericCrafter).apply(this, arguments);
                     if(blk.heatOutput > 0.0 && blk.heatOutput < 1000.0) {
                         MDL_recipeDict.addCustomProdTerm(blk, "heat", blk.heatOutput, mergeObj(data));
                     };
                 },
 
-                Constructor, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                Constructor,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     Vars.content.blocks().each(
                         oblk => oblk.synthetic() && !(oblk instanceof CoreBlock) && oblk.size >= blk.minBlockSize && oblk.size <= blk.maxBlockSize && !DB_block.db["class"]["group"]["visibility"]["hidden"].includes(oblk.buildVisibility) && (blk.filter.size === 0 || blk.filter.contains(oblk)),
                         oblk => dictProdBlk[oblk.id].push(blk, tryFun(blk.ex_getRcDictOutputScl, blk, 1.0), mergeObj({hidden: blk.filter.size === 0, time: oblk.buildTime / blk.buildSpeed}, data)),
                     );
                 },
 
-                UnitFactory, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                UnitFactory,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     blk.plans.each(uPlan => {
                         dictProdUtp[uPlan.unit.id].push(blk, tryFun(blk.ex_getRcDictOutputScl, blk, 1.0), mergeObj({time: uPlan.time}, data));
                     });
                 },
 
-                UnitAssembler, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                UnitAssembler,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     blk.plans.each(uPlan => {
                         dictProdUtp[uPlan.unit.id].push(blk, tryFun(blk.ex_getRcDictOutputScl, blk, 1.0), mergeObj({time: uPlan.time}, data));
                     });
                 },
 
-                Reconstructor, function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                Reconstructor,
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     blk.upgrades.each(arr => {
                         dictProdUtp[arr[1].id].push(blk, tryFun(blk.ex_getRcDictOutputScl, blk, 1.0), mergeObj({ct: arr[0]}, data));
                     });
@@ -444,18 +487,21 @@ const db = {
 
                 /* <------------------------------ Carpe Diem ------------------------------> */
 
-                fetchClass("carpediem.world.blocks.storage.LandingPod", true), function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                fetchClass("carpediem.world.blocks.storage.LandingPod", true),
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     db["dict"]["reader"]["produce"].read(fetchClass("carpediem.world.blocks.crafting.RecipeCrafter"), Function.air).apply(this, arguments);
                 },
 
-                fetchClass("carpediem.world.blocks.crafting.PressureCrafter", true), function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                fetchClass("carpediem.world.blocks.crafting.PressureCrafter", true),
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     db["dict"]["reader"]["produce"].read(GenericCrafter).apply(this, arguments);
                     if(blk.pressureProduction) {
                         MDL_recipeDict.addCustomProdTerm(blk, "cd-pressure", blk.pressureProduction, mergeObj(data));
                     };
                 },
 
-                fetchClass("carpediem.world.blocks.crafting.RecipeCrafter", true), function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                fetchClass("carpediem.world.blocks.crafting.RecipeCrafter", true),
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     blk.recipes.each(rc => {
                         rc.outputs.each(rcO => {
                             if(instanceOfAny(rcO, fetchClass("carpediem.world.outputs.OutputItems", true))) {
@@ -473,7 +519,8 @@ const db = {
                     });
                 },
 
-                fetchClass("carpediem.world.blocks.payloads.FanBlock", true), function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                fetchClass("carpediem.world.blocks.payloads.FanBlock", true),
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     let ProcessableBlock = fetchClass("carpediem.world.blocks.payloads.ProcessableBlock");
                     Vars.content.blocks().each(
                         oblk => oblk instanceof ProcessableBlock,
@@ -483,7 +530,8 @@ const db = {
 
                 /* <------------------------------ MultiCrafter ------------------------------> */
 
-                fetchClass("dev.jojofr.multicrafter.MultiCrafterBlock", true), function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                fetchClass("dev.jojofr.multicrafter.MultiCrafterBlock", true),
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     let i = 0, ordText;
                     blk.recipes.each(rc => {
                         i++;
@@ -523,11 +571,13 @@ const db = {
 
                 /* <------------------------------ New Horizon ------------------------------> */
 
-                fetchClass("newhorizon.expand.block.production.factory.MultiBlockCrafter", true), function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                fetchClass("newhorizon.expand.block.production.factory.MultiBlockCrafter", true),
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     db["dict"]["reader"]["produce"].read(GenericCrafter, Function.air)(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp);
                 },
 
-                fetchClass("newhorizon.expand.block.production.factory.RecipeGenericCrafter", true), function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                fetchClass("newhorizon.expand.block.production.factory.RecipeGenericCrafter", true),
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     let i = 0, ordText;
                     blk.recipes.each(rc => {
                         i++;
@@ -547,7 +597,8 @@ const db = {
                     });
                 },
 
-                fetchClass("newhorizon.expand.block.special.JumpGate", true), function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                fetchClass("newhorizon.expand.block.special.JumpGate", true),
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     let rc;
                     blk.recipeList.each(unitRc => {
                         rc = unitRc.recipe;
@@ -570,7 +621,8 @@ const db = {
 
                 /* <------------------------------ Vanilla Expansion ------------------------------ */
 
-                fetchClass("VanillaExpansion.MultiCrafter", true), function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                fetchClass("VanillaExpansion.MultiCrafter", true),
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     let i = 0, ordText;
                     blk.recipes.each(rc => {
                         i++;
@@ -625,11 +677,13 @@ const db = {
                     dictProdItem[Vars.content.item("new-horizon-hard-light").id].push(blk, 1, mergeObj({time: 120.0}, data));
                 },
 
-                "new-horizon-vector-condenser", function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                "new-horizon-vector-condenser",
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     dictProdItem[Vars.content.item("new-horizon-hard-light").id].push(blk, 2, mergeObj({time: 120.0}, data));
                 },
 
-                "new-horizon-photon-panel", function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
+                "new-horizon-photon-panel",
+                function(blk, data, dictProdItem, dictProdFld, dictProdBlk, dictProdUtp) {
                     dictProdItem[Vars.content.item("new-horizon-hard-light").id].push(blk, 1, mergeObj({time: 300.0}, data));
                 },
 
@@ -799,6 +853,17 @@ const db = {
 
 
             /** @type {RecipeRawData2Array} */
+            brickBlock: [],
+
+
+            /**
+             * @type {RecipeRawData2Array}
+             * @lovecAutoRecipe
+             */
+            decortication: [],
+
+
+            /** @type {RecipeRawData2Array} */
             electrode: [],
 
 
@@ -808,17 +873,6 @@ const db = {
 
             /** @type {RecipeRawData2Array} */
             membrane: [],
-
-
-            /** @type {RecipeRawData2Array} */
-            brickBlock: [],
-
-
-            /**
-             * @type {RecipeRawData2Array}
-             * @lovecAutoRecipe
-             */
-            decortication: [],
 
 
         },
@@ -966,6 +1020,13 @@ const db = {
              * @lovecAutoRecipe
              */
             solution: [],
+
+
+            /**
+             * @type {RecipeRawData2Array}
+             * @lovecAutoRecipe
+             */
+            centrifugal: [],
 
 
         },

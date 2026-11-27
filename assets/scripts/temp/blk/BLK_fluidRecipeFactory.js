@@ -51,7 +51,23 @@
         .initTemplate()
         .setParent("GenericCrafter")
         .setTags()
-        .setParam({})
+        .setParam({
+
+
+            /* <------------------------------ internal ------------------------------> */
+
+
+            /**
+             * `INTERNAL`
+             * <br> `REALIZED`
+             * @memberof BLK_fluidRecipeFactory
+             * @instance
+             * @type {boolean}
+             */
+            corForAllLiqs: true,
+
+
+        })
         .setMethod({}),
 
 

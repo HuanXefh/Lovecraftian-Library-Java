@@ -37,7 +37,7 @@ public class LCDrawMixedLiquid extends LCDrawer {
         Tmp.c1.set(Color.clear);
         firstLiq = true;
         b.liquids.each((liq, amt) -> {
-            if(amt > 0.01 && !liq.gas && !SLCScriptUtil.checkCond("isAuxiliaryFluid", SLCScript.wrap(liq))) {
+            if(amt > 0.5 && !liq.gas && !SLCScriptUtil.checkCond("isAuxiliaryFluid", SLCScript.wrap(liq))) {
                 if(firstLiq) {
                     firstLiq = false;
                     Tmp.c1.set(liq.color).a(amt / b.block.liquidCapacity);

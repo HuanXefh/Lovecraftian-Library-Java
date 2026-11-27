@@ -55,6 +55,7 @@
      * @return {number}
      */
     function comp_ex_calcFailP(b) {
+        if(b.self.ex_getHeatTarget() < 0.0001) return 0.0;
         let frac = Mathf.clamp(Math.min(
             Math.pow(b.delegee.tempCur / b.self.ex_getHeatTarget(), 1.5),
             !isFinite(b.self.ex_getHeatAllowed()) ? Infinity : (b.self.ex_getHeatAllowed() - 2.0 * b.delegee.tempCur) / b.self.ex_getHeatAllowed() + 2.0,

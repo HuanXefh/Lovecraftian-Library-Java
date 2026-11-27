@@ -111,7 +111,7 @@
             obj.hardness = SLCDBFileHandler.read("item-hardness", obj.hardness);
         };
         if(typeof obj.tempReq === "string") {
-            obj.tempReq = SLCDBFileHandler.read("item-sintering-temperature", obj.tempReq);
+            obj.tempReq = SLCDBFileHandler.read("item-sintering-temperature", obj.tempReq, SLCDBFileHandler.read("liquid-boiling-point", obj.tempReq, 100.0));
         };
     };
 
