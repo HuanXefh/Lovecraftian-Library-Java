@@ -41,6 +41,7 @@
 
         // Initialize some global objects
         JAVA.init();
+        MDL_draw.init();
     })();
 
 

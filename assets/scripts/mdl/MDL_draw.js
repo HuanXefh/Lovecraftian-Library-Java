@@ -20,6 +20,15 @@
 */
 
 
+    /**
+     * @return {void}
+     */
+    const init = function() {
+        invert.init();
+    };
+    exports.init = init;
+
+
     /* <------------------------------ text ------------------------------> */
 
 
@@ -60,6 +69,62 @@
         font.setUseIntegerPositions(useInt);
     };
     exports.text = text;
+
+
+    /* <------------------------------ shader ------------------------------> */
+
+
+    /**
+     * Handles color inversion.
+     * <br> AI
+     */
+    const invert = {
+
+
+        /** @type {LoadShader} */
+        shader: null,
+        /** @type {Blending} */
+        blend: null,
+        /** @type {Blending|null} */
+        blendPrev: null,
+
+
+        /**
+         * @return {void}
+         */
+        init() {
+            this.shader = fetchShader("shader0reg-invert");
+            this.blend = new Blending(Gl.oneMinusDstColor, Gl.oneMinusSrcColor, Gl.zero, Gl.one);
+        },
+
+
+        /**
+         * @param {C0Function} drawF
+         * @param {number|unset} strength
+         * @return {void}
+         */
+        run(drawF, strength) {
+            if(this.shader == null) return;
+            Draw.draw(Draw.z(), () => {
+                Draw.flush();
+                this.blendPrev = Draw.getBlend();
+                Draw.blend(this.blend);
+                Draw.shader(this.shader);
+                this.shader.bind();
+                this.shader.setUniformf("u_strength", tryVal(strength, 1.0));
+                drawF();
+                Draw.shader();
+                Draw.blend(tryVal(this.blendPrev, Blending.normal));
+                if(this.blendPrev != null) {
+                    this.blendPrev.apply();
+                };
+                Draw.flush();
+            });
+        },
+
+
+    };
+    exports.invert = invert;
 
 
     /* <------------------------------ unit ------------------------------> */

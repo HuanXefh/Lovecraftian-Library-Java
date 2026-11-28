@@ -608,6 +608,38 @@
 
 
     /**
+     * Color inversion effect that covers the entire screen.
+     * @param {number|unset} [lifetime]
+     * @return {void}
+     */
+    const screenColorInv = function thisFun(lifetime) {
+        Tmp.v1.set(MDL_ui.getCenterX(), MDL_ui.getCenterY());
+        Core.camera.unproject(Tmp.v1);
+        showAt(Tmp.v1.x, Tmp.v1.y, thisFun.eff, tryVal(lifetime, 120.0));
+    }
+    .setProp({
+        /**
+         * @memberof screenColorInv
+         * @type {Effect}
+         */
+        eff: (function() {
+            let tmp = new Effect(120.0, eff => {
+                eff.lifetime = eff.rotation;
+                MDL_draw.invert.run(() => {
+                    Tmp.v1.set(MDL_ui.getCenterX(), MDL_ui.getCenterY());
+                    Core.camera.unproject(Tmp.v1);
+                    Fill.rect(Tmp.v1.x, Tmp.v1.y, MDL_ui.getScreenW() * 1.2, MDL_ui.getScreenH() * 1.2);
+                }, eff.fout(Interp.pow2Out));
+            });
+            tmp.layer = 119.99;
+            return tmp;
+        })(),
+    })
+    .setAnno("effect");
+    exports.screenColorInv = screenColorInv;
+
+
+    /**
      * Circle effect usually used as trail.
      * @param {number} x
      * @param {number} y

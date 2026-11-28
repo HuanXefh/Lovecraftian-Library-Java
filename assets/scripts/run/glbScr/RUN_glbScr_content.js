@@ -915,6 +915,26 @@
 
 
         /**
+         * Registers a load shader.
+         * @global
+         * @param {string} fragName
+         * @param {string|unset} [vertName]
+         * @return {void}
+         */
+        newLoadShader = __createNewXxx__(__extraContentData__.shader, 1, function(fragName, vertName) {
+            let shader;
+            try {
+                throwDebugError();
+                shader = new LoadShader(fragName, tryVal(vertName, "default"));
+            } catch(err) {
+                shader = null;
+                warnShaderLoadFail(name, err);
+            };
+            return shader;
+        });
+
+
+        /**
          * Registers a surface shader.
          * @global
          * @param {string} name
