@@ -22,6 +22,7 @@
     const PARENT = CLS_contentTemplate;
     const INTF_BLK_coreEnergyConsumer = require("lovec/temp/intf/INTF_BLK_coreEnergyConsumer");
     const INTF_BLK_pollutionHandler = require("lovec/temp/intf/INTF_BLK_pollutionHandler");
+    const INTF_BLK_tallBuildingHandler = require("lovec/temp/intf/INTF_BLK_tallBuildingHandler");
     const INTF_BLK_buildingRecacheHandler = require("lovec/temp/intf/INTF_BLK_buildingRecacheHandler");
 
 
@@ -300,12 +301,14 @@
          * @extends CLS_contentTemplate
          * @extends INTF_BLK_coreEnergyConsumer
          * @extends INTF_BLK_pollutionHandler
+         * @extends INTF_BLK_tallBuildingHandler
          * @extends INTF_BLK_buildingRecacheHandler
          */
         newClass()
         .extendClass(PARENT, "BLK_baseBlock")
         .implement(INTF_BLK_coreEnergyConsumer[0])
         .implement(INTF_BLK_pollutionHandler[0])
+        .implement(INTF_BLK_tallBuildingHandler[0])
         .implement(INTF_BLK_buildingRecacheHandler[0])
         .initTemplate()
         .setParent(null)
@@ -631,12 +634,14 @@
          * @extends CLS_contentTemplate
          * @extends INTF_B_coreEnergyConsumer
          * @extends INTF_B_pollutionHandler
+         * @extends INTF_B_tallBuildingHandler
          * @extends INTF_B_buildingRecacheHandler
          */
         newClass()
         .extendClass(PARENT, "B_baseBlock")
         .implement(INTF_BLK_coreEnergyConsumer[1])
         .implement(INTF_BLK_pollutionHandler[1])
+        .implement(INTF_BLK_tallBuildingHandler[1])
         .implement(INTF_BLK_buildingRecacheHandler[1])
         .initTemplate()
         .setParent(null)

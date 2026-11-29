@@ -535,7 +535,7 @@
             }
             .setProp({
                 skipCondition: function(obj) {
-                    return this.typeData != null && this.typeData.delegee.noFuelInput;
+                    return obj.typeData != null && (obj.typeData.delegee.noFuelInput || obj.typeData.delegee.isTallItemBuilding);
                 },
                 mergeMode: function(valPrev, val) {
                     return this.block.delegee.andOperForFuelAccept ?
@@ -550,7 +550,7 @@
             }
             .setProp({
                 skipCondition: function(obj) {
-                    return this.typeData != null && this.typeData.delegee.noFuelInput;
+                    return obj.typeData != null && (obj.typeData.delegee.noFuelInput || obj.typeData.delegee.isTallLiqBuilding);
                 },
                 mergeMode: function(valPrev, val) {
                     return this.block.delegee.andOperForFuelAccept ?
