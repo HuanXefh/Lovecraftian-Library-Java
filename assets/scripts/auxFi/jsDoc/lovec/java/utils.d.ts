@@ -1,3 +1,6 @@
+import {LootUnit} from "../content";
+
+
 /** lovec.utils.SLCAirObjects */
 declare class SLCAirObjects {
     static readonly seq: Seq<Object>;

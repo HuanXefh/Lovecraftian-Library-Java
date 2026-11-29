@@ -157,7 +157,7 @@ declare class Puddle implements Pool.Poolable, Drawc, Entityc, IndexableEntity__
     floorOn(): Block
     buildOn(): Building|null
 
-    getFlamability(): number
+    getFlammability(): number
 
     isAdded(): boolean
     isLocal(): boolean

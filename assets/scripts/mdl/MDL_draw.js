@@ -39,8 +39,8 @@
      * @param {number} y
      * @param {string|unset} [str]
      * @param {Font|unset} [font]
-     * @param {sizeScl|unset} [sizeScl]
-     * @param {Color|unset} [Color]
+     * @param {number|unset} [sizeScl]
+     * @param {Color|unset} [color]
      * @param {number|unset} [align]
      * @param {number|unset} [offX]
      * @param {number|unset} [offY]

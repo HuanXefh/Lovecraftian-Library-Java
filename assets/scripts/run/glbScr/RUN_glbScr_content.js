@@ -524,10 +524,8 @@
                     if(ct == null && !isNullable) throw new SLCError.FetchUnregisteredContentError(name);
                     return ct;
                 };
-
-            default :
-                throw new Error("Unknown content mode: " + mode);
         };
+        throw new Error("Unknown content mode: " + mode);
     };
     __createFetchXxx__.fetchExtendInd = -1;
 
@@ -793,10 +791,8 @@
                     if(cont.includes(name)) return;
                     cont.push(name, argGetter);
                 });
-
-            default :
-                throw new Error("Unknown content mode: " + mode);
         };
+        throw new Error("Unknown content mode: " + mode);
     };
     /**
      * @param {number} phaseMode

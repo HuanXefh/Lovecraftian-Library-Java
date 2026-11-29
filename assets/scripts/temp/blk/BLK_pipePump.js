@@ -124,7 +124,7 @@
 
 
         /**
-         * An Nx1 pressure pump that should be placed between pipes.
+         * Nx1 pressure pump that should be placed between pipes.
          * @class BLK_pipePump
          * @extends BLK_pressurePump
          */

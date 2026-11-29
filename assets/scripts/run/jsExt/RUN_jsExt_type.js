@@ -22,6 +22,7 @@
      * @return {java.lang.Integer}
      */
     Number.prototype.toInt = function() {
+        // noinspection JSValidateTypes
         return new java.lang.Integer(this);
     };
 
@@ -31,6 +32,7 @@
      * @return {java.lang.Byte}
      */
     Number.prototype.toByte = function() {
+        // noinspection JSValidateTypes
         return new java.lang.Byte(this);
     };
 
@@ -40,6 +42,7 @@
      * @return {java.lang.Short}
      */
     Number.prototype.toShort = function() {
+        // noinspection JSValidateTypes
         return new java.lang.Short(this);
     };
 
@@ -49,6 +52,7 @@
      * @return {java.lang.Long}
      */
     Number.prototype.toLong = function() {
+        // noinspection JSValidateTypes
         return new java.lang.Long(this);
     };
 
@@ -58,6 +62,7 @@
      * @return {java.lang.Float}
      */
     Number.prototype.toF = function() {
+        // noinspection JSValidateTypes
         return new java.lang.Float(this);
     };
 
@@ -67,6 +72,7 @@
      * @return {java.lang.Double}
      */
     Number.prototype.toDouble = function() {
+        // noinspection JSValidateTypes
         return new java.lang.Double(this);
     };
 
@@ -95,6 +101,7 @@
      * @return {java.lang.String}
      */
     String.prototype.toJavaStr = function() {
+        // noinspection JSValidateTypes
         return new java.lang.String(this);
     };
 

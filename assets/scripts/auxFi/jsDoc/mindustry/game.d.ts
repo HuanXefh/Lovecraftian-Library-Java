@@ -29,7 +29,7 @@ declare class Difficulty {
     static readonly hard: Difficulty;
     static readonly eradication: Difficulty;
 
-    name: string
+    name: string;
     enemyHealthMultiplier: number;
     enemySpawnMultiplier: number;
     waveTimeMultiplier: number;

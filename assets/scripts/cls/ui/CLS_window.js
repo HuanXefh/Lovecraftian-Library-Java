@@ -219,7 +219,7 @@
 
 
     /**
-     * Sets actions for the this window when added to scene.
+     * Sets actions for this window when added to scene.
      * @param {Array<Action>|unset} [acts]
      * @return {this}
      */

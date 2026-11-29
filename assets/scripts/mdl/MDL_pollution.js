@@ -253,7 +253,7 @@
         if(GLB_param.MODDED) {
             if(!Vars.state.isGame()) {
                 dynaPol = 0.0;
-                glbPol = 0.0;
+                glbPolMeanArr.clear();
             } else {
                 if(GLB_timer.sec) {
                     dynaPol *= 0.984;

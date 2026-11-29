@@ -289,7 +289,7 @@
 
 
             /**
-             * Updates graph structure, removes expired vertrices.
+             * Updates graph structure, removes expired vertices.
              * @memberof INTF_B_graphBlock
              * @instance
              * @func

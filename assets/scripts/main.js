@@ -487,7 +487,7 @@
             PlanetDialog.debugSelect = true;
             PlanetDialog.debugShowNumbers = true;
 
-            // Completely brocken in v9
+            // Completely broken in v9
             /*[
                 Vars.content.items(),
                 Vars.content.liquids(),

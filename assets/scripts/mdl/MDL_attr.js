@@ -265,6 +265,7 @@
                 tmpVal = val;
             };
         }, true);
+        // noinspection JSValidateTypes
         return MDL_content.getCt(tmpNameRs, ContentGetModes.RS);
     };
     exports.getDynaAttrRs = getDynaAttrRs;

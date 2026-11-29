@@ -34,7 +34,7 @@
      */
     exports.deprecated = new CLS_annotation("deprecated", function(nameFun) {
         console.warn(
-            "[LOVEC] A method called (${1}) has been ${2} and will be removed in future updates!".format(nameFun.color(GLB_color.accent), "deprecated".color(GLB_color.remove())),
+            "[LOVEC] A method called (${1}) has been ${2} and will be removed in future updates!".format(nameFun.color(GLB_color.accent), "deprecated".color(GLB_color.remove)),
         );
     });
 

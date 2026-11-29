@@ -76,6 +76,7 @@
         // A special tag, just in case
         obj.isFromJson = true;
 
+        // noinspection JSValidateTypes
         return {rc: obj};
     };
 
@@ -188,6 +189,7 @@
      * @return {Array<string>}
      */
     const getRcHeaders = function(rcMdl) {
+        // noinspection JSValidateTypes
         return getRcLi(rcMdl).readCol(2, 0);
     };
     exports.getRcHeaders = getRcHeaders;
@@ -854,7 +856,7 @@
 
 
     /**
-     * Gets multiplier on final attrbute boost.
+     * Gets multiplier on final attribute boost.
      * @param {RecipeModule} rcMdl
      * @param {string} rcHeader
      * @return {number}

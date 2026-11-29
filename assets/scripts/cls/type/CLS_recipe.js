@@ -665,6 +665,7 @@
             Time.runTask(70.0, () => {
                 this.icon = MDL_recipe.makeIcon(this.rcMdl, this.rcHeader);
                 this.lockedIcon = this.icon.tint(Color.darkGray);
+                // noinspection JSValidateTypes
                 this.altIcon = new LCStackDrawable(
                     [new TextureRegionDrawable(this.owner.uiIcon), MDL_recipe.makeIcon(this.rcMdl, this.rcHeader)].toSeq(),
                     [new Vec2(0.0, 0.0), new Vec2(12.0, 12.0)].toSeq(),

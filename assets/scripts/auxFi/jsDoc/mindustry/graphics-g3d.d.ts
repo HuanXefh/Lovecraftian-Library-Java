@@ -58,7 +58,7 @@ declare class MeshBuilder {
 declare class PlanetParams {
     camPos: Vec3;
     otherCamPos: Vec3|null;
-    oterhCamAlpha: number;
+    otherCamAlpha: number;
     camUp: Vec3;
     camDir: Vec3;
     planet: Planet;

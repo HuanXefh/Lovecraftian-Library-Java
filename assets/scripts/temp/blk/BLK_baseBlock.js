@@ -276,6 +276,8 @@
      * @return {void}
      */
     function comp_control(b, sensor, param1, param2, param3, param4) {
+        // noinspection JSValidateTypes
+        /** @type {LogicControlFunction|null} */
         let scr = b.block.delegee.logicSensorControlMap.get(sensor);
         if(scr != null) {
             scr(b, param1, param2, param3, param4);

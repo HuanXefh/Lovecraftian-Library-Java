@@ -43,7 +43,7 @@ declare class ContentLoader {
 }
 
 
-/** mindustry.cpre.GameState */
+/** mindustry.core.GameState */
 declare class GameState {
     /** @deprecated Added in v9. */
     time: number;

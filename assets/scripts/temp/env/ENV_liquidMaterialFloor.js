@@ -212,7 +212,7 @@
          */
         defStaDur: 40.0,
         /**
-         * `INTERNAL`: Extra multipler on status duration for deep liquid floor.
+         * `INTERNAL`: Extra multiplier on status duration for deep liquid floor.
          * @memberof ENV_liquidMaterialFloor
          * @instance
          * @type {number}

@@ -247,7 +247,7 @@
             if(ob.block instanceof MultiBlockLinkBlock) {
                 ob = ob.linkedBuild;
             };
-            if(ob != null && ob.ex_getHeatProd != null || MDL_recipeDict.getProdAmt(GLB_varGen.auxHeat, ob.block) > 0.0) {
+            if(ob != null && (ob.ex_getHeatProd != null || MDL_recipeDict.getProdAmt(GLB_varGen.auxHeat, ob.block) > 0.0)) {
                 b.delegee.heatFetchTargets.push(ob, MDL_pos.calcSideFrac(ob, b));
             };
         });

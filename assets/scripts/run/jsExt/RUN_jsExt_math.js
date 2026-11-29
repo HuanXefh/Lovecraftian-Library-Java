@@ -55,7 +55,7 @@
 
 
     /**
-     * Let `p` be chance to occur, this number (floored) be amount of attempts, this method returns how many times something occurs (random result).
+     * Let `p` be chance to occur, this number (floored) be the amount of attempts, this method returns how many times something occurs (random result).
      * @param {number} p
      * @return {number}
      */

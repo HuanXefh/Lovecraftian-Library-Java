@@ -213,7 +213,7 @@
 
     /**
      * Recipe generator: electrolyzer.
-     * Electrolyzes fluid.
+     * Performs electrolysis on fluids.
      * @this {CLS_recipeGenerator}
      * @param {RecipeRC} rc
      * @param {RecipeMetaObject} metaObj

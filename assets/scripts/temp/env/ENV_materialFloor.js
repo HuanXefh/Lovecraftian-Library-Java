@@ -154,21 +154,21 @@
          */
         defStaDur: 40.0,
         /**
-         * `INTERNAL`: Defalt walk sound volume.
+         * `INTERNAL`: Default walk sound volume.
          * @memberof ENV_materialFloor
          * @instance
          * @type {number}
          */
         defStepVol: 0.25,
         /**
-         * `INTERNAL`: Defalt walk sound min pitch.
+         * `INTERNAL`: Default walk sound min pitch.
          * @memberof ENV_materialFloor
          * @instance
          * @type {number}
          */
         defStepPitchMin: 0.8,
         /**
-         * `INTERNAL`: Defalt walk sound max pitch.
+         * `INTERNAL`: Default walk sound max pitch.
          * @memberof ENV_materialFloor
          * @instance
          * @type {number}

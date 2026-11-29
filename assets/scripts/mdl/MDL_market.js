@@ -76,12 +76,12 @@
     .setProp({
         /**
          * @memberof setBitAmt
-         * @type {F2Array<string, string>>}
+         * @type {F2Array<string, string>}
          */
         tmpArr1: [],
         /**
          * @memberof setBitAmt
-         * @type {F2Array<string, number>>}
+         * @type {F2Array<string, number>}
          */
         tmpArr2: [],
     })

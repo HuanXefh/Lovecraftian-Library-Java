@@ -110,6 +110,7 @@
      * @return {JSONConfigString}
      */
     packConfig = function(obj) {
+        // noinspection JSValidateTypes
         return "CONFIG: " + toJsonSafe(obj);
     };
 

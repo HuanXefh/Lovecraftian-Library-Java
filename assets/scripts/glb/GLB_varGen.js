@@ -168,6 +168,7 @@
         exports.allRss = module.exports.allItems.concat(module.exports.allFlds);
 
 
+        // noinspection JSValidateTypes
         /**
          * Items in the sand group, see {@link DB_item.db.group.sand}.
          * @type {Array<Item>}

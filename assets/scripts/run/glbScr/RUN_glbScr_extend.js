@@ -227,6 +227,7 @@
             obj.tempTarget = tryVal(nameCt, null);
             obj.typeData = tryVal(typeData, null);
         };
+        // noinspection JSValidateTypes
         return obj;
     };
     /**
