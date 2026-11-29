@@ -261,6 +261,24 @@
 
 
             /**
+             * @override
+             * @memberof B_furnaceRecipeFactory
+             * @instance
+             * @func
+             * @param {string} str
+             * @return {boolean}
+             */
+            ex_checkRecipeConfigStr: function(str) {
+                return !str.startsWith("FUEL: ");
+            }
+            .setProp({
+                noSuper: true,
+                boolMode: "and",
+                argLen: 1,
+            }),
+
+
+            /**
              * `REALIZED`
              * @override
              * @memberof B_furnaceRecipeFactory
@@ -269,7 +287,7 @@
              * @param {string} str
              * @return {void}
              */
-            ex_handleConfigStrDef: function thisFun(str) {
+            ex_handleConfigStrDef: function(str) {
                 if(str.startsWith("FUEL: ")) {
                     this.delegee.fuelSel = MDL_content.getCt(str.replace("FUEL: ", ""), ContentGetModes.RS);
                 };

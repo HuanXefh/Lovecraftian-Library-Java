@@ -28,7 +28,9 @@
      * @return {void}
      */
     function comp_init(blk) {
-        blk.delegee.selectionQueue.pushAll(blk.self.ex_findSelectionTargets());
+        MDL_event.onLoad(() => {
+            blk.delegee.selectionQueue.pushAll(blk.self.ex_findSelectionTargets());
+        });
 
         blk.configurable = true;
         blk.saveConfig = false;

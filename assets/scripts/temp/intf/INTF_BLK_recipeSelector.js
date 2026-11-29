@@ -135,6 +135,24 @@
 
 
             /**
+             * Whether given config string is a recipe header.
+             * @memberof INTF_B_recipeSelector
+             * @instance
+             * @func
+             * @param {string} str
+             * @return {boolean}
+             */
+            ex_checkRecipeConfigStr: function(str) {
+                return true;
+            }
+            .setProp({
+                noSuper: true,
+                argLen: 1,
+            }),
+
+
+            /**
+             * `REALIZED`
              * @override
              * @memberof INTF_B_recipeSelector
              * @instance
@@ -143,6 +161,7 @@
              * @return {void}
              */
             ex_handleConfigStrDef: function(str) {
+                if(!this.self.ex_checkRecipeConfigStr(str)) return;
                 this.self.ex_updateRcParam(this.block.delegee.rcMdl, str, true);
                 this.self.ex_resetRcParam();
                 this.delegee.rcHeader = str;
