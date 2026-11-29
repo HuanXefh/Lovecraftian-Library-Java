@@ -179,7 +179,7 @@
      */
     module.exports[1].getParentIntfs = function(obj) {
         tmpIntfs.clear();
-        if(SLCVersionResolver.isV8) {
+        if(SLCVersionResolver.mainVer <= 8) {
             if(obj.blk$isErekirHeatConsumer) {
                 tmpIntfs.push(HeatConsumer);
             };

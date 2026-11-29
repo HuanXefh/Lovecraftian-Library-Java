@@ -205,7 +205,7 @@
      */
     CLS_contentTemplate.resolveMethodName = function(name) {
         // `createIcons` is removed in v9
-        if(!SLCVersionResolver.isV8 && name === "createIcons") return "packSprites";
+        if(SLCVersionResolver.mainVer >= 9 && name === "createIcons") return "packSprites";
 
         return name;
     };
@@ -314,7 +314,7 @@
             return this;
         };
         let javaCls;
-        if(SLCVersionResolver.isV8) {
+        if(SLCVersionResolver.mainVer <= 8) {
             javaCls = eval(javaClsName);
         } else {
             javaCls = eval(v9ClassMigrationMap.get(javaClsName, javaClsName));

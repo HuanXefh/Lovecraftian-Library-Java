@@ -132,6 +132,14 @@ const db = {
                     MDL_recipeDict.addCustomConsTerm(blk, "power", cons.usage, mergeObj(data));
                 },
 
+                /* <------------------------------ heat ------------------------------> */
+
+                ConsumeHeat,
+                function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                    if(cons.heatRequirement < 0.0001) return;
+                    MDL_recipeDict.addCustomConsTerm(blk, "heat", cons.heatRequirement, mergeObj(data));
+                },
+
                 /* <------------------------------ payload ------------------------------> */
 
                 ConsumePayloads,

@@ -52,7 +52,7 @@
             packer.get(blk.delegee.recolorRegStr),
             packer.get(parent),
         );
-        SLCVersionResolver.isV8 ?
+        SLCVersionResolver.mainVer <= 8 ?
             packer.add(MultiPacker.PageType.main, blk.name, pix) :
             packer.add(blk.name, pix);
         pix.dispose();

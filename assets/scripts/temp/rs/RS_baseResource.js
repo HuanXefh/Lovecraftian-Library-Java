@@ -134,7 +134,7 @@
                 packer.get(rs.delegee.recolorRegStr),
                 packer.get(parent),
             );
-            SLCVersionResolver.isV8 ?
+            SLCVersionResolver.mainVer <= 8 ?
                 packer.add(MultiPacker.PageType.main, rs.name + "-recolor", pix) :
                 packer.add(rs.name + "-recolor", pix);
             pix.dispose();
@@ -153,7 +153,7 @@
         if(parent != null) {
             if(rs.delegee.recolorRegStr == null) {
                 // No base sprite used for this intermediate, free unused space in atlas
-                SLCVersionResolver.isV8 ?
+                SLCVersionResolver.mainVer <= 8 ?
                     packer.add(MultiPacker.PageType.main, rs.name, SLCAirObjects.pixmap) :
                     packer.add(rs.name, SLCAirObjects.pixmap);
                 rs.delegee.parentRegStr = parent;
@@ -166,7 +166,7 @@
         if(rs.delegee.recolorRegStr != null && parent != null) {
             // For recolored sprites, always use parent as the icon tag
             pixCombine = MDL_texture.stackPixWithCt(packer, pixBase, parent);
-            SLCVersionResolver.isV8 ?
+            SLCVersionResolver.mainVer <= 8 ?
                 packer.add(MultiPacker.PageType.main, rs.name + "-t1", pixCombine) :
                 packer.add(rs.name + "-t1", pixCombine);
             pixCombine.dispose();
@@ -182,7 +182,7 @@
                 if(!packer.has(nameMod + "-rs0tag-" + tag)) return;
                 pixTag = packer.get(nameMod + "-rs0tag-" + tag);
                 pixCombine = MDL_texture.stackPix(pixBase, pixTag);
-                SLCVersionResolver.isV8 ?
+                SLCVersionResolver.mainVer <= 8 ?
                     packer.add(MultiPacker.PageType.main, rs.name + "-t" + (alts + 1), pixCombine) :
                     packer.add(rs.name + "-t" + (alts + 1), pixCombine);
                 pixCombine.dispose();
@@ -193,7 +193,7 @@
         // Extra resource sprites as icon tags, if used
         rs.delegee.extraIntmdParents.forEachFast(nameRs => {
             pixCombine = MDL_texture.stackPixWithCt(packer, pixBase, nameRs);
-            SLCVersionResolver.isV8 ?
+            SLCVersionResolver.mainVer <= 8 ?
                 packer.add(MultiPacker.PageType.main, rs.name + "-t" + (alts + 1), pixCombine) :
                 packer.add(rs.name + "-t" + (alts + 1), pixCombine);
             pixCombine.dispose();

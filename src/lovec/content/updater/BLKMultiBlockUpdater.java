@@ -27,6 +27,9 @@ import mindustry.world.meta.Stats;
 public class BLKMultiBlockUpdater extends LCContentUpdater<Block> {
 
 
+    protected Seq<Building> tmpBSeq = new Seq<>();
+
+
     public BLKMultiBlockUpdater(Block blk) throws NoSuchFieldException, IllegalAccessException {
         super(blk);
     };
@@ -112,6 +115,17 @@ public class BLKMultiBlockUpdater extends LCContentUpdater<Block> {
                 mb.updateLinkProximity();
                 mblk.calcPosTeamOverlay(teamOverlayOffset, blk.size, b.rotation);
                 mblk.calcPosStatusOverlay(statusOverlayOffset, blk.size, b.rotation);
+            };
+        };
+
+
+        @FragMethod
+        public void updatePowerGraph() {
+            // Revert possible changes brought by MindustryX or Foo's, otherwise the game will crash
+            for(Building ob : b.getPowerConnections(tmpBSeq)){
+                if(ob.power != null){
+                    ob.power.graph.addGraph(b.power.graph);
+                };
             };
         };
 

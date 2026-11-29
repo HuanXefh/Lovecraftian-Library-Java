@@ -11,7 +11,10 @@ import mindustry.gen.Player;
 public class SLCVersionResolver {
 
 
-    public static boolean isV8 = Version.number < 9;
+    public static float mainVer = (float) Version.number;
+    public static float subVer = (float) Version.build;
+    public static boolean hasMdtX = false;
+    public static boolean hasFoos = false;
 
     public static Class<?> MappableContent;
     public static Class<?> UnlockableContent;
@@ -32,18 +35,28 @@ public class SLCVersionResolver {
 
     public static void load() {
         try {
+            // MindustryX
             try {
                 // Why is MindustryX marked as v7???
                 var cls = Class.forName("mindustryX.VarsX");
-                if(Version.number == 7) {
-                    isV8 = true;
+                if(Version.number <= 7) {
+                    mainVer = 8;
                 };
+                hasMdtX = true;
             } catch(Exception err) {
                 // Do nothing
             };
 
-            MappableContent = Class.forName(isV8 ? "mindustry.ctype.MappableContent" : "mindustry.type.MappableContent");
-            UnlockableContent = Class.forName(isV8 ? "mindustry.ctype.UnlockableContent" : "mindustry.type.UnlockableContent");
+            // Foo's client
+            try {
+                var cls = Class.forName("mindustry.client.Main");
+                hasFoos = true;
+            } catch(Exception err) {
+                // Do nothing
+            };
+
+            MappableContent = Class.forName(mainVer <= 8 ? "mindustry.ctype.MappableContent" : "mindustry.type.MappableContent");
+            UnlockableContent = Class.forName(mainVer <= 8 ? "mindustry.ctype.UnlockableContent" : "mindustry.type.UnlockableContent");
         } catch(Exception err) {
             throw new RuntimeException(err);
         };

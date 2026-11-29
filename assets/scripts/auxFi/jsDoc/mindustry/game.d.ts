@@ -142,13 +142,13 @@ declare class FogControl implements SaveFileReader.CustomChunk {}
 interface FogControl extends SaveFileReader.CustomChunk {}
 
 
-/** mindustry.game.conditions */
+/** mindustry.game.conditions.UnlockCondition */
 interface UnlockCondition {
     complete(): boolean
     display(): string
     build(tb: Table): void
 }
-/** mindustry.game.Research */
+/** mindustry.game.conditions.Research */
 declare class Research implements UnlockCondition {
     content: UnlockableContent;
 
@@ -156,7 +156,7 @@ declare class Research implements UnlockCondition {
     constructor(ct: UnlockableContent)
 }
 interface Research extends UnlockCondition {}
-/** mindustry.game.Produce */
+/** mindustry.game.conditions.Produce */
 declare class Produce implements UnlockCondition {
     content: UnlockableContent;
 
@@ -164,7 +164,7 @@ declare class Produce implements UnlockCondition {
     constructor(ct: UnlockableContent)
 }
 interface Produce extends UnlockCondition {}
-/** mindustry.game.OnPlanet */
+/** mindustry.game.conditions.OnPlanet */
 declare class OnPlanet implements UnlockCondition {
     planet: Planet;
 
@@ -172,7 +172,7 @@ declare class OnPlanet implements UnlockCondition {
     constructor(pla: Planet)
 }
 interface OnPlanet extends UnlockCondition {}
-/** mindustry.game.OnSector */
+/** mindustry.game.conditions.OnSector */
 declare class OnSector implements UnlockCondition {
     preset: SectorPreset;
 
@@ -180,7 +180,7 @@ declare class OnSector implements UnlockCondition {
     constructor(sec: SectorPreset)
 }
 interface OnSector extends UnlockCondition {}
-/** mindustry.game.SectorComplete */
+/** mindustry.game.conditions.SectorComplete */
 declare class SectorComplete implements UnlockCondition {
     preset: SectorPreset;
 
@@ -222,6 +222,7 @@ declare class CommandModeObjective extends MapObjective {}
 declare class FlagObjective extends MapObjective {}
 /** mindustry.game.objectives.DestroyCoreObjective */
 declare class DestroyCoreObjective extends MapObjective {}
+
 
 /** mindustry.game.markers.ObjectiveMarker */
 declare class ObjectiveMarker implements Json.JsonSerializable {}

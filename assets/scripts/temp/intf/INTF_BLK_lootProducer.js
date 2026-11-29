@@ -42,7 +42,7 @@
      * @return {void}
      */
     function comp_setBars(blk) {
-        if(!GLB_var.isMindustryX) {
+        if(!SLCVersionResolver.hasMdtX) {
             blk.addBar("lovec-prog", b => new Bar(
                 prov(() => Core.bundle.format("bar.lovec-bar-prog-amt", b.self.ex_getCraftProg().perc(0))),
                 prov(() => GLB_color.ammo),

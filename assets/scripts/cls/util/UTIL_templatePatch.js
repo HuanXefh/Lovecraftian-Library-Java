@@ -69,7 +69,7 @@
      * @return {boolean}
      */
     UTIL_templatePatch.getBool = function(jval, name, def) {
-        return SLCVersionResolver.isV8 ?
+        return SLCVersionResolver.mainVer <= 8 ?
             jval.getBoolean(name, Boolean(def)) :
             jval.getBool(name, Boolean(def));
     };
@@ -159,7 +159,7 @@
                 callback(ct, jval.remove(name));
             };
         });
-        Reflect.invoke(ContentParser, GLB_var.ctParser, "readFields", [ct, jval], JAVA.object, SLCVersionResolver.isV8 ? JsonValue : Jval);
+        Reflect.invoke(ContentParser, GLB_var.ctParser, "readFields", [ct, jval], JAVA.object, SLCVersionResolver.mainVer <= 8 ? JsonValue : Jval);
     };
 
 
@@ -177,7 +177,7 @@
         };
         if(jval.isArray()) {
             let names = [];
-            SLCVersionResolver.isV8 ?
+            SLCVersionResolver.mainVer <= 8 ?
                 jval.asStringArray().forEach(str => names.push(str)) :
                 jval.asArray().each(ojval => names.push(ojval.asString()));
             return getEnvSet.apply(null, names);
@@ -298,7 +298,7 @@
             };
             // turret
             if(blk instanceof Turret) {
-                if(SLCVersionResolver.isV8) {
+                if(SLCVersionResolver.mainVer <= 8) {
                     if(jval.has("maxAmmo") && instanceOfAny(blk, ItemTurret, LiquidTurret)) {
                         console.warn("[LOVEC] Do not use `maxAmmo` for item turret and liquid turret! Set capacity instead.");
                         jval.remove("maxAmmo");
@@ -338,7 +338,7 @@
         let consumes = jval.remove("consumes");
         if(consumes == null) return;
         if(!consumes.isObject()) throw new Error("`consumes` must be an object: " + blk.name);
-        Reflect.invoke(ContentParser, GLB_var.ctParser, "readBlockConsumers", [blk, consumes], Block, SLCVersionResolver.isV8 ? JsonValue : Jval);
+        Reflect.invoke(ContentParser, GLB_var.ctParser, "readBlockConsumers", [blk, consumes], Block, SLCVersionResolver.mainVer <= 8 ? JsonValue : Jval);
     };
 
 
@@ -378,7 +378,7 @@
                 pla.meshLoader = prov(() => {
                     let mesh_fi;
                     try {
-                        mesh_fi = Reflect.invoke(ContentParser, GLB_var.ctParser, "parseMesh", [pla, mesh], Planet, SLCVersionResolver.isV8 ? JsonValue : Jval);
+                        mesh_fi = Reflect.invoke(ContentParser, GLB_var.ctParser, "parseMesh", [pla, mesh], Planet, SLCVersionResolver.mainVer <= 8 ? JsonValue : Jval);
                     } catch(err) {
                         console.err(err);
                         mesh_fi = new ShaderSphereMesh(pla, Shaders.unlit, 2);
@@ -398,7 +398,7 @@
                 pla.cloudMeshLoader = prov(() => {
                     let mesh_fi;
                     try {
-                        mesh_fi = Reflect.invoke(ContentParser, GLB_var.ctParser, "parseMesh", [pla, mesh], Planet, SLCVersionResolver.isV8 ? JsonValue : Jval);
+                        mesh_fi = Reflect.invoke(ContentParser, GLB_var.ctParser, "parseMesh", [pla, mesh], Planet, SLCVersionResolver.mainVer <= 8 ? JsonValue : Jval);
                     } catch(err) {
                         console.err(err);
                         mesh_fi = null;
@@ -470,7 +470,7 @@
         let difficulty = jval.remove("difficulty");
         if(difficulty == null) return;
         let difficulty_fi;
-        if(SLCVersionResolver.isV8) {
+        if(SLCVersionResolver.mainVer <= 8) {
             if(difficulty.isNumber()) {
                 difficulty_fi = difficulty.asInt();
             } else {
@@ -541,7 +541,7 @@
         if(fi == null) return null;
         let jval = jsonToJval(fi);
         // Convert `Jval` to `JsonValue` in v8
-        if(SLCVersionResolver.isV8) {
+        if(SLCVersionResolver.mainVer <= 8) {
             jval = GLB_var.jsonParser.fromJson(null, jval.toString(Jval.Jformat.plain));
         };
         if(jval.isString()) {

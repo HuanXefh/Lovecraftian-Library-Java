@@ -149,14 +149,14 @@
 
             blk.delegee.hasPayInput = MDL_recipe.checkAnyPayInput(blk.delegee.rcMdl);
             blk.delegee.hasPayOutput = MDL_recipe.checkAnyPayOutput(blk.delegee.rcMdl);
-            
+
             blk.delegee.isErekirHeatConsumer = MDL_recipe.checkErekirHeatInput(blk.delegee.rcMdl);
             blk.delegee.isErekirHeatProducer = MDL_recipe.checkErekirHeatOutput(blk.delegee.rcMdl);
             if(blk.delegee.isErekirHeatConsumer && blk.delegee.isErekirHeatProducer) {
                 console.warn("[LOVEC] Block ${1} is both heat consumer and producer, which can lead to broken heat calculation!".format(blk.name.color(GLB_color.accent)));
             };
 
-            if(!SLCVersionResolver.isV8 && blk.delegee.isErekirHeatConsumer) {
+            if(SLCVersionResolver.mainVer >= 9 && blk.delegee.isErekirHeatConsumer) {
                 let consHeat = extend(ConsumeHeat, 0.0, {
                     fraction(b) {
                         return b.heatFrac();

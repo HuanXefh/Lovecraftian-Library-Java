@@ -42,7 +42,7 @@
      * @return {number}
      */
     getWorldWidth = function() {
-        return SLCVersionResolver.isV8 ?
+        return SLCVersionResolver.mainVer <= 8 ?
             GLB_var.world.width() :
             GLB_var.world.width;
     };
@@ -54,7 +54,7 @@
      * @return {number}
      */
     getWorldHeight = function() {
-        return SLCVersionResolver.isV8 ?
+        return SLCVersionResolver.mainVer <= 8 ?
             GLB_var.world.height() :
             GLB_var.world.height;
     };
@@ -67,7 +67,7 @@
      * @return {number|Environments}
      */
     getEnvSet = function() {
-        if(SLCVersionResolver.isV8) {
+        if(SLCVersionResolver.mainVer <= 8) {
             if(String(arguments[0]) === "any") {
                 return -1;
             } else if(String(arguments[0]) === "none") {
@@ -117,19 +117,16 @@
      * @return {boolean}
      */
     includesEnv = function(envSet, env) {
-        return SLCVersionResolver.isV8 ?
+        return SLCVersionResolver.mainVer <= 8 ?
             (envSet & env) !== 0 :
             envSet.has(env);
     };
 
 
-    if(SLCVersionResolver.isV8) {
-        PlayerJoinEvent = EventType.PlayerJoin;
-        PlayerConnectEvent = EventType.PlayerConnect;
-        PlayerLeaveEvent = EventType.PlayerLeave;
-
+    if(SLCVersionResolver.mainVer <= 8) {
+        /** mindustry.graphics */
         PackContext = null;
-
+        /** mindustry.graphics.shaders */
         LoadShader = Shaders.LoadShader;
         DarknessShader = Shaders.DarknessShader;
         LightShader = Shaders.LightShader;
@@ -148,14 +145,18 @@
         ShieldShader = Shaders.ShieldShader;
         UnitArmorShader = Shaders.UnitArmorShader;
         ShockwaveShader = Shaders.ShockwaveShader;
-
+        /** mindustry.game */
+        PlayerJoinEvent = EventType.PlayerJoin;
+        PlayerConnectEvent = EventType.PlayerConnect;
+        PlayerLeaveEvent = EventType.PlayerLeave;
+        /** mindustry.game.conditions */
         UnlockCondition = Objectives.Objective;
         Research = Objectives.Research;
         Produce = Objectives.Research;
         OnPlanet = Objectives.OnPlanet;
         OnSector = Objectives.OnSector;
         SectorComplete = Objectives.SectorComplete;
-
+        /** mindustry.game.objectives */
         MapObjective = MapObjectives.MapObjective;
         ResearchObjective = MapObjectives.ResearchObjective;
         ProduceObjective = MapObjectives.ProduceObjective;
@@ -181,7 +182,7 @@
         QuadMarker = MapObjectives.QuadMarker;
         LightMarker = MapObjectives.LightMarker;
         TextureHolder = MapObjectives.TextureHolder;
-
+        /** mindustry.logic */
         LogicSenseable = Senseable;
         LogicSettable = Settable;
         LogicControllable = Controllable;
@@ -200,25 +201,26 @@
         LogicAssembler = LAssembler;
         LogicExecutor = LExecutor;
         LogicMarkerControl = LMarkerControl;
-
-        Environments = null;
-
+        /** mindustry.world.consumers */
         ConsumeHeat = null;
+        /** mindustry.world.meta */
+        Environments = null;
     } else {
+        /** arc.util.serialization */
         JsonValue = null;
 
+        /** mindustry.graphics */
         MultiPacker = null;
-
+        /** mindustry.game */
         Objectives = null;
-
+        /** mindustry.gen */
         Groups = null;
-
+        /** mindustry.world.blocks */
         HeatBlock = null;
         HeatConsumer = null;
         HeatProducer = null;
         HeatCrafter = null;
         HeaterGenerator = null;
-
         ArmoredConveyor = null;
         ArmoredConduit = null;
         AttributeCrafter = null;

@@ -105,7 +105,7 @@
         .addCallback(
             "armored",
             (obj, jval) => {obj.noSideBlend = UTIL_templatePatch.getBool(jval, "armored", false); jval.remove("armored")},
-            (obj, jval) => !SLCVersionResolver.isV8 && obj instanceof Duct,
+            (obj, jval) => SLCVersionResolver.mainVer >= 8 && obj instanceof Duct,
         )
         .addCallback(
             "parent",

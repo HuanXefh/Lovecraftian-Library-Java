@@ -19,14 +19,8 @@
 */
 
 
-    /** @type {boolean} */
-    exports.isMindustryX = fetchClass("mindustryX.VarsX", true) != null;
-    /** @type {boolean} */
-    exports.isFoosClient = fetchClass("mindustry.client.Main", true) != null;
-
-
     /** @type {Entities} */
-    exports.entities = SLCVersionResolver.isV8 ? Groups : Vars.state.entities;
+    exports.entities = SLCVersionResolver.mainVer <= 8 ? Groups : Vars.state.entities;
     /** @type {EntityGroup<Entityc>} */
     exports.allEntities = module.exports.entities.all;
     /** @type {EntityGroup<Building>} */
@@ -48,28 +42,28 @@
     /** @type {EntityGroup<Syncc>} */
     exports.syncEntities = module.exports.entities.sync;
     /** @type {EntityCollisions} */
-    exports.collisions = SLCVersionResolver.isV8 ? Vars.collisions : Vars.state.collisions;
+    exports.collisions = SLCVersionResolver.mainVer <= 8 ? Vars.collisions : Vars.state.collisions;
     /** @type {AvoidanceProcess} */
-    exports.avoidance = SLCVersionResolver.isV8 ? Vars.avoidance : Vars.state.avoidance;
+    exports.avoidance = SLCVersionResolver.mainVer <= 8 ? Vars.avoidance : Vars.state.avoidance;
     /** @type {PhysicsProcess} */
-    exports.unitPhysics = SLCVersionResolver.isV8 ? Vars.unitPhysics : Vars.state.unitPhysics;
+    exports.unitPhysics = SLCVersionResolver.mainVer <= 8 ? Vars.unitPhysics : Vars.state.unitPhysics;
     /** @type {World} */
-    exports.world = SLCVersionResolver.isV8 ? Vars.world : Vars.state.world;
+    exports.world = SLCVersionResolver.mainVer <= 8 ? Vars.world : Vars.state.world;
     /** @type {WaveSpawner} */
-    exports.spawner = SLCVersionResolver.isV8 ? Vars.spawner : Vars.state.spawner;
+    exports.spawner = SLCVersionResolver.mainVer <= 8 ? Vars.spawner : Vars.state.spawner;
     /** @type {BlockIndexer} */
-    exports.indexer = SLCVersionResolver.isV8 ? Vars.indexer : Vars.state.indexer;
+    exports.indexer = SLCVersionResolver.mainVer <= 8 ? Vars.indexer : Vars.state.indexer;
     /** @type {Pathfinder} */
-    exports.pathfinder = SLCVersionResolver.isV8 ? Vars.pathfinder : Vars.state.pathfinder;
+    exports.pathfinder = SLCVersionResolver.mainVer <= 8 ? Vars.pathfinder : Vars.state.pathfinder;
     /** @type {ControlPathFinder} */
-    exports.controlPath = SLCVersionResolver.isV8 ? Vars.controlPath : Vars.state.controlPath;
+    exports.controlPath = SLCVersionResolver.mainVer <= 8 ? Vars.controlPath : Vars.state.controlPath;
     /** @type {FogControl} */
-    exports.fogControl = SLCVersionResolver.isV8 ? Vars.fogControl : Vars.state.fogControl;
+    exports.fogControl = SLCVersionResolver.mainVer <= 8 ? Vars.fogControl : Vars.state.fogControl;
 
 
     /**
      * Updated every frame.
-     * <br> Do not use `Time.time`, which is moved in v9.
+     * <br> Do not use `Time.time`, which has been moved to `Vars.state.time` in v9.
      * @type {number}
      */
     exports.time = 0.0;

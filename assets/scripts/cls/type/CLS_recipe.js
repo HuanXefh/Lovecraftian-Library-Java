@@ -1485,7 +1485,7 @@
         };
         if(this.erekirHeatProd > 0.0) {
             b.delegee.erekirHeatO = Mathf.approachDelta(b.delegee.erekirHeatO, this.erekirHeatProd * b.efficiency, b.block.delegee.erekirHeatWarmupRate * b.delta());
-            if(!SLCVersionResolver.isV8 && b.heatModule != null) {
+            if(SLCVersionResolver.mainVer >= 9 && b.heatModule != null) {
                 b.heatModule.output = b.delegee.erekirHeatO;
             };
         };

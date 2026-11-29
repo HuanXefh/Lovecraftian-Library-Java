@@ -61,7 +61,7 @@
                 stats.addPercent(Stat.charge, item.charge);
             };
 
-            if(!GLB_var.isMindustryX && item.buildable) {
+            if(!SLCVersionResolver.hasMdtX && item.buildable) {
                 stats.add(fetchStat("lovec", "rs-buildable"), true);
             };
             if(item.hardness > 0) {

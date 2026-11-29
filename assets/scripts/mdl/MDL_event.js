@@ -49,7 +49,7 @@
         if(id != null && thisFun.ids.includes(id)) return;
         if(id != null) thisFun.ids.push(id);
 
-        SLCVersionResolver.isV8 ?
+        SLCVersionResolver.mainVer <= 8 ?
             delayRunV8(delay, scr) :
             delayRunV9(delay, scr);
     };
@@ -138,7 +138,7 @@
         if(id != null) thisFun.ids.push(id);
 
         Events.run(ClientLoadEvent, () => {
-            SLCVersionResolver.isV8 ?
+            SLCVersionResolver.mainVer <= 8 ?
                 delayRunV8(delay, scr) :
                 delayRunV9(delay, scr);
         });

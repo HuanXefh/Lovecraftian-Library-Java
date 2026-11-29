@@ -44,7 +44,7 @@
                 };
                 y++;
             };
-            SLCVersionResolver.isV8 ?
+            SLCVersionResolver.mainVer <= 8 ?
                 packer.add(MultiPacker.PageType.environment, blk.name + "-large", pix) :
                 packer.add(blk.name + "-large", pix);
             pix.dispose();

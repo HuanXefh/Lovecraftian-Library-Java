@@ -22,8 +22,6 @@ import mindustry.world.modules.ItemModule;
 import mindustry.world.modules.LiquidModule;
 import mindustry.world.modules.PowerModule;
 
-import static lovec.utils.SLCScript.GLB_var;
-
 /**
  * Internal block type for multi-block structure.
  * <br> <code>DEDICATION</code>: Inspired by MultiBlockLib.
@@ -95,7 +93,9 @@ public class MultiBlockLinkBlock extends Block {
 
         @Override
         public void created() {
-            Core.app.post(this::updatePowerGraph);
+            if(hasPower) {
+                Core.app.post(this::updatePowerGraph);
+            };
         };
 
 
@@ -265,7 +265,7 @@ public class MultiBlockLinkBlock extends Block {
             if(liquids == null) {
                 liquids = new LiquidModule();
             };
-            if((block.hasPower && power == null) || (boolean) GLB_var.get("isMindustryX") || (boolean) GLB_var.get("isFoosClient")) {
+            if(hasPower && power == null) {
                 power = new PowerModule();
             };
         };

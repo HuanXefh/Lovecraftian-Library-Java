@@ -78,7 +78,7 @@
      * @return {void}
      */
     function comp_setBars(blk) {
-        if(!GLB_var.isMindustryX) {
+        if(!SLCVersionResolver.hasMdtX) {
             blk.addBar("lovec-prog", b => new Bar(
                 MDL_bundle.getTerm("lovec", "progress"),
                 GLB_color.ammo,

@@ -30,7 +30,7 @@
     function comp_init(blk) {
         if(blk.delegee.attrRsArr == null) throw new SLCError.NullArgumentError(blk.name + ".attrRsArr");
 
-        if(!SLCVersionResolver.isV8 || blk instanceof AttributeCrafter) {
+        if(SLCVersionResolver.mainVer >= 9 || blk instanceof AttributeCrafter) {
             blk.displayEfficiency = false;
         };
 

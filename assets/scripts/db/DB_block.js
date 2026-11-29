@@ -610,9 +610,9 @@ const db = {
                 /** @type {Array<Tup2<ContentTypeGn, FFunction<Block, boolean>>>} */
                 noSide: [
 
-                    [SLCVersionResolver.isV8 ? ArmoredConveyor : Conveyor, blk => SLCVersionResolver.isV8 || blk.noSideBlend],
-                    [SLCVersionResolver.isV8 ? ArmoredConduit : Conduit, blk => SLCVersionResolver.isV8 || blk.noSideBlend],
-                    [Duct, blk => SLCVersionResolver.isV8 ? blk.armored : blk.noSideBlend],
+                    [SLCVersionResolver.mainVer <= 8 ? ArmoredConveyor : Conveyor, blk => SLCVersionResolver.mainVer <= 8 || blk.noSideBlend],
+                    [SLCVersionResolver.mainVer <= 8 ? ArmoredConduit : Conduit, blk => SLCVersionResolver.mainVer <= 8 || blk.noSideBlend],
+                    [Duct, blk => SLCVersionResolver.mainVer <= 8 ? blk.armored : blk.noSideBlend],
 
                 ],
 
