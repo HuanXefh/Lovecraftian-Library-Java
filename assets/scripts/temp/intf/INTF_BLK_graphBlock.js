@@ -38,9 +38,11 @@
      * @return {void}
      */
     function comp_ex_updateGraph(b) {
-        UTIL_graph.queueUpdate(b.delegee.graphCur);
-        if(GLB_timer.secFive) {
-            b.self.ex_updateGraphState();
+        if(b.isAdded() && !b.isPayload()) {
+            UTIL_graph.queueUpdate(b.delegee.graphCur);
+            if(GLB_timer.secFive) {
+                b.self.ex_updateGraphState();
+            };
         };
     };
 
@@ -254,12 +256,6 @@
             },
 
 
-            created: function() {
-                this.delegee.graphCur = new LCGraph(1, this, true);
-                this.delegee.graphCur.graphTag = this.block.delegee.graphType;
-            },
-
-
             onProximityUpdate: function() {
                 if(this.delegee.updatesGraphOnProximityUpdate) {
                     this.self.ex_updateGraphProximity();
@@ -270,6 +266,26 @@
             updateTile: function() {
                 comp_updateTile(this);
             },
+
+
+            /**
+             * `REALIZED`
+             * @override
+             * @memberof INTF_B_graphBlock
+             * @instance
+             * @func
+             * @param {BLKCable} blk
+             * @param {Team} team
+             * @return {void}
+             */
+            ex_justCreated: function(blk, team) {
+                this.delegee.graphCur = new LCGraph(1, this, true);
+                this.delegee.graphCur.graphTag = blk.delegee.graphType;
+            }
+            .setProp({
+                noSuper: true,
+                argLen: 2,
+            }),
 
 
             /**

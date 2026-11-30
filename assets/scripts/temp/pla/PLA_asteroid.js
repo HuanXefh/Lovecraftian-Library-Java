@@ -29,8 +29,8 @@
         pla.hasAtmosphere = false;
         pla.updateLighting = false;
 
-        pla.camRadius = pla.radius * 5.6;
-        pla.clipRadius = pla.radius * 16.6;
+        pla.camRadius = pla.radius * 10.0;
+        pla.clipRadius = pla.radius * 20.0;
     };
 
 

@@ -44,6 +44,8 @@ type RecipeObject = {
     icon?: string;
     /** Tint color of icon. */
     tint?: Color;
+    /** Mod required for this recipe. */
+    mod?: string;
     /** Key item/fluid of this recipe. For auto-selection. */
     keyCt?: Plural<ContentGn>;
     /** Category this recipe is in. */

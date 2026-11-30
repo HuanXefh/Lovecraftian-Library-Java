@@ -578,9 +578,12 @@
      */
     CLS_recipe.register = function(blk, rcMdl) {
         MDL_event.onLoadPost(() => {
+            let nameMod;
             MDL_recipe.initRc(blk.rcMdl, blk);
             new CLS_recipe(blk, rcMdl, "SPEC: empty");
             MDL_recipe.getRcHeaders(rcMdl).forEachFast(rcHeader => {
+                nameMod = MDL_recipe.getRcVal(rcMdl, rcHeader, "mod", null);
+                if(nameMod != null && fetchMod(nameMod) == null) return;
                 new CLS_recipe(blk, rcMdl, rcHeader, blk.delegee.useAutoSelection);
                 rcCount++;
             }, true);

@@ -94,6 +94,15 @@
             };
             delete rawRcObj.type;
             if(!(targetObj instanceof Array)) throw new Error("`type` target is not an array: " + jsonFi);
+            if(rawRcObj.mod != null) {
+                if(fetchMod(rawRcObj.mod) == null) return;
+                if(rawRcObj.tag != null) {
+                    rawRcObj.tag = rawRcObj.mod + " | " + String(rawRcObj.tag);
+                } else {
+                    rawRcObj.tag = rawRcObj.mod;
+                };
+                delete rawRcObj.mod;
+            };
             this.processObj(rawRcObj);
             targetObj.push(jsonFi.nameWithoutExtension(), rawRcObj);
             count++;

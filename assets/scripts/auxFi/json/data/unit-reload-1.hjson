@@ -54,3 +54,7 @@ sapphirium-maw: [2]
 sapphirium-ooze: [4]
 sapphirium-gaze: [2]
 sapphirium-fatum: [0]
+
+/* <------------------------------ Vanilla Expansion ------------------------------> */
+
+ve-capture: [0, 2]

@@ -470,8 +470,12 @@
                     return;
                 };
                 // Discard byproducts, double waste output amount
-                paramObj.bo = paramObj.bo.slice(0, 6);
-                paramObj.bo[4] *= 2.0;
+                if(paramObj.bo.length >= 6) {
+                    paramObj.bo = paramObj.bo.slice(0, 6);
+                    paramObj.bo[4] *= 2.0;
+                } else {
+                    paramObj.bo = paramObj.bo;
+                };
             };
             this.handle2Arr(
                 rc,

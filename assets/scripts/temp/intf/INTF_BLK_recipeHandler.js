@@ -192,9 +192,6 @@
      * @return {void}
      */
     function comp_created(b) {
-        // Use empty recipe to prevent null pointer in this frame
-        b.delegee.rc = CLS_recipe.get(b.block, "SPEC: empty");
-
         // Recipe header is not read yet, delay check
         MDL_event.onDelayRun(0.0, () => {
             // noinspection JSValidateTypes
@@ -567,6 +564,19 @@
     function comp_drawStatus(b) {
         if(!b.block.enableDrawStatus) return;
         SLCDrawf.blockStatus(b.x, b.y, b.block.size, b.status().color);
+    };
+
+
+    /**
+     * @private
+     * @param {INTFBRecipeHandler} b
+     * @param {INTFBLKRecipeHandler} blk
+     * @param {Team} team
+     * @return {void}
+     */
+    function comp_ex_justCreated(b, blk, team) {
+        // Use empty recipe to prevent null pointer
+        b.delegee.rc = CLS_recipe.get(blk, "SPEC: empty");
     };
 
 
@@ -1237,6 +1247,25 @@
             .setProp({
                 noSuper: true,
                 override: true,
+            }),
+
+
+            /**
+             * `REALIZED`
+             * @override
+             * @memberof INTF_B_recipeHandler
+             * @instance
+             * @func
+             * @param {BLKCable} blk
+             * @param {Team} team
+             * @return {void}
+             */
+            ex_justCreated: function(blk, team) {
+                comp_ex_justCreated(this, blk, team);
+            }
+            .setProp({
+                noSuper: true,
+                argLen: 2,
             }),
 
 

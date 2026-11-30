@@ -84,6 +84,10 @@ recipe: [
             name: white
         }
         /**
+         * Mod required for this recipe.
+         */
+        mod: null
+        /**
          * Used when recipe auto-selection is enabled, this recipe is chosen when this item/fluid is inputted.
          * Can be an array.
          */

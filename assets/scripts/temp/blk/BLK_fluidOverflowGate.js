@@ -31,7 +31,7 @@
      * @private
      * @type {number}
      */
-    const FULL_THRESHOLD = 0.9;
+    const FULL_THRESHOLD = 0.85;
 
 
     /* <------------------------------ component ------------------------------> */
