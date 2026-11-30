@@ -625,18 +625,54 @@
         eff: (function() {
             let tmp = new Effect(120.0, eff => {
                 eff.lifetime = eff.rotation;
+                Tmp.v1.set(MDL_ui.getCenterX(), MDL_ui.getCenterY());
+                Core.camera.unproject(Tmp.v1);
+                eff.x = Tmp.v1.x;
+                eff.y = Tmp.v1.y;
                 MDL_draw.invert.run(() => {
-                    Tmp.v1.set(MDL_ui.getCenterX(), MDL_ui.getCenterY());
-                    Core.camera.unproject(Tmp.v1);
-                    Fill.rect(Tmp.v1.x, Tmp.v1.y, MDL_ui.getScreenW() * 1.2, MDL_ui.getScreenH() * 1.2);
+                    MDL_draw.screenRect();
                 }, eff.fout(Interp.pow2Out));
             });
-            tmp.layer = 119.99;
+            tmp.layer = GLB_var.layer.screen;
             return tmp;
         })(),
     })
     .setAnno("effect");
     exports.screenColorInv = screenColorInv;
+
+
+    /**
+     * Grayscale effect that covers the entire screen.
+     * @param {number|unset} [lifetime]
+     * @return {void}
+     */
+    const screenColorGrayscale = function thisFun(lifetime) {
+        Tmp.v1.set(MDL_ui.getCenterX(), MDL_ui.getCenterY());
+        Core.camera.unproject(Tmp.v1);
+        showAt(Tmp.v1.x, Tmp.v1.y, thisFun.eff, tryVal(lifetime, 120.0));
+    }
+    .setProp({
+        /**
+         * @memberof screenColorGrayscale
+         * @type {Effect}
+         */
+        eff: (function() {
+            let tmp = new Effect(120.0, eff => {
+                eff.lifetime = eff.rotation;
+                Tmp.v1.set(MDL_ui.getCenterX(), MDL_ui.getCenterY());
+                Core.camera.unproject(Tmp.v1);
+                eff.x = Tmp.v1.x;
+                eff.y = Tmp.v1.y;
+                MDL_draw.grayscale.run(() => {
+                    MDL_draw.screenRect();
+                }, eff.fout(Interp.pow3Out));
+            });
+            tmp.layer = GLB_var.layer.screen;
+            return tmp;
+        })(),
+    })
+    .setAnno("effect");
+    exports.screenColorGrayscale = screenColorGrayscale;
 
 
     /**

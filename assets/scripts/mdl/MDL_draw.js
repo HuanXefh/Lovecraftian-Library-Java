@@ -25,6 +25,7 @@
      */
     const init = function() {
         invert.init();
+        grayscale.init();
     };
     exports.init = init;
 
@@ -47,7 +48,7 @@
      * @param {number|unset} [offZ]
      * @return {void}
      */
-    const text = function thisFun(
+    const text = function(
         x, y, str, font,
         sizeScl, color, align, offX, offY, offZ
     ) {
@@ -72,6 +73,18 @@
 
 
     /* <------------------------------ shader ------------------------------> */
+
+
+    /**
+     * Draws rectangle that covers the entire screen.
+     * @return {void}
+     */
+    const screenRect = function() {
+        Tmp.v1.set(MDL_ui.getCenterX(), MDL_ui.getCenterY());
+        Core.camera.unproject(Tmp.v1);
+        Fill.rect(Tmp.v1.x, Tmp.v1.y, MDL_ui.getScreenW() * 1.2, MDL_ui.getScreenH() * 1.2);
+    };
+    exports.screenRect = screenRect;
 
 
     /**
@@ -118,6 +131,7 @@
                 if(this.blendPrev != null) {
                     this.blendPrev.apply();
                 };
+                this.blendPrev = null;
                 Draw.flush();
             });
         },
@@ -125,6 +139,102 @@
 
     };
     exports.invert = invert;
+
+
+    /**
+     * Handles grayscale.
+     * <br> `AI`
+     */
+    const grayscale = {
+
+
+        /** @type {LoadShader} */
+        shader: null,
+        /** @type {Blending|null} */
+        blendPrev: null,
+        /** @type {Texture} */
+        screenTex: null,
+        /** @type {number} */
+        screenW: -1,
+        /** @type {number} */
+        screenH: -1,
+        /** @type {number} */
+        lastScreenW: -1,
+        /** @type {number} */
+        lastScreenH: -1,
+
+
+        /**
+         * @return {void}
+         */
+        init() {
+            this.shader = fetchShader("shader0reg-grayscale");
+        },
+
+
+        /**
+         * @return {void}
+         */
+        ensureScreen() {
+            this.screenW = Core.graphics.getBackBufferWidth();
+            this.screenH = Core.graphics.getBackBufferHeight();
+            if(this.screenTex == null || this.screenW !== this.lastScreenW || this.screenH !== this.lastScreenH) {
+                if(this.screenTex != null) {
+                    this.screenTex.dispose();
+                };
+                this.screenTex = new Texture(this.screenW, this.screenH);
+                this.lastScreenW = this.screenW;
+                this.lastScreenH = this.screenH;
+            };
+        },
+
+
+        /**
+         * @return {void}
+         */
+        captureScreen() {
+            this.ensureScreen();
+            if(Core.graphics.getBufferFormat().samples > 0) {
+                let pix = ScreenUtils.getFrameBufferPixmap(0, 0, this.screenW, this.screenH);
+                this.screenTex.bind(0);
+                this.screenTex.draw(pix);
+                pix.dispose();
+                this.screenTex.bind(1);
+                this.screenTex.bind(0);
+            } else {
+                this.screenTex.bind(1);
+                Gl.copyTexImage2D(Gl.texture2d, 0, Gl.rgba, 0, 0, this.screenW, this.screenH, 0);
+                this.screenTex.bind(0);
+            };
+        },
+
+
+        run(drawF, strength) {
+            if(this.shader == null) return;
+            Draw.draw(Draw.z(), () => {
+                Draw.flush();
+                this.captureScreen();
+                this.blendPrev = Draw.getBlend();
+                Draw.blend(Blending.normal);
+                Draw.shader(this.shader);
+                this.shader.bind();
+                this.shader.setUniformi("u_screen", 1);
+                this.shader.setUniformf("u_screenSize", this.screenW, this.screenH);
+                this.shader.setUniformf("u_strength", tryVal(strength, 1.0));
+                drawF();
+                Draw.shader();
+                Draw.blend(tryVal(this.blendPrev, Blending.normal));
+                if(this.blendPrev != null) {
+                    this.blendPrev.apply();
+                };
+                this.blendPrev = null;
+                Draw.flush();
+            });
+        },
+
+
+    };
+    exports.grayscale = grayscale;
 
 
     /* <------------------------------ unit ------------------------------> */

@@ -21,6 +21,7 @@
 
 
     newLoadShader("shader0reg-invert");
+    newLoadShader("shader0reg-grayscale");
 
 
     newSurfaceShader("shader0surf-flr0liq-lava");

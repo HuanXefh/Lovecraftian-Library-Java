@@ -46,6 +46,12 @@
     let noiseArgs;
     /** @type {Texture} */
     let tex;
+    /** @type {number} */
+    let glbPol;
+    /** @type {number} */
+    const grayStartPol = 1000.0, grayEndPol = 2500.0;
+    /** @type {number} */
+    let polGrayA;
 
 
     /* <------------------------------ base ------------------------------> */
@@ -297,7 +303,7 @@
     };
 
 
-    /* <------------------------------ noise ------------------------------> */
+    /* <------------------------------ effect ------------------------------> */
 
 
     /**
@@ -327,6 +333,22 @@
         };
         Draw.reset();
         processZ(null, 3);
+    };
+
+
+    /**
+     * @return {void}
+     */
+    function drawPollution() {
+        glbPol = MDL_pollution.getGlbPol();
+        polGrayA = SLCLerp.lerp(0.0, 1.0, glbPol, grayStartPol, grayEndPol);
+        if(polGrayA > 0.05) {
+            processZ(GLB_var.layer.screen - 0.001);
+            MDL_draw.grayscale.run(() => {
+                MDL_draw.screenRect();
+            }, polGrayA);
+            processZ(null);
+        };
     };
 
 
@@ -362,6 +384,7 @@
             SLCDrawTest.draw();
         };
 
+        drawPollution();
         drawUi();
 
     });
