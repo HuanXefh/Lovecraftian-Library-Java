@@ -6,19 +6,26 @@ import arc.graphics.g2d.Draw;
 import arc.graphics.g2d.TextureRegion;
 import arc.util.Tmp;
 import lovec.annotation.LCJSONTypeClass;
+import lovec.graphics.SLCDrawf;
 import lovec.utils.SLCScript;
 import lovec.utils.SLCScriptUtil;
 import mindustry.gen.Building;
 import mindustry.world.Block;
 
 /**
- * Draws liquid region, color is determined by all liquids in the building.
+ * Draws liquid region or tile, color is determined by all liquids in the building.
  */
 @LCJSONTypeClass
 public class LCDrawMixedLiquid extends LCDrawer {
 
 
     public String suffix = "-liquid";
+    public boolean useLiquidTile = false;
+    public float padding;
+    public float padLeft = -1f;
+    public float padRight = -1f;
+    public float padTop = -1f;
+    public float padBottom = -1f;
     public float alpha = 1f;
 
     protected boolean firstLiq = false;
@@ -28,7 +35,15 @@ public class LCDrawMixedLiquid extends LCDrawer {
     @Override
     public void load(Block blk) {
         if(!blk.hasLiquids) throw new ClassCastException(blk.name + " does not have liquid module!");
-        liqReg = Core.atlas.find(blk.name + suffix);
+
+        if(!useLiquidTile) {
+            liqReg = Core.atlas.find(blk.name + suffix);
+        } else {
+            if(padLeft < 0) padLeft = padding;
+            if(padRight < 0) padRight = padding;
+            if(padTop < 0) padTop = padding;
+            if(padBottom < 0) padBottom = padding;
+        };
     };
 
 
@@ -47,10 +62,14 @@ public class LCDrawMixedLiquid extends LCDrawer {
             };
         });
 
-        Draw.color(Tmp.c1, Tmp.c1.a * alpha);
         calcRotatedOff(Tmp.v1, b.rotation).add(b);
-        Draw.rect(liqReg, Tmp.v1.x, Tmp.v1.y, calcAng(b.rotation));
-        Draw.color();
+        if(!useLiquidTile) {
+            Draw.color(Tmp.c1, Tmp.c1.a * alpha);
+            Draw.rect(liqReg, Tmp.v1.x, Tmp.v1.y, calcAng(b.rotation));
+            Draw.color();
+        } else {
+            SLCDrawf.liquidTile(b.block.size, Tmp.v1.x, Tmp.v1.y, padLeft, padRight, padTop, padBottom, false, Tmp.c1, Tmp.c1.a * alpha);
+        };
     };
 
 

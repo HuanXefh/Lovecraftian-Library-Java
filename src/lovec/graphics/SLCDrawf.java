@@ -1290,6 +1290,50 @@ public class SLCDrawf {
     };
 
 
+    /**
+     * Draws liquid tile with given color.
+     */
+    public static void liquidTile(
+        int size, float x, float y, float padLeft, float padRight, float padTop, float padBottom,
+        boolean gas, Color color, float a
+    ) {
+        int frame = (int)(SLCVersionResolver.time / (gas ? 190f : 230f) * 50) % 50;
+        TextureRegion region = Vars.renderer.fluidFrames[gas ? 1 : 0][frame];
+        TextureRegion toDraw = Tmp.tr1;
+        float leftBounds = size / 2f * Vars.tilesize - padRight;
+        float bottomBounds = size / 2f * Vars.tilesize - padTop;
+        Color col = Tmp.c1.set(color).a(1f);
+
+        for(int sx = 0; sx < size; sx++) {
+            for(int sy = 0; sy < size; sy++) {
+                float relx = sx - (size - 1) / 2f;
+                float rely = sy - (size - 1) / 2f;
+                toDraw.set(region);
+
+                float rightBorder = relx * Vars.tilesize + padLeft;
+                float topBorder = rely * Vars.tilesize + padBottom;
+                float squishX = rightBorder + Vars.tilesize / 2f - leftBounds;
+                float squishY = topBorder + Vars.tilesize / 2f - bottomBounds;
+                float ox = 0f, oy = 0f;
+
+                if(squishX >= 8f || squishY >= 8f) continue;
+
+                if(squishX > 0f) {
+                    toDraw.setWidth(toDraw.width - squishX * 4f);
+                    ox = -squishX / 2f;
+                };
+
+                if(squishY > 0f) {
+                    toDraw.setY(toDraw.getY() + squishY * 4f);
+                    oy = -squishY / 2f;
+                };
+
+                Drawf.liquid(toDraw, x + rightBorder + ox, y + topBorder + oy, a, col);
+            };
+        };
+    };
+
+
     /* <------------------------------ light ------------------------------ */
 
 
