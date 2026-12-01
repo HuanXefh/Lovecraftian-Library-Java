@@ -111,6 +111,24 @@
             "parent",
             (obj, jval) => obj.parent = UTIL_templatePatch.locate(ContentType.planet, jval.asString()),
             (obj, jval) => obj instanceof Planet,
+        )
+        .addCallback(
+            "fluidGroup",
+            (obj, jval) => DB_fluid.db["group"]["elementary"][jval.asString()].push(obj.name),
+            (obj, jval) => obj instanceof Liquid,
+        )
+        .addCallback(
+            "fluidTags",
+            (obj, jval) => {
+                if(!jval.isArray()) {
+                    DB_fluid.db["group"]["fTag"][jval.asString()].push(obj.name);
+                } else {
+                    SLCVersionResolver.mainVer <= 8 ?
+                        jval.asStringArray().forEach(str => DB_fluid.db["group"]["fTag"][str].push(obj.name)) :
+                        jval.asArray().each(ojval => DB_fluid.db["group"]["fTag"][ojval.asString()].push(obj.name));
+                };
+            },
+            (obj, jval) => obj instanceof Liquid,
         );
 
 

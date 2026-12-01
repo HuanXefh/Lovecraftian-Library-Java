@@ -64,7 +64,7 @@
      * @return {void}
      */
     function comp_updateTile(b) {
-        b.delegee.polExcess = Mathf.maxZero(MDL_pollution.getGlbPol() - b.block.delegee.polTol) * b.block.delegee.polExcessScl;
+        b.delegee.polExcess = Mathf.maxZero(MDL_pollution.getGlbPol() - b.block.delegee.polTol) / b.block.delegee.polExcessScl;
         b.delegee.polEffc = b.self.ex_calcPolEffc();
 
         if(b.delegee.polEffc < 1.0 && Mathf.chanceDelta(0.03)) {

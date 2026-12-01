@@ -172,6 +172,15 @@ const db = {
             "loveclab-sta0liq-sea-water-corrosion",
             "loveclab-sta0liq-brine-corrosion",
             "loveclab-sta0liq-waste-corrosion",
+            "loveclab-sta0liq-slurry-slowed",
+            "loveclab-sta0liq-acidic-i",
+            "loveclab-sta0liq-acidic-ii",
+            "loveclab-sta0liq-acidic-iii",
+            "loveclab-sta0liq-acidic-iv",
+            "loveclab-sta0liq-basic-i",
+            "loveclab-sta0liq-basic-ii",
+            "loveclab-sta0liq-basic-iii",
+            "loveclab-sta0liq-basic-iv",
 
         ],
 

@@ -80,7 +80,7 @@ public class LCDrawRipple extends LCDrawer {
             float life = 1f - ((SLCVersionResolver.time / scl + rand.random(recur)) % recur);
             if(life > 0f) {
                 if(filled) {
-                    Fill.circle(Tmp.v1.x, Tmp.v1.y, size);
+                    Fill.circle(Tmp.v1.x, Tmp.v1.y, (1f - life) * size);
                 } else {
                     Lines.stroke(warmup * (life + minStroke));
                     Lines.poly(Tmp.v1.x, Tmp.v1.y, 8, (1f - life) * size);

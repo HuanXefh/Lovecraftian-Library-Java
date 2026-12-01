@@ -816,8 +816,12 @@ const db = {
 
             "cooler", "condensation", "condensation",
 
+            "heater", "concentration", "solution-concentration",
+
             "mixer", "ballMill", "ball-mill-mixing",
+            "mixer", "liquid", "liquid-mixing",
             "mixer", "gas", "gas-mixing",
+            "mixer", "sedimentation", "sedimentation",
             "mixer", "alloying", "alloying",
 
             "reactor", "gas", "gas-reaction",
@@ -1075,6 +1079,7 @@ const db = {
 
 
             /**
+             * Reserved mode.
              * @type {RecipeRawData2Array}
              */
             evaporation: [],
@@ -1107,6 +1112,10 @@ const db = {
 
             /** @type {RecipeRawData2Array} */
             gas: [],
+
+
+            /** @type {RecipeRawData2Array} */
+            sedimentation: [],
 
 
             /** @type {RecipeRawData2Array} */
