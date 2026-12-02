@@ -42,6 +42,14 @@ public abstract class LCDrawMultiBlock extends LCDrawer {
     };
 
 
+    @Override
+    public int calcRot(int rot) {
+        return !isSymmetric ?
+            super.calcRot(rot) :
+                (!rotate || (rot % 2 == 0)) ? 0 : 1;
+    };
+
+
     public Vec2 calcMultiBlockOff(Vec2 out, int rot) {
         return calcEvenOff(out, rot).add(calcRotatedOff(Tmp.v3, rot));
     };

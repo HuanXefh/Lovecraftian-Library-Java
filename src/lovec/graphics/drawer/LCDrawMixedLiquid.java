@@ -68,7 +68,7 @@ public class LCDrawMixedLiquid extends LCDrawer {
             Draw.rect(liqReg, Tmp.v1.x, Tmp.v1.y, calcAng(b.rotation));
             Draw.color();
         } else {
-            SLCDrawf.liquidTile(b.block.size, Tmp.v1.x, Tmp.v1.y, padLeft, padRight, padTop, padBottom, false, Tmp.c1, Tmp.c1.a * alpha);
+            SLCDrawf.liquidTile(b.block.size, Tmp.v1.x, Tmp.v1.y, calcRot(b.rotation), padLeft, padRight, padTop, padBottom, false, Tmp.c1, Tmp.c1.a * alpha);
         };
     };
 

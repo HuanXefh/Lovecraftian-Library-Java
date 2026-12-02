@@ -18,6 +18,11 @@ public abstract class LCDrawer extends DrawBlock {
     };
 
 
+    public int calcRot(int rot) {
+        return !rotate ? 0 : rot;
+    };
+
+
     public float calcRotatedOff(int rot, boolean isY) {
         if(spread < 0f) {
             if(!rotate) return !isY ? offX : offY;
