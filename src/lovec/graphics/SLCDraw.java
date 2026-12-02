@@ -170,6 +170,41 @@ public class SLCDraw {
 
 
     /**
+     * Draws segmented line with two colors.
+     * <br> <code>AI</code>
+     */
+    public static void biColorLine(float x1, float y1, float x2, float y2, Color color1, Color color2, float segLen, float off) {
+        float dst = Mathf.dst(x1, y1, x2, y2);
+        if(segLen <= 0f || dst <= 0.0001f) return;
+
+        float dirX = (x2 - x1) / dst;
+        float dirY = (y2 - y1) / dst;
+        float phase = Mathf.mod(off, segLen * 2f);
+        float head = Mathf.mod(phase, segLen);
+        head = head <= 0f ? segLen : head;
+        boolean useSecond = phase > 0f && phase <= segLen;
+
+        float from = 0f;
+        boolean first = true;
+        float to;
+        while(from < dst) {
+            to = Math.min(from + (first ? head : segLen), dst);
+            first = false;
+            if(to - from > 0.0001f) {
+                Draw.color(useSecond ? color2 : color1);
+                Lines.line(x1 + dirX * from, y1 + dirY * from, x1 + dirX * to, y1 + dirY * to, false);
+            };
+            from = to;
+            useSecond = !useSecond;
+        };
+    };
+    // Overload
+    public static void biColorLine(float x1, float y1, float x2, float y2, Color color1, Color color2, float segLen) {
+        biColorLine(x1, y1, x2, y2, color1, color2, segLen, 0f);
+    };
+
+
+    /**
      * Draws line between given position and somewhere beyond camera view.
      */
     public static void radialLine(float x, float y, float ang, float clipRad) {
@@ -347,9 +382,39 @@ public class SLCDraw {
 
 
     /**
+     * Draws segmented circle with two colors.
+     * <br> <code>AI</code>
+     */
+    public static void biColorCircle(float x, float y, float rad, Color color1, Color color2, float segLen, float off) {
+        if(rad <= 0f || segLen <= 0f) return;
+        float circ = rad * Mathf.PI2;
+        int periods = Math.min(Math.max(Mathf.round(circ / (segLen * 2f)), 1), 256);
+        float dashLen = circ / periods / 2f;
+        float dashAng = dashLen / rad * Mathf.radDeg;
+        float phase = Mathf.mod(off, dashLen * 2f);
+        int sideAmt = Math.max(2, Mathf.ceil(Lines.circleVertices(rad) / (periods * 2f)));
+        float space = dashAng / sideAmt;
+        float hstep = Lines.getStroke() / 2f / Mathf.cosDeg(space / 2f);
+
+        int iCap = periods * 2;
+        float ang;
+        for(int i = 0; i < iCap; i++) {
+            Draw.color(i % 2 == 0 ? color1 : color2);
+            ang = (phase + dashLen * i) / circ * 360f;
+            biColorRingBand(x, y, rad - hstep, rad + hstep, ang, ang + dashAng, sideAmt);
+        };
+    };
+    // Overload
+    public static void biColorCircle(float x, float y, float rad, Color color1, Color color2, float segLen) {
+        biColorCircle(x, y, rad, color1, color2, segLen, 0f);
+    };
+
+
+    /**
      * Draws colored ring shape that can be cut.
      */
     public static void ring(float x, float y, float radIn, float radOut, float ang, float frac, boolean rev) {
+        if(radOut <= radIn) return;
         int sideAmt = Lines.circleVertices((radIn + radOut) * 0.5f);
         float angSide = 360f / sideAmt * (rev ? -1f : 1f);
         int iCap = Math.round(sideAmt * Mathf.clamp(frac));
@@ -378,6 +443,58 @@ public class SLCDraw {
     };
     public static void ring(float x, float y, float radIn, float radOut) {
         ring(x, y, radIn, radOut, 0f);
+    };
+
+
+    private static void biColorRingBand(float x, float y, float radIn, float radOut, float ang_f, float ang_t, int sideAmt) {
+        float space = (ang_t - ang_f) / sideAmt;
+        float a, b, cosA, sinA, cosB, sinB;
+        for(int i = 0; i < sideAmt; i++) {
+            a = ang_f + space * i;
+            b = a + space;
+            cosA = Mathf.cosDeg(a);
+            sinA = Mathf.sinDeg(a);
+            cosB = Mathf.cosDeg(b);
+            sinB = Mathf.sinDeg(b);
+            Fill.quad(
+                x + radIn * cosA,
+                y + radIn * sinA,
+                x + radIn * cosB,
+                y + radIn * sinB,
+                x + radOut * cosB,
+                y + radOut * sinB,
+                x + radOut * cosA,
+                 y + radOut * sinA
+            );
+        };
+    };
+
+
+    /**
+     * Draws segmented ring shape with two colors.
+     * <br> <code>AI</code>
+     */
+    public static void biColorRing(float x, float y, float radIn, float radOut, Color color1, Color color2, float segLen, float off) {
+        if(radOut <= radIn || segLen <= 0f) return;
+        float radMid = (radIn + radOut) / 2f;
+        float circ = radMid * Mathf.PI2;
+        int periods = Math.min(Math.max(Mathf.round(circ / (segLen * 2f)), 1), 256);
+        float dashLen = circ / periods / 2f;
+        float dashAng = dashLen / radMid * Mathf.radDeg;
+        float phase = Mathf.mod(off, dashLen * 2f);
+        int sideAmt = Math.max(1, Mathf.ceil(Lines.circleVertices(radMid) / (periods * 2f)));
+
+        int iCap = periods * 2;
+        float ang;
+        for(int i = 0; i < iCap; i++) {
+            Draw.color(i % 2 == 0 ? color1 : color2);
+            ang = (phase + dashLen * i) / circ * 360f;
+            biColorRingBand(x, y, radIn, radOut, ang, ang + dashAng, sideAmt);
+        };
+    };
+    // Overload
+    public static void biColorRing(float x, float y, float radIn, float radOut, Color color1, Color color2, float segLen) {
+        biColorRing(x, y, radIn, radOut, color1, color2, segLen, 0f);
     };
 
 

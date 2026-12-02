@@ -283,6 +283,45 @@ public class SLCPos {
     };
 
 
+    /**
+     * Finds the two shared tangents between two circles.
+     * <br> <code>AI</code>
+     * @return Whether such tangents exist.
+     */
+    public static boolean getLinesCircleTangent(Vec2 out1_f, Vec2 out1_t, Vec2 out2_f, Vec2 out2_t, float x1, float y1, float rad1, float x2, float y2, float rad2, boolean inner) {
+        float dx = x2 - x1;
+        float dy = y2 - y1;
+        float len = (float) Math.hypot(dx, dy);
+        if(len < 0.0001f) return false;
+        float ux = dx / len;
+        float uy = dy / len;
+        float px = -uy;
+        float py = ux;
+
+        float k = inner ? (-(rad1 + rad2) / len) : ((rad2 - rad1) / len);
+        if(k < -1.0001f || k > 1.0001f) return false;
+        k = Math.max(-1, Math.min(1, k));
+
+        float h = Mathf.sqrt(Math.max(0, 1f - k * k));
+        boolean single = h < 0.0001f;
+        int sign;
+        float nx, ny, ax, ay, bx, by;
+        for(int i = 0; i < 2; i++) {
+            sign = single ? 0 : (i == 0 ? -1 : 1);
+            nx = k * ux + sign * h * px;
+            ny = k * uy + sign * h * py;
+            ax = x1 - rad1 * nx;
+            ay = y1 - rad1 * ny;
+            bx = inner ? (x2 + rad2 * nx) : (x2 - rad2 * nx);
+            by = inner ? (2 + rad2 * ny) : (y2 - rad2 * ny);
+            (i == 0 ? out1_f : out2_f).set(ax, ay);
+            (i == 0 ? out1_t : out2_t).set(bx, by);
+        };
+
+        return true;
+    };
+
+
     /* <------------------------------ tile ------------------------------> */
 
 
