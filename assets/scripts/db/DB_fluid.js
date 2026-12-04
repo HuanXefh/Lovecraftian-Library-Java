@@ -353,6 +353,20 @@ const db = {
              * `ROW`: eleGrp, scl.
              * @type {F2Array<string, number>}
              */
+            copper: [],
+
+
+            /**
+             * `ROW`: eleGrp, scl.
+             * @type {F2Array<string, number>}
+             */
+            lead: [],
+
+
+            /**
+             * `ROW`: eleGrp, scl.
+             * @type {F2Array<string, number>}
+             */
             iron: [
 
                 "brine", 7.5,

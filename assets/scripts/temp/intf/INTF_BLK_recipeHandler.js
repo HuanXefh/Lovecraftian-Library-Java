@@ -313,7 +313,7 @@
     function comp_acceptItem(b, b_f, item) {
         if(b.items == null || b.items.get(item) >= b.getMaximumAccepted(item)) return false;
         if(
-            b.delegee.blk$useAutoSelection && b.delegee.rc.keyItemHeaderMap != null
+            b.delegee.blk$useAutoSelection && GLB_timer.secTwo && b.delegee.rc.keyItemHeaderMap != null
                 && item !== b.delegee.keyCt && b_f !== b && checkSelectedUnloader(b_f)
                 && b.delegee.rc.keyItemHeaderMap.containsKey(item) && !b.delegee.rc.checkOutput(item)
         ) {
@@ -338,7 +338,7 @@
     function comp_acceptLiquid(b, b_f, liq) {
         if(b.liquids == null || b.liquids.get(liq) >= b.block.liquidCapacity) return false;
         if(
-            b.delegee.blk$useAutoSelection && GLB_timer.sec && b.delegee.rc.keyFldHeaderMap != null
+            b.delegee.blk$useAutoSelection && GLB_timer.secTwo && b.delegee.rc.keyFldHeaderMap != null
                 && liq !== b.delegee.keyCt && b_f !== b
                 && b.delegee.rc.keyFldHeaderMap.containsKey(liq) && !b.delegee.rc.checkOutput(liq)
         ) {

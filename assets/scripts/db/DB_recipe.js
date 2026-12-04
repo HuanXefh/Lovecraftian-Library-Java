@@ -816,6 +816,8 @@ const db = {
 
             "cooler", "condensation", "condensation",
 
+            "filter", "centrifugal", "centrifugal-separation",
+
             "heater", "concentration", "solution-concentration",
 
             "mixer", "ballMill", "ball-mill-mixing",
