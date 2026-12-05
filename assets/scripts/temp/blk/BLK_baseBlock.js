@@ -93,7 +93,7 @@
                 } else if(Core.atlas.has(blk.name + "-icon")) {
                     blk.fullIcon = blk.uiIcon = Core.atlas.find(blk.name + "-icon");
                 } else {
-                    blk.fullIcon = blk.uiIcon = Core.atlas.find(blk.name);
+                    blk.fullIcon = blk.uiIcon = blk.self.ex_getDefFullIcon();
                 };
                 if(Core.atlas.has(blk.name + "-ui")) {
                     blk.uiIcon = Core.atlas.find(blk.name + "-ui");
@@ -161,20 +161,6 @@
                 };
             };
         };
-    };
-
-
-    /**
-     * @private
-     * @param {BLKBaseBlock} blk
-     * @return {Array<TextureRegion>}
-     */
-    function comp_icons(blk) {
-        return Core.atlas.has(blk.name + "-full") ?
-            [Core.atlas.find(blk.name + "-full")] :
-            Core.atlas.has(blk.name + "-icon") ?
-                [Core.atlas.find(blk.name + "-icon")] :
-                blk.super$icons();
     };
 
 
@@ -464,7 +450,11 @@
 
 
             icons: function() {
-                return comp_icons(this);
+                return Core.atlas.has(this.name + "-full") ?
+                    [Core.atlas.find(this.name + "-full")] :
+                    Core.atlas.has(this.name + "-icon") ?
+                        [Core.atlas.find(this.name + "-icon")] :
+                        this.self.ex_getDefIcons();
             }
             .setProp({
                 noSuper: true,
@@ -476,6 +466,36 @@
             }
             .setProp({
                 boolMode: "and",
+            }),
+
+
+            /**
+             * Icons used when "-full" sprite is not found.
+             * @memberof BLK_baseBlock
+             * @instance
+             * @func
+             * @return {Array<TextureRegion>}
+             */
+            ex_getDefIcons: function() {
+                return this.super$icons();
+            }
+            .setProp({
+                noSuper: true,
+            }),
+
+
+            /**
+             * Full icon used when "-full" sprite is not found.
+             * @memberof BLK_baseBlock
+             * @instance
+             * @func
+             * @return {TextureRegion}
+             */
+            ex_getDefFullIcon: function() {
+                return Core.atlas.find(this.name);
+            }
+            .setProp({
+                noSuper: true,
             }),
 
 

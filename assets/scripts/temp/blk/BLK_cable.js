@@ -39,6 +39,18 @@
         blk.pushUnits = false;
         blk.junctionReplacement = null;
         blk.bridgeReplacement = null;
+        blk.drawDynamic = false;
+        blk.drawCached = true;
+    };
+
+
+    /**
+     * @private
+     * @param {BLKCable} blk
+     * @return {void}
+     */
+    function comp_load(blk) {
+        blk.cableRegs = fetchRegions(blk, "", 5);
     };
 
 
@@ -49,6 +61,7 @@
      * @return {void}
      */
     function comp_setStats(blk, stats) {
+        stats.remove(Stat.itemCapacity);
         stats.remove(Stat.itemsMoved);
     };
 
@@ -89,6 +102,29 @@
             FRAG_attack.lightning_global(b.x, b.y, null, null, null, 6, 4, null, "ground");
             BOX_trigger.wetStepOnCable.fire();
         };
+    };
+
+
+    /**
+     * @private
+     * @param {BCable} b
+     * @return {void}
+     */
+    function comp_draw(b) {
+        let
+            dir,
+            rot;
+        processZ(Layer.blockUnder);
+        for(let i = 0; i < 4; i++) {
+            if((b.blending & (1 << i)) !== 0) {
+                dir = b.rotation - i;
+                rot = i === 0 ? (b.rotation * 90.0) : (dir * 90.0);
+                Draw.rect(b.block.sliced(b.block.delegee.cableRegs[0], i !== 0 ? Autotiler.SliceMode.bottom : Autotiler.SliceMode.top), b.x + Geometry.d4x[dir] * Vars.tilesize * 0.75, b.y + Geometry.d4y[dir] * Vars.tilesize * 0.75, rot);
+            };
+        };
+        Draw.z(Layer.block - 0.2);
+        Draw.rect(b.block.delegee.cableRegs[b.blendbits], b.x, b.y, Vars.tilesize * b.blendsclx, Vars.tilesize * b.blendscly, b.rotation * 90.0);
+        processZ(null);
     };
 
 
@@ -160,6 +196,13 @@
              * @type {boolean}
              */
             isNoRotGraph: true,
+            /**
+             * `INTERNAL`
+             * @memberof BLK_cable
+             * @instance
+             * @type {Array<TextureRegion>}
+             */
+            cableRegs: null,
 
 
             /* <------------------------------ vanilla ------------------------------> */
@@ -174,6 +217,11 @@
 
             init: function() {
                 comp_init(this);
+            },
+
+
+            load: function() {
+                comp_load(this);
             },
 
 
@@ -200,6 +248,49 @@
             }
             .setProp({
                 noSuper: true,
+            }),
+
+
+            drawPlanRegion: function(bPlan, bPlanSeq) {
+                let bits = this.getTiling(bPlan, bPlanSeq);
+                if(bits == null) return;
+                let reg = this.delegee.cableRegs[bits[0]];
+                Draw.rect(reg, bPlan.drawx(), bPlan.drawy(), reg.width * bits[1] * reg.scl(), reg.height * bits[2] * reg.scl(), bPlan.rotation * 90.0);
+            }
+            .setProp({
+                noSuper: true,
+            }),
+
+
+            /**
+             * @override
+             * @memberof BLK_cable
+             * @instance
+             * @func
+             * @return {Array<TextureRegion>}
+             */
+            ex_getDefIcons: function() {
+                return [this.delegee.cableRegs[0]];
+            }
+            .setProp({
+                noSuper: true,
+                override: true,
+            }),
+
+
+            /**
+             * @override
+             * @memberof BLK_cable
+             * @instance
+             * @func
+             * @return {TextureRegion}
+             */
+            ex_getDefFullIcon: function() {
+                return this.delegee.cableRegs[0];
+            }
+            .setProp({
+                noSuper: true,
+                override: true,
             }),
 
 
@@ -284,6 +375,14 @@
                 noSuper: true,
                 override: true,
                 final: true,
+            }),
+
+
+            draw: function() {
+                comp_draw(this);
+            }
+            .setProp({
+                noSuper: true,
             }),
 
 

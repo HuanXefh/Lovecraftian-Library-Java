@@ -43,18 +43,6 @@
     };
 
 
-    /**
-     * @private
-     * @param {BLKBaseTurret} blk
-     * @return {Array<TextureRegion>}
-     */
-    function comp_icons(blk) {
-        return Core.atlas.has(blk.name + "-full") ?
-            [blk.baseRegion, Core.atlas.find(blk.name + "-full")] :
-            blk.super$icons();
-    };
-
-
 /*
   ================================================================================
   Section: Application
@@ -86,7 +74,9 @@
 
 
             icons: function() {
-                return comp_icons(this);
+                return Core.atlas.has(this.name + "-full") ?
+                    [this.baseRegion, Core.atlas.find(this.name + "-full")] :
+                    this.self.ex_getDefIcons();
             }
             .setProp({
                 noSuper: true,
