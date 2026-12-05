@@ -15,7 +15,7 @@ import mindustry.world.Build;
 import mindustry.world.Tile;
 
 /**
- * <code>DEDICATION</code>: Inspired by MultiBlockLib.
+ * {@code DEDICATION}: Inspired by MultiBlockLib.
  */
 public interface MultiBlockLinkCenterBlockFrag {
 

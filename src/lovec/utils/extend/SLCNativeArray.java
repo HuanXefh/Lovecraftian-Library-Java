@@ -359,7 +359,7 @@ public class SLCNativeArray {
 
 
     /**
-     * Used to wrap <code>Object[]</code> in native array methods.
+     * Used to wrap {@code Object[]} in native array methods.
      */
     public static void wrapCons(Object typeArr, Cons<NativeArray> cons) {
         NativeArray arr0 = Pools.obtain(LCPoolableNativeArray.class, () -> new LCPoolableNativeArray(0));
@@ -369,7 +369,7 @@ public class SLCNativeArray {
 
 
     /**
-     * Used to wrap <code>Object[]</code> in native array methods that have returned value.
+     * Used to wrap {@code Object[]} in native array methods that have returned value.
      */
     public static Object wrapFunc(Object typeArr, Func<NativeArray, Object> func) {
         NativeArray arr0 = Pools.obtain(LCPoolableNativeArray.class, () -> new LCPoolableNativeArray(0));
@@ -432,7 +432,7 @@ public class SLCNativeArray {
 
     /**
      * Variant of {@link #forEachFast} used for formatted array.
-     * Unlike the JavaScript version, this method passes the whole row array to <code>cons</code>.
+     * Unlike the JavaScript version, this method passes the whole row array to {@code cons}.
      */
     @SuppressWarnings("CollectionAddedToSelf")
     public static void forEachRow(NativeArray fArr, int ord, Cons<NativeArray> cons, boolean noWrap) {
@@ -1572,7 +1572,7 @@ public class SLCNativeArray {
 
 
     /**
-     * <code>Array.prototype.flat</code>, which doesn't exist in Rhino.
+     * {@code Array.prototype.flat}, which doesn't exist in Rhino.
      * <br> Does not support primitive type array.
      */
     public static NativeArray flatten(NativeArray arr) {

@@ -84,7 +84,7 @@ public class SLCCraftingHandler {
 
 
     /**
-     * Transfers liquid from <code>b</code> to <code>b_t</code>.
+     * Transfers liquid from {@code b} to {@code b_t}.
      */
     public static float transLiquid(Building b, @Nullable Building b_t, Liquid liq, float rate, boolean forced) {
         float amtTrans = 0f;

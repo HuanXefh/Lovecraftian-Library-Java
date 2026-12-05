@@ -10,7 +10,7 @@ import mindustry.gen.Building;
 import mindustry.world.Block;
 
 /**
- * Better <code>DrawFade</code>.
+ * Better {@code DrawFade}.
  */
 @LCJSONTypeClass
 public class LCDrawFade extends LCDrawer {

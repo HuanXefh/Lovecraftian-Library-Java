@@ -30,8 +30,8 @@ public abstract class LCContentUpdater<T> {
 
 
     /**
-     * Called right after <code>target</code> is set.
-     * <br> <code>LATER</code>.
+     * Called right after {@code target} is set.
+     * <br> {@code LATER}.
      */
     protected void targetSetInit() throws NoSuchFieldException, IllegalAccessException {
 
@@ -40,7 +40,7 @@ public abstract class LCContentUpdater<T> {
 
     /**
      * Called on client load.
-     * <br> <code>LATER</code>.
+     * <br> {@code LATER}.
      */
     protected void clientLoadInit() throws NoSuchFieldException, IllegalAccessException {
 
@@ -49,7 +49,7 @@ public abstract class LCContentUpdater<T> {
 
     /**
      * Called to update some parameters.
-     * <br> <code>LATER</code>.
+     * <br> {@code LATER}.
      */
     protected void resolve() throws NoSuchFieldException, IllegalAccessException {
 
@@ -119,7 +119,7 @@ public abstract class LCContentUpdater<T> {
 
     /**
      * Arguments of this method do not always match those of the original method.
-     * <br> For example, <code>setStats()</code> has been replaced with <code>setStats(Stats stats)</code> in v9.
+     * <br> For example, {@code setStats()} has been replaced with {@code setStats(Stats stats)} in v9.
      * <br> Mutated methods should be carefully handled in content templates (JavaScript environment) instead, do not call them from Java classes!
      */
     @Retention(RetentionPolicy.RUNTIME)

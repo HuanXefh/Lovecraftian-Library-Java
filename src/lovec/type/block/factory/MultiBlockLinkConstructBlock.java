@@ -13,7 +13,7 @@ import mindustry.world.meta.BuildVisibility;
 
 /**
  * Internal block type for multi-block structure in construction.
- * <br> <code>DEDICATION</code>: Inspired by MultiBlockLib.
+ * <br> {@code DEDICATION}: Inspired by MultiBlockLib.
  */
 public class MultiBlockLinkConstructBlock extends Block {
 

@@ -285,7 +285,7 @@ public class SLCPos {
 
     /**
      * Finds the two shared tangents between two circles.
-     * <br> <code>AI</code>
+     * <br> {@code AI}
      * @return Whether such tangents exist.
      */
     public static boolean getLinesCircleTangent(Vec2 out1_f, Vec2 out1_t, Vec2 out2_f, Vec2 out2_t, float x1, float y1, float rad1, float x2, float y2, float rad2, boolean inner) {

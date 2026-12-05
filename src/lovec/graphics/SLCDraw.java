@@ -147,7 +147,7 @@ public class SLCDraw {
 
     /**
      * Draws segmented line.
-     * <br> <code>DEDICATION</code>: Inspired by Carpe Diem.
+     * <br> {@code DEDICATION}: Inspired by Carpe Diem.
      */
     public static void segLine(TextureRegion segReg, float x1, float y1, float x2, float y2, float segScl, float strokeScl) {
         float ang = Mathf.angle(x2 - x1, y2 - y1);
@@ -171,7 +171,7 @@ public class SLCDraw {
 
     /**
      * Draws segmented line with two colors.
-     * <br> <code>AI</code>
+     * <br> {@code AI}
      */
     public static void biColorLine(float x1, float y1, float x2, float y2, Color color1, Color color2, float segLen, float off) {
         float dst = Mathf.dst(x1, y1, x2, y2);
@@ -383,7 +383,7 @@ public class SLCDraw {
 
     /**
      * Draws segmented circle with two colors.
-     * <br> <code>AI</code>
+     * <br> {@code AI}
      */
     public static void biColorCircle(float x, float y, float rad, Color color1, Color color2, float segLen, float off) {
         if(rad <= 0f || segLen <= 0f) return;
@@ -472,7 +472,7 @@ public class SLCDraw {
 
     /**
      * Draws segmented ring shape with two colors.
-     * <br> <code>AI</code>
+     * <br> {@code AI}
      */
     public static void biColorRing(float x, float y, float radIn, float radOut, Color color1, Color color2, float segLen, float off) {
         if(radOut <= radIn || segLen <= 0f) return;

@@ -20,7 +20,7 @@ public class SLCStatistics {
 
 
     /**
-     * Calculates difference between <code>xs</code> and <code>ys</code>.
+     * Calculates difference between {@code xs} and {@code ys}.
      */
     @SuppressWarnings("CollectionAddedToSelf")
     public static NativeArray difference(@Nullable NativeArray contArr, NativeArray xs, NativeArray ys) throws IllegalArgumentException {
@@ -164,7 +164,7 @@ public class SLCStatistics {
 
 
     /**
-     * Performs linear regression on <code>xs</code> and <code>ys</code>.
+     * Performs linear regression on {@code xs} and {@code ys}.
      */
     public static void performLinearRegression(NativeArray xs, NativeArray ys) throws IllegalArgumentException {
         long n = xs.getLength();

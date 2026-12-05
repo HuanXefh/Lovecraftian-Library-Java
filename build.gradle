@@ -98,3 +98,37 @@ tasks.register('deploy', Jar){
         }
     }
 }
+
+
+
+
+/* <------------------------------ custom modifications ------------------------------> */
+
+
+
+
+def lovecAnnoProcessorDir = layout.buildDirectory.dir("lovecAnnoProcessor")
+
+tasks.register('compileLovecAnnoProcessor', JavaCompile) {
+    source = fileTree("${rootDir}/src/lovecAnno")
+    classpath = files()
+    destinationDirectory = lovecAnnoProcessorDir.map{ it.dir("classes") }
+    options.release = 17
+    options.encoding = "UTF-8"
+}
+
+tasks.register('jarLovecAnnoProcessor', Jar) {
+    dependsOn compileLovecAnnoProcessor
+    archiveFileName = "lovec-anno-processor.jar"
+    destinationDirectory = lovecAnnoProcessorDir
+    from lovecAnnoProcessorDir.map { it.dir("classes") }
+    from("${rootDir}/src/lovecAnno/assets")
+}
+
+dependencies {
+    annotationProcessor files(lovecAnnoProcessorDir.map { it.file("lovec-anno-processor.jar") })
+}
+
+tasks.named('compileJava') {
+    dependsOn jarLovecAnnoProcessor
+}

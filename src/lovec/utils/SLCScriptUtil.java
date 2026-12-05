@@ -113,7 +113,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * <code>checkSubInsOfTemp(ct, tempName)</code>.
+     * {@code checkSubInsOfTemp(ct, tempName)}.
      */
     public static boolean checkTemplate(Object ct, String tempName) {
         NativeObject scope = SLCScript.toObject(SLCScript.get("__javaInternal__"));
@@ -130,7 +130,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * <code>syncChance(name, trueChance)</code>.
+     * {@code syncChance(name, trueChance)}.
      */
     public static boolean syncChance(String name, float trueChance) {
         NativeObject scope = SLCScript.toObject(SLCScript.get("__javaInternal__"));
@@ -147,7 +147,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * <code>syncChanceDelta(name, trueChance)</code>.
+     * {@code syncChanceDelta(name, trueChance)}.
      */
     public static boolean syncChanceDelta(String name, float trueChance) {
         NativeObject scope = SLCScript.toObject(SLCScript.get("__javaInternal__"));
@@ -167,7 +167,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * Gets a condition in <code>GLB_param</code>.
+     * Gets a condition in {@code GLB_param}.
      */
     @SuppressWarnings("ConstantConditions")
     public static boolean getParamCond(String name) {
@@ -176,7 +176,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * Gets a number in <code>GLB_param</code>.
+     * Gets a number in {@code GLB_param}.
      */
     public static float getParamNum(String name) {
         return SLCScript.toFloat(SLCScript.get(name, GLB_param));
@@ -184,7 +184,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * Gets a string in <code>GLB_param</code>.
+     * Gets a string in {@code GLB_param}.
      */
     public static String getParamStr(String name) {
         return SLCScript.toString(SLCScript.get(name, GLB_param));
@@ -195,7 +195,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * Gets timer state in <code>GLB_timer</code>.
+     * Gets timer state in {@code GLB_timer}.
      */
     @SuppressWarnings("ConstantConditions")
     public static boolean checkTimer(String name) {
@@ -207,7 +207,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * Fires a trigger defined in <code>BOX_trigger</code>.
+     * Fires a trigger defined in {@code BOX_trigger}.
      * The first argument should be trigger name.
      */
     public static void fireTrigger(Object... args) {
@@ -219,7 +219,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * Applies condition check base off <code>MDL_cond</code>.
+     * Applies condition check base off {@code MDL_cond}.
      */
     public static boolean checkCond(String nameFun, Object... args) {
         return (boolean) SLCScript.invoke(nameFun, MDL_cond, args);
@@ -230,7 +230,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * <code>MDL_prop.getBulX(bul)</code>.
+     * {@code MDL_prop.getBulX(bul)}.
      */
     public static float getBulX(Bullet bul) {
         return SLCScript.toFloat(SLCScript.invoke("getBulX", MDL_prop, bul));
@@ -238,7 +238,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * <code>MDL_prop.getBulY(bul)</code>.
+     * {@code MDL_prop.getBulY(bul)}.
      */
     public static float getBulY(Bullet bul) {
         return SLCScript.toFloat(SLCScript.invoke("getBulY", MDL_prop, bul));
@@ -249,7 +249,7 @@ public class SLCScriptUtil {
 
 
     /**
-     * Simply calls <code>MDL_reaction.handleReaction</code>.
+     * Simply calls {@code MDL_reaction.handleReaction}.
      */
     public static void handleReaction(Object reac1, Object reac2, float pMtp, Object t0e) {
         SLCScript.invoke("handleReaction", MDL_reaction, SLCScript.wrap(reac1), SLCScript.wrap(reac2), pMtp, SLCScript.wrap(t0e));

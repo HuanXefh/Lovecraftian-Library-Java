@@ -6,6 +6,7 @@ import arc.struct.IntSeq;
 import arc.struct.Seq;
 import arc.util.Eachable;
 import arc.util.Nullable;
+import lovec.annotation.LCJSONTypeClass;
 import lovec.annotation.LCNoJSON;
 import lovec.content.updater.BLKMultiBlockUpdater;
 import mindustry.entities.units.BuildPlan;
@@ -19,6 +20,7 @@ import mindustry.world.blocks.liquid.LiquidRouter;
 import mindustry.world.draw.DrawBlock;
 import mindustry.world.meta.BlockGroup;
 
+@LCJSONTypeClass
 public class MultiBlockLiquidRouter extends LiquidRouter implements MultiBlockLinkCenterBlockFrag, MultiBlockUniqueLinkBlockHandler {
 
 

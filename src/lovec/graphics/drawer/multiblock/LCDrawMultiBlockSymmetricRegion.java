@@ -14,7 +14,7 @@ import mindustry.world.Block;
 /**
  * Draws a non-square region that is symmetric.
  * For multi-block structure.
- * <br> <code>DEDICATION</code>: Inspired by MultiBlockLib.
+ * <br> {@code DEDICATION}: Inspired by MultiBlockLib.
  */
 @LCJSONTypeClass
 public class LCDrawMultiBlockSymmetricRegion extends LCDrawMultiBlock {

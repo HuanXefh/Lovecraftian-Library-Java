@@ -37,7 +37,7 @@ import static lovec.utils.SLCScript.*;
 
 /**
  * Utility draw methods.
- * Originally <code>MDL_draw</code> in the JavaScript part.
+ * Originally {@code MDL_draw} in the JavaScript part.
  */
 public class SLCDrawf {
 
@@ -1015,7 +1015,7 @@ public class SLCDrawf {
 
 
     /**
-     * Variant of {@link #fade} where progress is controlled by <code>prog</code> instead of <code>Time.time</code>.
+     * Variant of {@link #fade} where progress is controlled by {@code prog} instead of {@code Time.time}.
      */
     public static void fadeProg(float x, float y, @Nullable TextureRegion reg, float prog, float fadeScl, float ang, float regScl, Color color, float a, float z) {
         if(reg == null) return;
@@ -1045,7 +1045,7 @@ public class SLCDrawf {
 
 
     /**
-     * Variant of {@link #fade} where the region becomes opaque when <code>frac</code> approaches 1.0.
+     * Variant of {@link #fade} where the region becomes opaque when {@code frac} approaches 1.0.
      */
     public static void fadeAlert(float x, float y, @Nullable TextureRegion reg, float frac, float ang, float regScl, Color color, float a, float z) {
         if(reg == null) return;
@@ -1292,7 +1292,7 @@ public class SLCDrawf {
 
     /**
      * Draws liquid tile with given color.
-     * <br> <code>AI</code>
+     * <br> {@code AI}
      */
     public static void liquidTile(
         int size, float x, float y, int rot, float padLeft, float padRight, float padTop, float padBottom,

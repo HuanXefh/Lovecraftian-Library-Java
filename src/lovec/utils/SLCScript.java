@@ -330,7 +330,7 @@ public class SLCScript {
 
 
     /**
-     * Variant of {@link #invoke} with <code>this</code> passed.
+     * Variant of {@link #invoke} with {@code this} passed.
      */
     @SuppressWarnings("ConstantConditions")
     public static @Nullable Object thisInvoke(String nameFun, Scriptable scope, Scriptable thisObj, Object... args) throws NullPointerException {
@@ -377,7 +377,7 @@ public class SLCScript {
 
 
     /**
-     * Whether an instance is created with Rhino <code>JavaAdapter</code>.
+     * Whether an instance is created with Rhino {@code JavaAdapter}.
      */
     public static boolean hasDelegee(Object ins) {
         return ins.getClass().getName().startsWith("adapter");
@@ -385,7 +385,7 @@ public class SLCScript {
 
 
     /**
-     * Gets delegee of an instance created with Rhino <code>JavaAdapter</code>.
+     * Gets delegee of an instance created with Rhino {@code JavaAdapter}.
      */
     public static @Nullable NativeObject getDelegee(Object ins) throws NoSuchFieldException, IllegalAccessException {
         return (NativeObject) ins.getClass().getDeclaredField("delegee").get(ins);
@@ -393,7 +393,7 @@ public class SLCScript {
 
 
     /**
-     * Whether an instance created with Rhino <code>JavaAdapter</code> has some property.
+     * Whether an instance created with Rhino {@code JavaAdapter} has some property.
      */
     public static boolean instanceHas(Object ins, String nameProp) throws NoSuchFieldException, IllegalAccessException {
         return hasDelegee(ins) && instanceGet(ins, nameProp) != null;
@@ -401,7 +401,7 @@ public class SLCScript {
 
 
     /**
-     * Gets a property in an instance created with Rhino <code>JavaAdapter</code>.
+     * Gets a property in an instance created with Rhino {@code JavaAdapter}.
      */
     public static @Nullable Object instanceGet(Object ins, String nameProp) throws NoSuchFieldException, IllegalAccessException {
         NativeObject delegee = getDelegee(ins);
@@ -410,7 +410,7 @@ public class SLCScript {
 
 
     /**
-     * Sets a property in an instance created with Rhino <code>JavaAdapter</code>.
+     * Sets a property in an instance created with Rhino {@code JavaAdapter}.
      */
     public static void instanceSet(Object ins, String[] nameProps, Object... vals) throws NoSuchFieldException, IllegalAccessException {
         NativeObject delegee = getDelegee(ins);
@@ -428,7 +428,7 @@ public class SLCScript {
 
 
     /**
-     * Invokes a Java method created with Rhino <code>JavaAdapter</code>.
+     * Invokes a Java method created with Rhino {@code JavaAdapter}.
      */
     public static @Nullable Object instanceInvoke(Object ins, String nameFun, Object... args) throws IllegalArgumentException, NoSuchMethodException, InvocationTargetException, IllegalAccessException {
         if(args.length > objClss.length) throw new IllegalArgumentException("Argument length out of bound: " + args.length + ">" + objClss.length);

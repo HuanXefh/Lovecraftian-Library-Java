@@ -60,7 +60,7 @@ public class SLCNumber {
 
 
     /**
-     * Gets a random frequency with <code>p</code> as the chance to occur.
+     * Gets a random frequency with {@code p} as the chance to occur.
      */
     public static int randFreq(@Nullable Rand rand, int n, float p) {
         if(n == 0) return 0;

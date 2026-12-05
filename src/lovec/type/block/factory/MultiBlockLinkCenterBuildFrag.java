@@ -4,7 +4,7 @@ import arc.struct.Seq;
 import mindustry.gen.Building;
 
 /**
- * <code>DEDICATION</code>: Inspired by MultiBlockLib.
+ * {@code DEDICATION}: Inspired by MultiBlockLib.
  */
 public interface MultiBlockLinkCenterBuildFrag {
 

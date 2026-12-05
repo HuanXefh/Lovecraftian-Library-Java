@@ -17,7 +17,7 @@ import mindustry.world.blocks.production.GenericCrafter;
 
 /**
  * Multi-block version of {@link GenericCrafter}.
- * <br> <code>DEDICATION</code>: Inspired by MultiBlockLib.
+ * <br> {@code DEDICATION}: Inspired by MultiBlockLib.
  */
 @LCJSONTypeClass
 public class MultiBlockCrafter extends GenericCrafter implements MultiBlockLinkCenterBlockFrag {

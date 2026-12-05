@@ -20,7 +20,7 @@ import mindustry.world.Block;
 
 /**
  * Draws piled items.
- * <br> <code>DEDICATION</code>: Inspired by Psammos.
+ * <br> {@code DEDICATION}: Inspired by Psammos.
  */
 @LCJSONTypeClass
 public class LCDrawItemPile extends LCDrawer {

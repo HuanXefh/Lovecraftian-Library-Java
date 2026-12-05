@@ -42,7 +42,7 @@ public class SLCProbability {
 
     /**
      * Generates normal distribution.
-     * <br> <code>REFERENCE</code>: Marsaglia polar method.
+     * <br> {@code REFERENCE}: Marsaglia polar method.
      */
     public static double[] normalDistribution(int size, double mu, double sigma) {
         double[] result = new double[size];

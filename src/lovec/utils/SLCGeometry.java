@@ -82,8 +82,8 @@ public class SLCGeometry {
 
     /**
      * Whether back side region should be displayed.
-     * <br> <code>JSFUN</code>: b.ex_shouldBlendBackSide
-     * <br> <code>JSFUN</code>: b.ex_shouldBlendFlankSide
+     * <br> {@code JSFUN}: b.ex_shouldBlendBackSide
+     * <br> {@code JSFUN}: b.ex_shouldBlendFlankSide
      */
     public static boolean showBackSide(Building b) throws InvocationTargetException, NoSuchMethodException, IllegalAccessException {
         Building b_f = b.nearby((b.rotation + 2) % 4);
@@ -101,7 +101,7 @@ public class SLCGeometry {
 
     /**
      * Whether back side region should be displayed.
-     * <br> <code>JSFUN</code>: b.ex_shouldBlendFrontSide
+     * <br> {@code JSFUN}: b.ex_shouldBlendFrontSide
      */
     public static boolean showFrontSide(Building b) throws InvocationTargetException, NoSuchMethodException, IllegalAccessException {
         Building b_t = b.nearby(b.rotation);
