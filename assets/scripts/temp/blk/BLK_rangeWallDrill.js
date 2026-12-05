@@ -244,7 +244,7 @@
         if(b.isPayload()) return;
 
         let color = Tmp.c1.set(b.block.heatColor).lerp(b.block.boostHeatColor, b.boostWarmup);
-        let glowA = b.warmup * (b.block.heatColor.a * (1.0 - b.block.heatPulse + Mathf.absin(b.block.heatPulseScl, b.block.heatPulse)));
+        let glowA = b.warmup * (b.block.heatColor.a * (1.0 - b.block.heatPulse + Mathf.absin(GLB_var.time, b.block.heatPulseScl, b.block.heatPulse)));
 
         if(b.block.glowRegion.found()) {
             processZ(Layer.blockAdditive);

@@ -196,7 +196,7 @@
             ob = GLB_var.world.build(posInt);
             if(ob != null) {
                 Tmp.c1.set(GLB_color.accent);
-                Tmp.c1.a = Mathf.absin(4.0, 1.0);
+                Tmp.c1.a = Mathf.absin(GLB_var.time, 4.0, 1.0);
                 Drawf.selected(ob, Tmp.c1);
             };
         });

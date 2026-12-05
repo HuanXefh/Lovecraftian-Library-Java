@@ -362,7 +362,7 @@
                     ob => ob.dst(this) >= this.block.laserRange * Vars.tilesize * this.block.delegee.minRadFrac && this.block.linkValid(this, ob),
                     ob => {
                         Tmp.c1.set(GLB_color.accent);
-                        Tmp.c1.a = Mathf.absin(4.0, 1.0);
+                        Tmp.c1.a = Mathf.absin(GLB_var.time, 4.0, 1.0);
                         Drawf.selected(ob, Tmp.c1);
                     },
                 );

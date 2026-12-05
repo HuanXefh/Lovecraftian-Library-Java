@@ -430,7 +430,7 @@ public class SLCDrawf {
         SLCDraw.processZ(-1f, SLCDraw.SHADOW_REGION_Z_IND);
         SLCDraw.processZ(Layer.block + 0.11f, SLCDraw.GLOW_REGION_Z_IND);
         Lines.stroke(8f * strokeScl);
-        Draw.alpha(glowA * (0.4f + Mathf.absin(15f, 0.6f)) * 0.25f);
+        Draw.alpha(glowA * (0.4f + Mathf.absin(SLCVersionResolver.time, 15f, 0.6f)) * 0.25f);
         Draw.blend(Blending.additive);
         Lines.line(wireGlowReg, x1 + dx, y1 + dy, x2 - dx, y2 - dy, false);
         Draw.blend();
@@ -1078,7 +1078,7 @@ public class SLCDrawf {
         if(reg == null) return;
 
         SLCDraw.processZ(z, SLCDraw.GLOW_REGION_Z_IND);
-        Draw.color(color, a * (1f - pulse + Mathf.absin(pulseScl, pulse)));
+        Draw.color(color, a * (1f - pulse + Mathf.absin(SLCVersionResolver.time, pulseScl, pulse)));
         Draw.blend(Blending.additive);
         Draw.rect(reg, x, y, ang);
         Draw.blend();
@@ -1363,7 +1363,7 @@ public class SLCDrawf {
      * Draws circular light.
      */
     public static void light(float x, float y, float warmup, float rad, float size, Color color, float a, float sinScl, float sinMag) {
-        Drawf.light(x, y, (rad + Mathf.absin(sinScl, sinMag)) * warmup * size, color, a);
+        Drawf.light(x, y, (rad + Mathf.absin(SLCVersionResolver.time, sinScl, sinMag)) * warmup * size, color, a);
     };
     // Overload
     public static void light(float x, float y, float warmup, float rad, float size, Color color, float a) {

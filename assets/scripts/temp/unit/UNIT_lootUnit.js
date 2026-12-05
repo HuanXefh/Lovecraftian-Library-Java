@@ -148,7 +148,7 @@
         if(MDL_cond.isHot(unit)) {
             Draw.blend(Blending.additive);
             Draw.mixcol(GLB_color.heatMix, 1.0);
-            Draw.alpha((0.5 + Mathf.absin(10.0, 0.5)) * 0.75);
+            Draw.alpha((0.5 + Mathf.absin(GLB_var.time, 10.0, 0.5)) * 0.75);
             Draw.rect(unit.item().fullIcon, unit.x, unit.y, regW, regW, unit.rotation);
             Draw.blend();
         };

@@ -871,7 +871,7 @@
                 if(GLB_param.SHOULD_DRAW_RECIPE_ICON) {
                     let icon = this.self.ex_getRcIcon();
                     if(icon != null) {
-                        let regScl = Math.min(this.block.size * 0.5, 2.0) * (Mathf.absin(12.0, 0.3) + 1.0);
+                        let regScl = Math.min(this.block.size * 0.5, 2.0) * (Mathf.absin(GLB_var.time, 12.0, 0.3) + 1.0);
                         Draw.color(0, 0, 0, 0.75);
                         Draw.rect("circle-shadow", this.x, this.y, 13.5 * regScl, 13.5 * regScl);
                         Draw.color();

@@ -129,7 +129,7 @@
             SLCDrawf.textSelect(b, MDL_bundle.getInfo("lovec", "text-rod-len") + " " + b.delegee.graphCur.getSize(), b.delegee.graphCur.getSize() <= b.block.delegee.maxRodAmt);
             b.delegee.graphCur.each((ob, vert) => {
                 Tmp.c1.set(GLB_color.accent);
-                Tmp.c1.a = Mathf.absin(4.0, 1.0);
+                Tmp.c1.a = Mathf.absin(GLB_var.time, 4.0, 1.0);
                 Drawf.selected(ob, Tmp.c1);
             });
         };
