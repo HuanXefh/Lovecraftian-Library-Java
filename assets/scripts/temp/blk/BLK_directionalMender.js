@@ -167,7 +167,6 @@
         /**
          * A tiny mender that repairs the building in front of it.
          * No optional input since I don't need it.
-         * <br> Can heal enemy blocks, just for fun :D
          * <br> `SINGLESIZE`
          * @class BLK_directionalMender
          * @extends BLK_baseMender

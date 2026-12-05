@@ -91,7 +91,7 @@
         MDL_table.btnCfg(
             tb, b,
             b => {
-                b.configure("SPEC: lear");
+                b.configure("SPEC: clear");
                 b.deselect();
             },
             GLB_varGen.icons.cross,

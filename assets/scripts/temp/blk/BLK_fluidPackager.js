@@ -402,6 +402,25 @@
             },
 
 
+            /**
+             * `REALIZED`
+             * @override
+             * @memberof B_fluidPackager
+             * @instance
+             * @func
+             * @return {TextureRegion|null}
+             */
+            ex_getRcIcon: function() {
+                return this.delegee.packageOutputCur == null ?
+                    null :
+                    this.delegee.packageOutputCur.uiIcon;
+            }
+            .setProp({
+                noSuper: true,
+                override: true,
+            }),
+
+
         }),
 
 

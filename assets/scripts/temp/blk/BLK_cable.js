@@ -251,8 +251,8 @@
             }),
 
 
-            drawPlanRegion: function(bPlan, bPlanSeq) {
-                let bits = this.getTiling(bPlan, bPlanSeq);
+            drawPlanRegion: function(bPlan, bPlans) {
+                let bits = this.getTiling(bPlan, bPlans);
                 if(bits == null) return;
                 let reg = this.delegee.cableRegs[bits[0]];
                 Draw.rect(reg, bPlan.drawx(), bPlan.drawy(), reg.width * bits[1] * reg.scl(), reg.height * bits[2] * reg.scl(), bPlan.rotation * 90.0);
