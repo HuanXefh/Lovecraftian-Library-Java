@@ -110,6 +110,14 @@
          * @default null
          */
         recolorRegStr: null,
+        /**
+         * `PARAM`: See {@link RS_intermediateItem#skipRecipeAssign}.
+         * @memberof RS_intermediateFluid
+         * @instance
+         * @type {boolean}
+         * @default false
+         */
+        skipRecipeAssign: false,
 
 
         /* <------------------------------ internal ------------------------------> */

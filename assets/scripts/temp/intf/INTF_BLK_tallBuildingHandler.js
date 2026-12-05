@@ -90,7 +90,7 @@
             stats.add(Stat.itemsMoved, 60.0 / blk.delegee.itemLifterTime, StatUnit.itemsSecond);
         };
         if(blk.delegee.isTallItemBuilding || blk.delegee.isTallLiqBuilding || blk.delegee.isItemLifter || blk.delegee.isLiqLifter) {
-            stats.add(fetchStats("lovec", "heighttier"), blk.delegee.heightTier);
+            stats.add(fetchStat("lovec", "blk-heighttier"), blk.delegee.heightTier);
         };
     };
 

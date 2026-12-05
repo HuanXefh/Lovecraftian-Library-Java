@@ -1,4 +1,4 @@
-package lovec.graphics.drawer.multiblock;
+package lovec.graphics.drawer;
 
 import arc.Core;
 import arc.graphics.Blending;
@@ -8,7 +8,6 @@ import arc.graphics.g2d.TextureRegion;
 import arc.math.Mathf;
 import arc.util.Tmp;
 import lovec.annotation.LCJSONTypeClass;
-import lovec.graphics.drawer.LCDrawer;
 import lovec.utils.SLCVersionResolver;
 import mindustry.gen.Building;
 import mindustry.graphics.Drawf;
@@ -62,7 +61,7 @@ public class LCDrawPlasma extends LCDrawer {
     public void drawLight(Building b) {
         if(hasLight) {
             calcRotatedOff(Tmp.v1, b.rotation).add(b);
-            Drawf.light(Tmp.v1.x, Tmp.v1.y, (110f + Mathf.absin(5f, 5f)) * b.warmup(), Tmp.c1.set(color2).lerp(color1, Mathf.absin(7f, 0.2f)), 0.8f * b.warmup());
+            Drawf.light(Tmp.v1.x, Tmp.v1.y, (110f + Mathf.absin(SLCVersionResolver.time, 5f, 5f)) * b.warmup(), Tmp.c1.set(color2).lerp(color1, Mathf.absin(SLCVersionResolver.time, 7f, 0.2f)), 0.8f * b.warmup());
         };
     };
 

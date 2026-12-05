@@ -641,6 +641,7 @@
         };
         b.efficiency = 0.0;
         b.delegee.lastOptEffc = 1.0;
+        b.delegee.rcEffc = 0.0;
         b.delegee.rcEffcMeanArr.clear();
 
         b.proximity.each(ob => {

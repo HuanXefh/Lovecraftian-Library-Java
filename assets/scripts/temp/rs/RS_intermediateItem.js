@@ -111,6 +111,14 @@
          * @default null
          */
         recolorRegStr: null,
+        /**
+         * `PARAM`: If true, this intermediate won't be used for recipe generation.
+         * @memberof RS_intermediateItem
+         * @instance
+         * @type {boolean}
+         * @default false
+         */
+        skipRecipeAssign: false,
 
 
         /* <------------------------------ vanilla ------------------------------> */

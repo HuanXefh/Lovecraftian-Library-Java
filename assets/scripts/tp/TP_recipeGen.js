@@ -256,7 +256,7 @@
         );
         this.handleCtLi(
             rc,
-            GLB_varGen.tagIntmdsMap.get("rs-sol").filter(liq => liq.delegee.intmdParent != null && SLCDBFileHandler.read("liquid-solvent", liq.delegee.solvent) != null),
+            GLB_varGen.tagIntmdsMap.get("rs-sol").filter(liq => !liq.delegee.skipRecipeAssign && liq.delegee.intmdParent != null && SLCDBFileHandler.read("liquid-solvent", liq.delegee.solvent) != null),
             null,
             metaObj,
             (liq, metaObj) => {
@@ -376,7 +376,7 @@
         );
         this.handleCtLi(
             rc,
-            GLB_varGen.tagIntmdsMap.get("rs-sol").filter(liq => liq.delegee.intmdParent != null && SLCDBFileHandler.read("liquid-solvent", liq.delegee.solvent) != null),
+            GLB_varGen.tagIntmdsMap.get("rs-sol").filter(liq => !liq.delegee.skipRecipeAssign && liq.delegee.intmdParent != null && SLCDBFileHandler.read("liquid-solvent", liq.delegee.solvent) != null),
             null,
             metaObj,
             (liq, metaObj) => {
@@ -424,7 +424,7 @@
 
             this.handleCtLi(
                 rc,
-                GLB_varGen.tagIntmdsMap.get("rs-dust").filter(item => !DB_recipe.db["genData"]["pulverization"]["main"].colIncludes(item.name, 2, 0) && !item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2") && !GLB_varGen.tagIntmdsMap.get("rs-chunks").some(oitem => item.delegee.intmdParent === oitem.delegee.intmdParent)),
+                GLB_varGen.tagIntmdsMap.get("rs-dust").filter(item => !item.delegee.skipRecipeAssign && !DB_recipe.db["genData"]["pulverization"]["main"].colIncludes(item.name, 2, 0) && !item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2") && !GLB_varGen.tagIntmdsMap.get("rs-chunks").some(oitem => item.delegee.intmdParent === oitem.delegee.intmdParent)),
                 null,
                 metaObj,
                 (item, metaObj) => ({
@@ -601,7 +601,7 @@
 
         this.handleCtLi(
             rc,
-            GLB_varGen.tagIntmdsMap.get("rs-chunks").filter(item => !DB_recipe.db["genData"]["crushing"]["rock"].colIncludes(item.name, 2, 0) && !item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2")),
+            GLB_varGen.tagIntmdsMap.get("rs-chunks").filter(item => !item.delegee.skipRecipeAssign && !DB_recipe.db["genData"]["crushing"]["rock"].colIncludes(item.name, 2, 0) && !item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2")),
             null,
             metaObj,
             (item, metaObj) => ({
@@ -736,7 +736,7 @@
         if(mode === "main") {
             this.handleCtLi(
                 rc,
-                GLB_varGen.tagIntmdsMap.get("rs-dust").filter(item => !item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2")),
+                GLB_varGen.tagIntmdsMap.get("rs-dust").filter(item => !item.delegee.skipRecipeAssign && !item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2")),
                 null,
                 metaObj,
                 (item, metaObj) => ({
@@ -755,7 +755,7 @@
         } else if(mode === "concentrate") {
             this.handleCtLi(
                 rc,
-                GLB_varGen.tagIntmdsMap.get("rs-chunks").concat(GLB_varGen.tagIntmdsMap.get("rs-dust")).filter(item => item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2")),
+                GLB_varGen.tagIntmdsMap.get("rs-chunks").concat(GLB_varGen.tagIntmdsMap.get("rs-dust")).filter(item => !item.delegee.skipRecipeAssign && item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2")),
                 null,
                 metaObj,
                 (item, metaObj) => ({
