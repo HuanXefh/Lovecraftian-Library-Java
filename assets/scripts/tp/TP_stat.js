@@ -31,6 +31,7 @@
     newStat("lovec", "blk-minr");
     newStat("lovec", "blk-cd");
     newStat("lovec", "blk-cdinit");
+    newStat("lovec", "blk-heighttier");
     newStat("lovec", "blk-canexplode");
     newStat("lovec", "blk-explor");
     newStat("lovec", "blk-explodmg");

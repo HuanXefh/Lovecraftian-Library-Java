@@ -913,7 +913,7 @@
      * @return {boolean}
      */
     const isIrregularUnit = function(unit) {
-        return unit.internal || isLoot(unit);
+        return unit.internal || checkSubInsOfTemp(unit.type, "UNIT_technicalUnit");
     };
     exports.isIrregularUnit = isIrregularUnit;
 

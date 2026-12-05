@@ -89,6 +89,9 @@
         if(blk.delegee.isItemLifter) {
             stats.add(Stat.itemsMoved, 60.0 / blk.delegee.itemLifterTime, StatUnit.itemsSecond);
         };
+        if(blk.delegee.isTallItemBuilding || blk.delegee.isTallLiqBuilding || blk.delegee.isItemLifter || blk.delegee.isLiqLifter) {
+            stats.add(fetchStats("lovec", "heighttier"), blk.delegee.heightTier);
+        };
     };
 
 
@@ -130,6 +133,14 @@
                      * @default false
                      */
                     isTallLiqBuilding: false,
+                    /**
+                     * `PARAM`: Height of this block.
+                     * @memberof INTF_BLK_tallBuildingHandler
+                     * @instance
+                     * @type {number}
+                     * @default 0
+                     */
+                    heightTier: 0,
                     /**
                      * `PARAM`: Cooldown between each item transported.
                      * @memberof INTF_BLK_tallBuildingHandler
@@ -212,7 +223,7 @@
 
             acceptItem: function(b_f, item) {
                 return !this.block.delegee.isItemLifter ?
-                    b_f === this || tryJsProp(b_f.block, "isItemLifter", false) :
+                    b_f === this || (tryJsProp(b_f.block, "isItemLifter", false) && b_f.block.delegee.heightTier >= this.block.delegee.heightTier) :
                     this.block.consumesItem(item) ?
                         this.super$acceptItem(b_f, item) :
                         this.delegee.itemLifterTimeCur >= this.block.delegee.itemLifterTime && this.front() != null && tryJsProp(this.front().block, "isTallItemBuilding", false) && this.front().acceptItem(this, item);
@@ -279,7 +290,7 @@
 
             acceptLiquid: function(b_f, liq) {
                 return !this.block.delegee.isLiqLifter ?
-                    b_f === this || tryJsProp(b_f.block, "isLiqLifter", false) :
+                    b_f === this || (tryJsProp(b_f.block, "isLiqLifter", false) && b_f.block.delegee.heightTier >= this.block.delegee.heightTier) :
                     this.block.consumesLiquid(liq) ?
                         this.super$acceptLiquid(b_f, liq) :
                         this.front() != null && tryJsProp(this.front().block, "isTallLiqBuilding", false) && this.front().acceptLiquid(this, item);
