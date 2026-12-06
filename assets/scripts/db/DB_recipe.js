@@ -826,6 +826,8 @@ const db = {
             "mixer", "sedimentation", "sedimentation",
             "mixer", "alloying", "alloying",
 
+            "purifier", "slurry", "slurry-thickening",
+
             "reactor", "gas", "gas-reaction",
             "reactor", "liquid", "liquid-reaction",
             "reactor", "melt", "melt-reaction",
@@ -1177,6 +1179,13 @@ const db = {
              * @lovecAutoRecipe
              */
             float: [],
+
+
+            /**
+             * @type {RecipeRawData2Array}
+             * @lovecAutoRecipe
+             */
+            slurry: [],
 
 
         },

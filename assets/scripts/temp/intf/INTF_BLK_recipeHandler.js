@@ -877,14 +877,17 @@
             }),
 
 
-            outputsItems: function() {
-                return MDL_recipe.checkAnyItemOutput(this.delegee.rcMdl);
+            outputsItems: function thisFun() {
+                if(thisFun.tmpCond == null) {
+                    thisFun.tmpCond = MDL_recipe.checkAnyItemOutput(this.delegee.rcMdl)
+                };
+                return thisFun.tmpCond;
             }
             .setProp({
                 noSuper: true,
                 boolMode: "and",
-            })
-            .setCache(),
+                tmpCond: null,
+            }),
 
 
             emitsHeat: function() {
