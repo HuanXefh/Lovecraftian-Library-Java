@@ -49,6 +49,8 @@
         blk.self.ex_addLogicF(LogicProp.payloadType, b => b.delegee.lastDumpPay == null ? null : b.delegee.lastDumpPay.content());
         blk.self.ex_addLogicF(LogicProp.totalPayload, b => SLCNativeObject.numSum(b.delegee.payStockObj, floatf2((nameCt, amt) => FRAG_payload.getPaySize(nameCt) * amt)));
         blk.self.ex_addLogicF(LogicProp.payloadCapacity, b => blk.delegee.payAmtCap);
+
+        blk.self.ex_addEffcMtpF(b => b.delegee.blk$hasPayInput && !b.cheating() && !b.self.ex_checkPayCons() ? 0.0 : 1.0);
     };
 
 
@@ -139,18 +141,6 @@
     /**
      * @private
      * @param {INTFBPayloadBlock} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        if(b.delegee.blk$hasPayInput && !b.cheating() && !b.self.ex_checkPayCons()) {
-            b.efficiency = 0.0;
-        };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBPayloadBlock} b
      * @param {Table} tb
      * @return {void}
      */
@@ -163,16 +153,6 @@
             )).growX();
             tb.row();
         };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBPayloadBlock} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
     };
 
 
@@ -423,14 +403,6 @@
             }),
 
 
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                skipCondition: skipCondition,
-            }),
-
-
             shouldConsume: function() {
                 return !this.delegee.blk$hasPayOutput || this.delegee.payAmtTotalAfterProd <= this.block.delegee.payAmtCap;
             }
@@ -444,21 +416,6 @@
                 comp_displayBars(this, tb);
             }
             .setProp({
-                skipCondition: skipCondition,
-            }),
-
-
-            /**
-             * @memberof INTF_B_payloadBlock
-             * @instance
-             * @func
-             * @return {void}
-             */
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                noSuper: true,
                 skipCondition: skipCondition,
             }),
 

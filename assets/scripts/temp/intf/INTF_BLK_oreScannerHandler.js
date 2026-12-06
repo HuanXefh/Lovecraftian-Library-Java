@@ -24,6 +24,16 @@
 
     /**
      * @private
+     * @param {INTFBLKOreScannerHandler} blk
+     * @return {void}
+     */
+    function comp_init(blk) {
+        blk.self.ex_addEffcMtpF(b => !b.delegee.requiresScanner ? 1.0 : b.delegee.scannerCur == null ? 0.0 : b.delegee.scannerCur.self.ex_getScanFrac());
+    };
+
+
+    /**
+     * @private
      * @param {INTFBOreScannerHandler} b
      * @return {void}
      */
@@ -42,33 +52,11 @@
      * @param {INTFBOreScannerHandler} b
      * @return {void}
      */
-    function comp_updateEfficiencyMultiplier(b) {
-        if(b.delegee.requiresScanner) {
-            b.efficiency *= b.delegee.scannerCur == null ? 0.0 : b.delegee.scannerCur.self.ex_getScanFrac();
-        };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBOreScannerHandler} b
-     * @return {void}
-     */
     function comp_drawSelect(b) {
         if(!b.delegee.requiresScanner) return;
         b.delegee.scannerCur == null ?
             SLCDrawf.textSelect(b, MDL_bundle.getInfo("lovec", "text-no-scanner"), false, b.block.delegee.noScannerTextOffTy) :
             SLCDrawf.connectorArea(b, b.delegee.scannerCur);
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBOreScannerHandler} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
     };
 
 
@@ -105,6 +93,11 @@
 
 
                 };
+            },
+
+
+            init: function() {
+                comp_init(this);
             },
 
 
@@ -156,22 +149,9 @@
             },
 
 
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            },
-
-
             drawSelect: function() {
                 comp_drawSelect(this);
             },
-
-
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                noSuper: true,
-            }),
 
 
         }),

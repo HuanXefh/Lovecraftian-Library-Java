@@ -25,6 +25,16 @@
     /**
      * @private
      * @param {INTFBLKSameBlockRestrictionHandler} blk
+     * @return {void}
+     */
+    function comp_init(blk) {
+        blk.self.ex_addEffcMtpF(b => b.delegee.placeRestrictEffc);
+    };
+
+
+    /**
+     * @private
+     * @param {INTFBLKSameBlockRestrictionHandler} blk
      * @param {Stats} stats
      * @return {void}
      */
@@ -104,26 +114,6 @@
     };
 
 
-    /**
-     * @private
-     * @param {INTFBSameBlockRestrictionHandler} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        b.efficiency *= b.delegee.placeRestrictEffc;
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBSameBlockRestrictionHandler} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
-    };
-
-
 /*
   ================================================================================
   Section: Application
@@ -193,6 +183,11 @@
 
 
                 };
+            },
+
+
+            init: function() {
+                comp_init(this);
             },
 
 
@@ -289,25 +284,6 @@
             updateTile: function() {
                 comp_updateTile(this);
             },
-
-
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            },
-
-
-            /**
-             * @memberof INTF_B_sameBlockRestrictionHandler
-             * @instance
-             * @func
-             * @return {void}
-             */
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                noSuper: true,
-            }),
 
 
         }),

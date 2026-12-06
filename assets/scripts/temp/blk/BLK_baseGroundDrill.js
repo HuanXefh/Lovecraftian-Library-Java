@@ -34,6 +34,8 @@
      */
     function comp_init(blk) {
         blk.delegee.skipDepthOreMethod = !blk.delegee.canMineDepthOre;
+
+        blk.self.ex_addEffcMtpF(b => b.delegee.maxDepthLvl < b.delegee.depthLvlReqCur ? 0.0 : 1.0);
     };
 
 
@@ -138,18 +140,6 @@
      */
     function comp_pickedUp(b) {
         b.delegee.requiresScanner = false;
-    };
-
-
-    /**
-     * @private
-     * @param {BBaseGroundDrill} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        if(b.delegee.maxDepthLvl < b.delegee.depthLvlReqCur) {
-            b.efficiency = 0.0;
-        };
     };
 
 
@@ -321,11 +311,6 @@
 
             pickedUp: function() {
                 comp_pickedUp(this);
-            },
-
-
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
             },
 
 

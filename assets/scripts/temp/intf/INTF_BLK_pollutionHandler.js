@@ -42,6 +42,10 @@
      */
     function comp_init(blk) {
         blk.delegee.polTol = MDL_pollution.getPolTol(blk);
+
+        if(blk.delegee.polTol > 0.0) {
+            blk.self.ex_addEffcMtpF(b => b.delegee.polEffc);
+        };
     };
 
 
@@ -70,26 +74,6 @@
         if(b.delegee.polEffc < 1.0 && Mathf.chanceDelta(0.03)) {
             MDL_effect.corrosion(b.x, b.y, b.block.size, GLB_color.pollution);
         };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBPollutionHandler} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        b.efficiency *= b.delegee.polEffc;
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBPollutionHandler} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
     };
 
 
@@ -217,23 +201,6 @@
                 comp_updateTile(this);
             }
             .setProp({
-                skipCondition: skipCondition,
-            }),
-
-
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                skipCondition: skipCondition,
-            }),
-
-
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                noSuper: true,
                 skipCondition: skipCondition,
             }),
 

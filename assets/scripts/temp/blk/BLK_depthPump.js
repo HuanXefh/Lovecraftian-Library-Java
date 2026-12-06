@@ -33,6 +33,16 @@
      * @param {BLKDepthPump} blk
      * @return {void}
      */
+    function comp_init(blk) {
+        blk.self.ex_addEffcMtpF(b => b.delegee.maxDepthLvl < b.delegee.depthLvlReqCur ? 0.0 : 1.0);
+    };
+
+
+    /**
+     * @private
+     * @param {BLKDepthPump} blk
+     * @return {void}
+     */
     function comp_load(blk) {
         blk.delegee.liqReg = fetchRegionOrNull(blk, "-liquid");
     };
@@ -111,18 +121,6 @@
     function comp_onProximityUpdate(b) {
         if(b.delegee.dynaAttrRs != null) {
             b.delegee.depthLvlReqCur = b.block.self.ex_calcDpLvlReq(b.tileX(), b.tileY(), b.delegee.dynaAttrRs);
-        };
-    };
-
-
-    /**
-     * @private
-     * @param {BDepthPump} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        if(b.delegee.maxDepthLvl < b.delegee.depthLvlReqCur) {
-            b.efficiency = 0.0
         };
     };
 
@@ -235,6 +233,11 @@
 
         })
         .setMethod({
+
+
+            init: function() {
+                comp_init(this);
+            },
 
 
             load: function() {
@@ -362,11 +365,6 @@
 
             onProximityUpdate: function() {
                 comp_onProximityUpdate(this);
-            },
-
-
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
             },
 
 

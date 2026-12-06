@@ -44,6 +44,8 @@
         blk.config(JAVA.float, (b, f) => {
             b.delegee.tempSet = f;
         });
+
+        blk.self.ex_addEffcMtpF(b => b.cheating() ? 1.0 : b.delegee.furnEffc);
     };
 
 
@@ -98,32 +100,12 @@
     /**
      * @private
      * @param {INTFBElectricFurnaceBlock} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        b.efficiency *= b.cheating() ? 1.0 : b.delegee.furnEffc;
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBElectricFurnaceBlock} b
      * @param {Table} tb
      * @return {void}
      */
     function comp_buildConfiguration(b, tb) {
         tb.row();
         b.self.ex_buildTempSlider(tb);
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBElectricFurnaceBlock} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
     };
 
 
@@ -299,11 +281,6 @@
             },
 
 
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            },
-
-
             warmupTarget: function() {
                 return this.cheating() ? 1.0 : this.self.ex_getHeatFrac();
             }
@@ -315,20 +292,6 @@
             buildConfiguration: function(tb) {
                 comp_buildConfiguration(this, tb);
             },
-
-
-            /**
-             * @memberof INTF_B_electricFurnaceBlock
-             * @instance
-             * @func
-             * @return {void}
-             */
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                noSuper: true,
-            }),
 
 
             /**

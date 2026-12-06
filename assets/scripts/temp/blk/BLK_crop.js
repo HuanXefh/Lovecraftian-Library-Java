@@ -54,6 +54,8 @@
             };
         });
 
+        blk.self.ex_addEffcMtpF(b => b.delegee.growEffc);
+
         blk.delegee.cropParent = MDL_content.getCt(blk.delegee.cropParent, ContentGetModes.RS);
         if(blk.delegee.cropParent != null) {
             if(!Vars.headless) {
@@ -229,16 +231,6 @@
         if(b.delegee.stageUpdateScr != null) {
             b.delegee.stageUpdateScr(b);
         };
-    };
-
-
-    /**
-     * @private
-     * @param {BCrop} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        b.efficiency *= b.delegee.growEffc;
     };
 
 
@@ -813,11 +805,6 @@
 
             updateTile: function() {
                 comp_updateTile(this);
-            },
-
-
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
             },
 
 

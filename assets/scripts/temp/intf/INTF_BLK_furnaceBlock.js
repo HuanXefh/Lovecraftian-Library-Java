@@ -42,6 +42,8 @@
                     Math.round(blk.itemCapacity * 0.25);
         };
 
+        blk.self.ex_addEffcMtpF(b => b.cheating() ? 1.0 : b.delegee.furnEffc);
+
         MDL_event.onLoadPost(() => {
             MDL_fuel.getFuelArr(blk).forEachFast(rs => {
                 rs instanceof Item ?
@@ -179,16 +181,6 @@
     /**
      * @private
      * @param {INTFBFurnaceBlock} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        b.efficiency *= b.cheating() ? 1.0 : b.delegee.furnEffc;
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBFurnaceBlock} b
      * @param {Building} b_f
      * @param {Item} item
      * @return {boolean}
@@ -232,16 +224,6 @@
             b.delegee.fuelPonCur = SLCCraftingHandler.addLiquid(b, b, fuel, -pon * b.block.delegee.fuelConsMtp * GLB_var.timeParam.heatIntv, false, false, true);
             b.delegee.fuelEffc = Math.min(b.delegee.fuelPonCur, 1.0);
         };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBFurnaceBlock} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
     };
 
 
@@ -525,11 +507,6 @@
             },
 
 
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            },
-
-
             acceptItem: function thisFun(b_f, item) {
                 return comp_acceptItem(this, b_f, item);
             }
@@ -593,20 +570,6 @@
             .setProp({
                 noSuper: true,
                 argLen: 2,
-            }),
-
-
-            /**
-             * @memberof INTF_B_furnaceBlock
-             * @instance
-             * @func
-             * @return {void}
-             */
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                noSuper: true,
             }),
 
 

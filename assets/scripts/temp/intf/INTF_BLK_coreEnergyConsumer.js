@@ -42,6 +42,9 @@
      */
     function comp_init(blk) {
         blk.delegee.useCep = DB_block.db["param"]["cep"]["use"].read(blk.name) != null;
+        if(blk.delegee.useCep) {
+            blk.self.ex_addEffcMtpF(b => b.delegee.cepEffc);
+        };
     };
 
 
@@ -97,28 +100,6 @@
         if(GLB_timer.coreSignal && b.efficiency > 0.0 && b.shouldConsume()) {
             MDL_effect.coreSignal(b.x, b.y, b.team, b.block.size * 0.6 * Vars.tilesize);
         };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBCoreEnergyConsumer} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        if(b.block.delegee.useCep) {
-            b.efficiency *= b.delegee.cepEffc;
-        };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBCoreEnergyConsumer} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
     };
 
 
@@ -205,29 +186,6 @@
                 comp_updateTile(this);
             }
             .setProp({
-                skipCondition: skipCondition,
-            }),
-
-
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                skipCondition: skipCondition,
-            }),
-
-
-            /**
-             * @memberof INTF_B_coreEnergyConsumer
-             * @instance
-             * @func
-             * @return {void}
-             */
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                noSuper: true,
                 skipCondition: skipCondition,
             }),
 

@@ -50,6 +50,8 @@
             blk.outputsLiquid = true;
         };
 
+        blk.self.ex_addEffcMtpF(b => b.delegee.dynaAttrEffc);
+
         MDL_event.onLoadPost(() => {
             let rs;
             blk.delegee.attrRsArr.forEachRow(2, (nameAttr, nameRs) => {
@@ -254,16 +256,6 @@
     /**
      * @private
      * @param {INTFBDynamicAttributeBlock} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        b.efficiency *= b.delegee.dynaAttrEffc;
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBDynamicAttributeBlock} b
      * @return {boolean}
      */
     function comp_shouldConsume(b) {
@@ -284,17 +276,6 @@
     function comp_getProgressIncrease(b, time) {
         return 1.0 / time * b.edelta();
     };
-
-
-    /**
-     * @private
-     * @param {INTFBDynamicAttributeBlock} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
-    };
-
 
     /**
      * @private
@@ -675,11 +656,6 @@
             },
 
 
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            },
-
-
             shouldConsume: function() {
                 return comp_shouldConsume(this);
             }
@@ -703,14 +679,6 @@
 
             efficiencyScale: function() {
                 return 1.0;
-            }
-            .setProp({
-                noSuper: true,
-            }),
-
-
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
             }
             .setProp({
                 noSuper: true,

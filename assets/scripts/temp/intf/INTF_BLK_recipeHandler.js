@@ -273,27 +273,6 @@
      * @param {INTFBRecipeHandler} b
      * @return {void}
      */
-    function comp_updateEfficiencyMultiplier(b) {
-        // Efficiency is overwritten
-        b.efficiency = b.shouldConsume() && (b.block.consumesPower && b.power != null ? b.power.status > 0.01 : true) ?
-            b.delegee.rcEffc :
-            0.0;
-
-        b.self.ex_postUpdateEfficiencyMultiplier();
-        if(b.delegee.rc.erekirHeatReq > 0.0) {
-            b.efficiency *= b.delegee.erekirHeatEffc;
-        };
-        if(!b.delegee.rc.validCheck(b)) {
-            b.efficiency = 0.0;
-        };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBRecipeHandler} b
-     * @return {void}
-     */
     function comp_craft(b) {
         b.delegee.rc.craftBatch(b, b.self.ex_calcFailP());
         b.delegee.rc.craftPay(b);
@@ -1123,11 +1102,20 @@
 
 
             updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
+                // Efficiency is overwritten
+                this.efficiency = this.shouldConsume() && (this.block.consumesPower && this.power != null ? this.power.status > 0.01 : true) ?
+                    this.delegee.rcEffc :
+                    0.0;
+
+                if(this.delegee.rc.erekirHeatReq > 0.0) {
+                    this.efficiency *= this.delegee.erekirHeatEffc;
+                };
+                if(!this.delegee.rc.validCheck(this)) {
+                    this.efficiency = 0.0;
+                };
             }
             .setProp({
-                override: true,
-                final: true,
+                insert: true,
             }),
 
 
@@ -1358,23 +1346,6 @@
                 if(this.delegee.rc.scrTup != null) {
                     this.delegee.rc.scrTup[4](this);
                 };
-            }
-            .setProp({
-                noSuper: true,
-            }),
-
-
-            /**
-             * Multi-crafter efficiency should be updated here, as it's been reset in `b.updateEfficiencyMultiplier`.
-             * <br> `b.updateEfficiencyMultiplier` is final now and cannot be mixed.
-             * <br> `LATER`
-             * @memberof INTF_B_recipeHandler
-             * @instance
-             * @func
-             * @return {void}
-             */
-            ex_postUpdateEfficiencyMultiplier: function() {
-
             }
             .setProp({
                 noSuper: true,

@@ -32,6 +32,8 @@
      */
     function comp_init(blk) {
         blk.rotate = false;
+
+        blk.self.ex_addEffcMtpF(b => b.delegee.attrEffc);
     };
 
 
@@ -206,16 +208,6 @@
                     ot.getFloorColor();
             MDL_effect.showAt(b.delegee.holeVec.x, b.delegee.holeVec.y, b.block.delegee.holeUpdateEff, 0.0, color);
         };
-    };
-
-
-    /**
-     * @private
-     * @param {BHoleAttributeFactory} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        b.efficiency *= b.delegee.attrEffc;
     };
 
 
@@ -486,11 +478,6 @@
 
             updateTile: function() {
                 comp_updateTile(this);
-            },
-
-
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
             },
 
 

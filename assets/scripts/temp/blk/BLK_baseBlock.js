@@ -424,6 +424,13 @@
              * @type {TDynamic<ObjectMap<LogicProp, LogicControlFunction>>}
              */
             logicSensorControlMap: tprov(() => new ObjectMap()),
+            /**
+             * `INTERNAL`
+             * @memberof BLK_baseBlock
+             * @instance
+             * @type {TDynamic<Seq<FFunction<Building, number>>>}
+             */
+            effcMtpFSeq: tprov(() => new Seq()),
 
 
             /* <------------------------------ vanilla ------------------------------> */
@@ -648,6 +655,23 @@
             }),
 
 
+            /**
+             * Adds a efficiency multipler getter, which will be applied on `b.efficiency`.
+             * @memberof BLK_baseBlock
+             * @instance
+             * @func
+             * @param {FFunction<Building, number>} mtpF
+             * @return {void}
+             */
+            ex_addEffcMtpF: function(mtpF) {
+                this.delegee.effcMtpFSeq.add(mtpF);
+            }
+            .setProp({
+                noSuper: true,
+                argLen: 1,
+            }),
+
+
         }),
 
 
@@ -733,6 +757,11 @@
 
             onDestroyed: function() {
                 comp_onDestroyed(this);
+            },
+
+
+            updateEfficiencyMultiplier: function() {
+                this.block.delegee.effcMtpFSeq.each(mtpF => this.efficiency *= mtpF(this));
             },
 
 

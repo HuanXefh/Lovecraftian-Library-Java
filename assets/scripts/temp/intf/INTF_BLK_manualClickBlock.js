@@ -57,6 +57,8 @@
             default :
                 throw new Error("Unsupported config type: " + blk.delegee.manualClickCfgType);
         };
+
+        blk.self.ex_addEffcMtpF(b => Math.min(b.delegee.manualClickFrac, 1.0));
     };
 
 
@@ -75,16 +77,6 @@
     /**
      * @private
      * @param {INTFBManualClickBlock} b
-     * @return {void}
-     */
-    function comp_updateEfficiencyMultiplier(b) {
-        b.efficiency *= Math.min(b.delegee.manualClickFrac, 1.0);
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBManualClickBlock} b
      * @return {boolean}
      */
     function comp_configTapped(b) {
@@ -93,16 +85,6 @@
             MDL_ui.showFadeInfo("lovec", "paused-manual-click") :
             b.self.ex_configureClick();
         return false;
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBManualClickBlock} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
     };
 
 
@@ -212,11 +194,6 @@
             },
 
 
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            },
-
-
             configTapped: function() {
                 return comp_configTapped(this);
             }
@@ -241,20 +218,6 @@
             .setProp({
                 noSuper: true,
                 argLen: 1,
-            }),
-
-
-            /**
-             * @memberof INTF_B_manualClickBlock
-             * @instance
-             * @func
-             * @return {void}
-             */
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                noSuper: true,
             }),
 
 

@@ -43,6 +43,10 @@
     function comp_init(blk) {
         blk.self.ex_addLogicF(LogicProp.ammo, b => b.delegee.durabFrac * blk.delegee.durabCap / 60.0);
         blk.self.ex_addLogicF(LogicProp.ammoCapacity, b => blk.delegee.durabCap / 60.0 * (blk.delegee.durabRegenFracMin + blk.delegee.durabRegenFracMax) * 0.5);
+
+        if(isFinite(blk.delegee.durabCap) && blk.delegee.durabCap > 0.0) {
+            blk.self.ex_addEffcMtpF(b => b.delegee.durabMode !== "dec" ? 0.0 : 1.0);
+        };
     };
 
 
@@ -105,32 +109,10 @@
      * @param {INTFBDurabilityBlock} b
      * @return {void}
      */
-    function comp_updateEfficiencyMultiplier(b) {
-        if(b.delegee.durabMode !== "dec") {
-            b.efficiency *= 0.0;
-        };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBDurabilityBlock} b
-     * @return {void}
-     */
     function comp_drawSelect(b) {
         if(b.delegee.durabMode !== "dec") {
             SLCDrawf.textSelect(b, MDL_bundle.getInfo("lovec", "text-require-repair"), false, b.block.delegee.durabTextOffTy);
         };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBDurabilityBlock} b
-     * @return {void}
-     */
-    function comp_ex_postUpdateEfficiencyMultiplier(b) {
-        comp_updateEfficiencyMultiplier(b);
     };
 
 
@@ -284,33 +266,10 @@
             }),
 
 
-            updateEfficiencyMultiplier: function() {
-                comp_updateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                skipCondition: skipCondition,
-            }),
-
-
             drawSelect: function() {
                 comp_drawSelect(this);
             }
             .setProp({
-                skipCondition: skipCondition,
-            }),
-
-
-            /**
-             * @memberof INTF_B_durabilityBlock
-             * @instance
-             * @func
-             * @return {void}
-             */
-            ex_postUpdateEfficiencyMultiplier: function() {
-                comp_ex_postUpdateEfficiencyMultiplier(this);
-            }
-            .setProp({
-                noSuper: true,
                 skipCondition: skipCondition,
             }),
 
