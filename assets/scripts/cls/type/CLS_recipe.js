@@ -1416,6 +1416,15 @@
 
 
     /**
+     * Call this method whenever state of a multi-crafter is changed.
+     * @return {void}
+     */
+    CLS_recipe.prototype.recache = function() {
+        this.updater.lastResolvedId = -1;
+    };
+
+
+    /**
      * Whether a multi-crafter can add resource anymore.
      * @param {INTFBRecipeHandler} b
      * @return {boolean}

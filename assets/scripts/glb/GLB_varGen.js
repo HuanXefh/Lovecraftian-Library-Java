@@ -250,6 +250,7 @@
          * @type {Array<RSAbstractFluid>}
          */
         exports.auxs = module.exports.allFlds.filter(liq => MDL_cond.isAuxiliaryFluid(liq));
+        SLCScriptUtil.auxSet.addAll(module.exports.auxs);
 
 
         /**

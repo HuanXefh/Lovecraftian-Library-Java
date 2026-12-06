@@ -1,5 +1,7 @@
 package lovec.utils;
 
+import arc.struct.ObjectIntMap;
+import arc.struct.ObjectMap;
 import arc.util.Log;
 import arc.util.Nullable;
 import mindustry.Vars;
@@ -376,11 +378,19 @@ public class SLCScript {
     /* <------------------------------ adapter ------------------------------> */
 
 
+    private static final ObjectIntMap<Object> hasDelegeeIntCache = new ObjectIntMap<>();
+    private static final ObjectMap<Object, NativeObject> delegeeCache = new ObjectMap<>();
+
+
     /**
      * Whether an instance is created with Rhino {@code JavaAdapter}.
      */
     public static boolean hasDelegee(Object ins) {
-        return ins.getClass().getName().startsWith("adapter");
+        int val = hasDelegeeIntCache.get(ins, -1);
+        if(val < 0) {
+            val = ins.getClass().getName().startsWith("adapter") ? 1 : 0;
+        };
+        return val > 0;
     };
 
 
@@ -388,7 +398,12 @@ public class SLCScript {
      * Gets delegee of an instance created with Rhino {@code JavaAdapter}.
      */
     public static @Nullable NativeObject getDelegee(Object ins) throws NoSuchFieldException, IllegalAccessException {
-        return (NativeObject) ins.getClass().getDeclaredField("delegee").get(ins);
+        NativeObject delegee = delegeeCache.get(ins);
+        if(delegee == null) {
+            delegee = (NativeObject) ins.getClass().getDeclaredField("delegee").get(ins);
+            delegeeCache.put(ins, delegee);
+        };
+        return delegee;
     };
 
 

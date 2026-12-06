@@ -82,7 +82,7 @@ public class BLKPipePumpUpdater extends LCContentUpdater<MultiBlockCrafter> {
         public boolean acceptLiquid(Building b_f, Liquid liq) throws NoSuchFieldException, IllegalAccessException {
             if(b.liquids.get(liq) / blk.liquidCapacity >= 0.98f) return false;
             if(blk.consumesLiquid(liq)) return true;
-            if(SLCScriptUtil.checkCond("isAuxiliaryFluid", liq)) return false;
+            if(SLCScriptUtil.checkAux(liq)) return false;
             if(SLCPos.getRotation(b_f, b) != b.rotation) return false;
 
             pumpLiqCur = (Liquid) get("pumpLiqCur");

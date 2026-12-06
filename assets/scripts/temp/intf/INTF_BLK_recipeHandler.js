@@ -615,6 +615,7 @@
      */
     function comp_ex_updateRcParam(b, rcMdl, rcHeader, forceLoad) {
         if(rcHeader !== b.delegee.rcHeader || forceLoad) {
+            b.delegee.rc.recache();
             b.self.ex_loadRcParam(rcMdl, rcHeader);
         };
         if(b.self.ex_shouldUpdateRcParam()) {

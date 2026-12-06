@@ -38,7 +38,8 @@ public class LCRecipeUpdater extends LCContentUpdater<NativeObject> {
     protected Object[] foArr;
     protected Object[][] dumpArr;
 
-    protected int lastResolvedId = -1;
+    public int lastResolvedId = -1;
+
     protected GenericCrafter blk;
     protected NativeObject consTmpObj;
     protected NativeObject prodTmpObj;
@@ -80,7 +81,7 @@ public class LCRecipeUpdater extends LCContentUpdater<NativeObject> {
 
 
     protected void resolve(GenericCrafter.GenericCrafterBuild b) throws NoSuchFieldException, IllegalAccessException {
-        if(lastResolvedId < 0 && b.id == lastResolvedId) return;
+        if(b.id == lastResolvedId) return;
 
         lastResolvedId = b.id;
         blk = (GenericCrafter) b.block;
@@ -109,7 +110,7 @@ public class LCRecipeUpdater extends LCContentUpdater<NativeObject> {
                 fAmt = b.scaleOutput(SLCScript.toFloat(coArr[i + 1]));
                 if(b.liquids.get((Liquid) tmp) / b.block.liquidCapacity <= 0.98f) {
                     allFull = false;
-                } else if(!blk.ignoreLiquidFullness && !blk.dumpExtraLiquid && fAmt > 0f && !SLCScriptUtil.checkCond("isAuxiliaryFluid", tmp)) {
+                } else if(!blk.ignoreLiquidFullness && !blk.dumpExtraLiquid && fAmt > 0f && !SLCScriptUtil.checkAux((Liquid) tmp)) {
                     return false;
                 };
                 i += 2;

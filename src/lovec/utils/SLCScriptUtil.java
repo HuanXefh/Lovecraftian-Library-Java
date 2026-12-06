@@ -1,5 +1,6 @@
 package lovec.utils;
 
+import arc.struct.ObjectSet;
 import lovec.annotation.LCFromScript;
 import lovec.utils.extend.SLCNativeArray;
 import mindustry.Vars;
@@ -23,6 +24,8 @@ public class SLCScriptUtil {
     private static final String splitterBooleanTag = "B@";
     private static final String splitterStringTag = "S@";
     private static final String splitterNullTag = "N@";
+
+    public static ObjectSet<Liquid> auxSet = new ObjectSet<>();
 
     @LCFromScript(source = "GLB_varGen")
     public static Liquid auxPres;
@@ -223,6 +226,14 @@ public class SLCScriptUtil {
      */
     public static boolean checkCond(String nameFun, Object... args) {
         return (boolean) SLCScript.invoke(nameFun, MDL_cond, args);
+    };
+
+
+    /**
+     * Whether given liquid is an auxiliary fluid.
+     */
+    public static boolean checkAux(Liquid liq) {
+        return auxSet.contains(liq);
     };
 
 

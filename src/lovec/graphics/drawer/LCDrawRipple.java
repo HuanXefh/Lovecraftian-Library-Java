@@ -57,7 +57,7 @@ public class LCDrawRipple extends LCDrawer {
             noLiq = true;
             b.liquids.each((liq, amt) -> {
                 if(!noLiq) return;
-                if(amt > 0.01f && !liq.gas && !SLCScriptUtil.checkCond("isAuxiliaryFluid", liq)) {
+                if(amt > 0.01f && !liq.gas && !SLCScriptUtil.checkAux(liq)) {
                     noLiq = false;
                     lastA = Math.min(amt / b.block.liquidCapacity, lastA);
                 };
