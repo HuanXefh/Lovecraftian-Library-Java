@@ -49,7 +49,7 @@
     /** @type {number} */
     let glbPol;
     /** @type {number} */
-    const grayStartPol = 1000.0, grayEndPol = 2500.0;
+    const grayStartPol = 1000.0, grayEndPol = 3000.0;
     /** @type {number} */
     let polGrayA;
 
