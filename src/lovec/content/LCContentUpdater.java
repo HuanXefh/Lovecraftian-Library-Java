@@ -16,16 +16,22 @@ public abstract class LCContentUpdater<T> {
     protected T target;
 
 
-    public LCContentUpdater(T target) throws NoSuchFieldException, IllegalAccessException {
+    public LCContentUpdater(T target, boolean beforeClientLoad) throws NoSuchFieldException, IllegalAccessException {
         this.target = target;
         targetSetInit();
-        Events.on(EventType.ClientLoadEvent.class, ev -> {
-            try {
-                clientLoadInit();
-            } catch(Exception err) {
-                throw new RuntimeException(err);
-            };
-        });
+        if(beforeClientLoad) {
+            Events.on(EventType.ClientLoadEvent.class, ev -> {
+                try {
+                    clientLoadInit();
+                } catch(Exception err) {
+                    throw new RuntimeException(err);
+                };
+            });
+        };
+    };
+    // Overload
+    public LCContentUpdater(T target) throws NoSuchFieldException, IllegalAccessException {
+        this(target, true);
     };
 
 

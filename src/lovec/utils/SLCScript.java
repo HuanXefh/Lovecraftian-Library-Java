@@ -389,6 +389,7 @@ public class SLCScript {
         int val = hasDelegeeIntCache.get(ins, -1);
         if(val < 0) {
             val = ins.getClass().getName().startsWith("adapter") ? 1 : 0;
+            hasDelegeeIntCache.put(ins, val);
         };
         return val > 0;
     };

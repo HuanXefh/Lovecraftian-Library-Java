@@ -11,7 +11,7 @@ public abstract class LCBuildUpdater<T extends Building, K extends Block> extend
 
 
     public LCBuildUpdater(T b) throws NoSuchFieldException, IllegalAccessException {
-        super(b);
+        super(b, false);
         this.b = b;
         this.blk = (K) b.block;
     };
