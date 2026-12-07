@@ -727,13 +727,20 @@
      */
     const sinteringFurnace = function(rc, metaObj) {
         let
-            mode = readParam(metaObj, "mode");
+            mode = readParam(metaObj, "mode"),
+            p2ConsScl = readParam(metaObj, "p2ConsScl", 0.66666667);
 
         if(mode == null) throw new SLCError.NullArgumentError("mode");
 
         let categ = this.getCategByMode("sinteringFurnace", mode, "sintering");
         this.setCateg(categ);
         if(mode === "main") {
+            this.handle2Arr(
+                rc,
+                DB_recipe.db["genData"]["sintering"]["main"],
+                null,
+                metaObj,
+            );
             this.handleCtLi(
                 rc,
                 GLB_varGen.tagIntmdsMap.get("rs-dust").filter(item => !item.delegee.skipRecipeAssign && !item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2")),
@@ -746,16 +753,16 @@
                     itemO: item.delegee.intmdParent,
                 }),
             );
+        } else if(mode === "concentrate") {
             this.handle2Arr(
                 rc,
-                DB_recipe.db["genData"]["sintering"]["main"],
+                DB_recipe.db["genData"]["sintering"]["concentrate"],
                 null,
                 metaObj,
             );
-        } else if(mode === "concentrate") {
             this.handleCtLi(
                 rc,
-                GLB_varGen.tagIntmdsMap.get("rs-chunks").concat(GLB_varGen.tagIntmdsMap.get("rs-dust")).filter(item => !item.delegee.skipRecipeAssign && item.self.ex_getIntmdTags().includesAny("rs-p1", "rs-p2")),
+                GLB_varGen.tagIntmdsMap.get("rs-chunks").concat(GLB_varGen.tagIntmdsMap.get("rs-dust")).filter(item => !item.delegee.skipRecipeAssign && item.self.ex_getIntmdTags().includes("rs-p1")),
                 null,
                 metaObj,
                 (item, metaObj) => ({
@@ -767,11 +774,21 @@
                 }),
                 item => item.delegee.intmdParent.name,
             );
-            this.handle2Arr(
+            this.handleCtLi(
                 rc,
-                DB_recipe.db["genData"]["sintering"]["concentrate"],
+                GLB_varGen.tagIntmdsMap.get("rs-chunks").concat(GLB_varGen.tagIntmdsMap.get("rs-dust")).filter(item => !item.delegee.skipRecipeAssign && item.self.ex_getIntmdTags().includes("rs-p2")),
                 null,
                 metaObj,
+                (item, metaObj) => ({
+                    icon: MDL_content.getIntmd(item.delegee.intmdParent, "rs-ore0conc"),
+                    keyCt: item.name,
+                    tempReq: SLCDBFileHandler.read("item-sintering-temperature", item.delegee.intmdParent, -1.0),
+                    bi: [
+                        item, p2ConsScl, 1.0,
+                    ],
+                    itemO: MDL_content.getIntmd(item.delegee.intmdParent, "rs-ore0conc"),
+                }),
+                item => item.delegee.intmdParent.name,
             );
         } else {
             this.handle2Arr(

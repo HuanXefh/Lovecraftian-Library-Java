@@ -1149,7 +1149,7 @@
      */
     newDialog = __createNewXxx__(__extraContentData__.dialog, 1, function(name, getter) {
         return getter();
-    }, 1);
+    }, 2);
 
 
     /**

@@ -41,6 +41,7 @@
         blk.bridgeReplacement = null;
         blk.drawDynamic = false;
         blk.drawCached = true;
+        blk.buildingCacheLayer = BuildingCacheLayer.under;
     };
 
 
@@ -113,18 +114,17 @@
     function comp_draw(b) {
         let
             dir,
+            dirMod,
             rot;
-        processZ(Layer.blockUnder);
         for(let i = 0; i < 4; i++) {
             if((b.blending & (1 << i)) !== 0) {
                 dir = b.rotation - i;
+                dirMod = Mathf.mod(dir, 4);
                 rot = i === 0 ? (b.rotation * 90.0) : (dir * 90.0);
-                Draw.rect(b.block.sliced(b.block.delegee.cableRegs[0], i !== 0 ? Autotiler.SliceMode.bottom : Autotiler.SliceMode.top), b.x + Geometry.d4x[dir] * Vars.tilesize * 0.75, b.y + Geometry.d4y[dir] * Vars.tilesize * 0.75, rot);
+                Draw.rect(b.block.sliced(b.block.delegee.cableRegs[0], i !== 0 ? Autotiler.SliceMode.bottom : Autotiler.SliceMode.top), b.x + Geometry.d4x[dirMod] * Vars.tilesize * 0.75, b.y + Geometry.d4y[dirMod] * Vars.tilesize * 0.75, rot);
             };
         };
-        Draw.z(Layer.block - 0.2);
         Draw.rect(b.block.delegee.cableRegs[b.blendbits], b.x, b.y, Vars.tilesize * b.blendsclx, Vars.tilesize * b.blendscly, b.rotation * 90.0);
-        processZ(null);
     };
 
 
@@ -341,6 +341,13 @@
 
         })
         .setMethod({
+
+
+            onProximityUpdate: function() {
+                if(!Vars.headless) {
+                    this.recache();
+                };
+            },
 
 
             updateTile: function() {

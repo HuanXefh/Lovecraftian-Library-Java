@@ -36,6 +36,14 @@
     const PRES_THR_TOL = 0.15;
 
 
+    let
+        /**
+         * @private
+         * @type {Building}
+         */
+        realOb;
+
+
     /* <------------------------------ component ------------------------------> */
 
 
@@ -220,16 +228,17 @@
         b.delegee.presFetchTargets.clear();
         // Find all possible pressure sources
         b.proximity.each(ob => {
+            realOb = ob;
             if(ob.block instanceof MultiBlockLinkBlock) {
-                ob = ob.linkedBuild;
+                realOb = ob.linkedBuild;
             };
-            if(ob == null) return;
-            if(ob.ex_getPres != null && ob.self.ex_checkPresFetchValid(b) && !b.delegee.presTransCountTmpBs.includes(ob)) {
+            if(realOb == null) return;
+            if(realOb.ex_getPres != null && realOb.self.ex_checkPresFetchValid(b) && !b.delegee.presTransCountTmpBs.includes(realOb)) {
                 b.delegee.presTransCount++;
-                b.delegee.presTransCountTmpBs.push(ob);
+                b.delegee.presTransCountTmpBs.push(realOb);
             };
-            if(ob.ex_getPres != null && b.self.ex_checkPresFetchValid(ob) && (ob.ex_checkPresSupplyValid == null || ob.self.ex_checkPresSupplyValid(b))) {
-                b.delegee.presFetchTargets.push(ob);
+            if(realOb.ex_getPres != null && b.self.ex_checkPresFetchValid(ob) && (realOb.ex_checkPresSupplyValid == null || realOb.self.ex_checkPresSupplyValid(b))) {
+                b.delegee.presFetchTargets.push(realOb);
             };
         });
     };
@@ -246,12 +255,13 @@
         b.proximity.each(ob => {
             ob = ob.getLiquidDestination(b, GLB_varGen.auxPres);
             if(ob == null) return;
+            realOb = ob;
             if(ob.block instanceof MultiBlockLinkBlock) {
-                ob = ob.linkedBuild;
+                realOb = ob.linkedBuild;
             };
-            if(ob == null) return;
-            if((ob.acceptLiquid(b, GLB_varGen.auxPres) || ob.acceptLiquid(b, GLB_varGen.auxVac)) && b.self.ex_checkPresSupplyValid(ob)) {
-                b.delegee.presSupplyTargets.push(ob);
+            if(realOb == null) return;
+            if((realOb.acceptLiquid(b, GLB_varGen.auxPres) || realOb.acceptLiquid(b, GLB_varGen.auxVac)) && b.self.ex_checkPresSupplyValid(ob)) {
+                b.delegee.presSupplyTargets.push(realOb);
             };
         });
     };
