@@ -1,6 +1,6 @@
 # File Structure
 
-This lib is mostly based off JavaScript, you can find scripts in "assets/scripts", which are categorized into several folders.
+This lib is mostly based off JavaScript, you can find scripts in `assets/scripts`, which are categorized into several folders.
 
 | Folder name | Description                                               | Note                   |
 |-------------|-----------------------------------------------------------|------------------------|
@@ -17,3 +17,11 @@ This lib is mostly based off JavaScript, you can find scripts in "assets/scripts
 | temp        | Content template files.                                   |                        |
 | tempExt     | Content template files for other mods.                    |                        |
 | tp          | `TP_xxx` files for registration of objects like `Effect`. |                        |
+
+1. LovecLib uses content templates to build contents, which support inheritance and method mixing.
+
+2. Most modules in LovecLib are exported globally, you don't need to `require()` them. Content templates and content interfaces are not exported.
+
+3. Contents created with content templates can be post-modified with JSON files located in `scripts/auxFi/json`, which is similar to those in `content` folder for regular mods. `UTIL_templatePatch` is used to parse these files.
+
+4. Some modules have Java couterparts for optimization, like `LCPos.java` for `MDL_pos.js`.

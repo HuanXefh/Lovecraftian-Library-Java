@@ -9,9 +9,9 @@
 
 
     /**
-     * globalScript.js is run BEFORE Lovec is loaded, and NOT in STRICT MODE. Don't explicitly `require` anything!
+     * globalScript.js is run BEFORE Lovec is loaded, and NOT in STRICT MODE. Don't explicitly `require()` anything!
      * This is mostly intended for console and some generic methods.
-     * For your own mod, simply create another globalScript.js in your "scripts" folder, it will be automatically loaded.
+     * For your own mod, simply create another globalScript.js in your `scripts` folder, it will be automatically loaded.
      * Beware of naming conflict!
      */
 
@@ -241,7 +241,7 @@
     rhino = Packages.rhino;
 
 
-    globalRequire("lovec", dir => dir.child("scripts").child("run").child("glbScr").child("RUN_glbScr_compatibility.js"));
+    globalRequire("lovec", root => root.child("scripts").child("run").child("glbScr").child("RUN_glbScr_compatibility.js"));
 
 
     /**
@@ -416,7 +416,7 @@
         "RUN_glbScr_module",
     ]
     .forEach(name => {
-        globalRequire("lovec", dir => dir.child("scripts").child("run").child("glbScr").child(name + ".js"));
+        globalRequire("lovec", root => root.child("scripts").child("run").child("glbScr").child(name + ".js"));
     });
 
 

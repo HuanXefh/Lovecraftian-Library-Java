@@ -1,4 +1,4 @@
-// JSON files under "scripts/auxFi/json/content" will be parsed to create contents using content templates
+// JSON files under `scripts/auxFi/json/content` will be parsed to create contents using content templates
 // You still need regular JSON files to set most vanilla fields
 // To enable parsing for a mod, write `new CLS_contentTemplateParser(yourModName)` in your main.js or somewhere else
 

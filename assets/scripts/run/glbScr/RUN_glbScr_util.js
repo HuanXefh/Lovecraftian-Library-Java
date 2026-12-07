@@ -283,7 +283,7 @@
 
 
     /**
-     * Merges all found DB files with the same name in "scripts/db" folder.
+     * Merges all found DB files with the same name in `scripts/db` folder.
      * Cross-mod.
      * @global
      * @param {Object} dbObj

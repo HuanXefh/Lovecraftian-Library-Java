@@ -130,7 +130,7 @@
             if(CLS_contentTemplate.get(obj.template) != null) {
                 temp = CLS_contentTemplate.get(obj.template);
             } else {
-                // Try `require` from Lovec
+                // Try `require()` from Lovec
                 // Templates from other mods won't be considered here
                 // If someone can write their own template, they shouldn't use JSON for contents anyway
                 try {
