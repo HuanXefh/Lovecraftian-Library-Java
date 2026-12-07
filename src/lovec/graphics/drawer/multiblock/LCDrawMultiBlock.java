@@ -19,7 +19,6 @@ public abstract class LCDrawMultiBlock extends LCDrawer {
 
     @Override
     public void load(Block blk) {
-        super.load(blk);
         if(blk instanceof MultiBlockLinkCenterBlockFrag mblk) {
             mblk.calcMaxSize(Tmp.p1, blk.size, 0);
             evenWidth = Mathf.mod(Tmp.p1.x, 2) == 0;

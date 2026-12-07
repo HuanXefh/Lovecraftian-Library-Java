@@ -19,6 +19,7 @@ public class LCDrawMultiBlockPistons extends LCDrawMultiBlock {
 
 
     public String suffix = "-piston";
+    public String darkSuffix = "-dark";
     public int sides = 4;
     public float sinMag = 4f;
     public float sinScl = 6f;
@@ -28,9 +29,9 @@ public class LCDrawMultiBlockPistons extends LCDrawMultiBlock {
     public float horiOffset = 0f;
     public float angleOffset = 0f;
 
-    protected TextureRegion pistonReg1, pistonReg2;
-    protected TextureRegion pistonTReg;
-    protected TextureRegion iconReg;
+    protected TextureRegion[] pistonRegs;
+    protected TextureRegion[] pistonDarkRegs;
+    protected TextureRegion[] iconRegs;
 
 
     public LCDrawMultiBlockPistons() {
@@ -43,22 +44,28 @@ public class LCDrawMultiBlockPistons extends LCDrawMultiBlock {
     @Override
     public void load(Block blk) {
         super.load(blk);
-        pistonReg1 = Core.atlas.find(blk.name + suffix + "-0", blk.name + suffix);
-        pistonReg2 = Core.atlas.find(blk.name + suffix + "-1", blk.name + suffix);
-        pistonTReg = Core.atlas.find(blk.name + suffix + "-t");
-        iconReg = Core.atlas.find(blk.name + suffix + "-icon");
+
+        int len = isSymmetric ? 2 : 4;
+        pistonRegs = new TextureRegion[len];
+        pistonDarkRegs = new TextureRegion[len];
+        iconRegs = new TextureRegion[len];
+        for(int i = 0; i < len; i++) {
+            pistonRegs[i] = Core.atlas.find(blk.name + suffix + "-" + i, blk.name + suffix);
+            pistonDarkRegs[i] = Core.atlas.find(blk.name + suffix + darkSuffix + "-" + i, Core.atlas.find(blk.name + suffix + "-" + i, blk.name + suffix));
+            iconRegs[i] = Core.atlas.find(blk.name + suffix + "-" + i + "-icon", Core.atlas.find(blk.name + suffix + "-icon", blk.name + suffix));
+        };
     };
 
 
     @Override
     public TextureRegion[] icons(Block blk) {
-        return new TextureRegion[]{iconReg};
+        return new TextureRegion[]{iconRegs[0]};
     };
 
 
     @Override
     public void drawPlan(Block blk, BuildPlan bPlan, Eachable<BuildPlan> bPlans) {
-        TextureRegion reg = iconReg;
+        TextureRegion reg = iconRegs[isSymmetric ? (bPlan.rotation % 2) : bPlan.rotation];
         if(reg.found()) {
             calcMultiBlockOff(Tmp.v1, bPlan.rotation).add(bPlan.drawx(), bPlan.drawy());
             Draw.rect(reg, Tmp.v1.x, Tmp.v1.y, calcAng(bPlan.rotation));
@@ -76,11 +83,9 @@ public class LCDrawMultiBlockPistons extends LCDrawMultiBlock {
         for(int i = 0; i < sides; i++) {
             len_i = Mathf.absin(b.totalProgress() + sinOffset + sideOffset * sinScl * i, sinScl, sinMag) + lenOffset;
             ang_i = Mathf.mod(calcAng(b.rotation) + angleOffset + i * 360f / sides, 360f);
-            reg_i = pistonTReg.found() && (Mathf.equal(ang_i, 315) || Mathf.equal(ang_i, 135)) ?
-                pistonTReg :
-                ang_i >= 135 && ang_i < 315 ?
-                    pistonReg2 :
-                    pistonReg1;
+            reg_i = ang_i >= 135 && ang_i < 315 ?
+                pistonDarkRegs[isSymmetric ? (b.rotation % 2) : b.rotation] :
+                pistonRegs[isSymmetric ? (b.rotation % 2) : b.rotation];
 
             if(Mathf.equal(ang_i, 315)) {
                 Draw.yscl = -1f;
