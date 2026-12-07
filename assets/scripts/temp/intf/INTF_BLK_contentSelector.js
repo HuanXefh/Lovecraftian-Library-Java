@@ -36,9 +36,24 @@
         blk.saveConfig = true;
         blk.clearOnDoubleTap = true;
 
-        blk.config(UnlockableContent, (b, ct) => {
-            if(!blk.delegee.selectionQueue.includes(ct)) return;
-            b.delegee.ctTarget = ct;
+        blk.config(Item, (b, item) => {
+            if(!blk.delegee.selectionQueue.includes(item)) return;
+            b.delegee.ctTarget = item;
+            b.self.ex_onSelectorUpdate();
+        });
+        blk.config(Liquid, (b, liq) => {
+            if(!blk.delegee.selectionQueue.includes(liq)) return;
+            b.delegee.ctTarget = liq;
+            b.self.ex_onSelectorUpdate();
+        });
+        blk.config(Block, (b, oblk) => {
+            if(!blk.delegee.selectionQueue.includes(oblk)) return;
+            b.delegee.ctTarget = oblk;
+            b.self.ex_onSelectorUpdate();
+        });
+        blk.config(UnitType, (b, utp) => {
+            if(!blk.delegee.selectionQueue.includes(utp)) return;
+            b.delegee.ctTarget = utp;
             b.self.ex_onSelectorUpdate();
         });
         blk.config(JAVA.string, (b, nameCt) => {
