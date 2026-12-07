@@ -92,34 +92,6 @@
      * @param {INTFBPressureBlock} b
      * @return {void}
      */
-    function comp_onDestroyed(b) {
-        if(Math.abs(b.delegee.presTmp) > 0.5) {
-            Damage.damage(b.x, b.y, b.block.size * Vars.tilesize * 2.5, b.maxHealth * Math.abs(b.delegee.presTmp) * 0.2);
-            Fx.explosion.at(b.x, b.y, b.block.size * Vars.tilesize * 2.5);
-        };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBPressureBlock} b
-     * @return {void}
-     */
-    function comp_onProximityUpdate(b) {
-        b.delegee.presTransCount = 0;
-        b.delegee.presTransCountTmpBs.clear();
-        MDL_event.onDelayRun(60.0, () => {
-            b.self.ex_updatePresFetchTargets();
-            b.self.ex_updatePresSupplyTargets();
-        });
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBPressureBlock} b
-     * @return {void}
-     */
     function comp_pickedUp(b) {
         b.delegee.presFetchTargets.clear();
         b.delegee.presSupplyTargets.clear();
@@ -216,6 +188,21 @@
         return presThr > 0.0 ?
             b.delegee.presTmp >= presThr - 0.15 :
             b.delegee.presTmp <= presThr + 0.15;
+    };
+
+
+    /**
+     * @private
+     * @param {INTFBPressureBlock} b
+     * @return {void}
+     */
+    function comp_ex_updatePresProximity(b) {
+        b.delegee.presTransCount = 0;
+        b.delegee.presTransCountTmpBs.clear();
+        MDL_event.onDelayRun(60.0, () => {
+            b.self.ex_updatePresFetchTargets();
+            b.self.ex_updatePresSupplyTargets();
+        });
     };
 
 
@@ -454,12 +441,15 @@
 
 
             onDestroyed: function() {
-                comp_onDestroyed(this);
+                if(Math.abs(this.delegee.presTmp) > 0.5) {
+                    Damage.damage(this.x, this.y, this.block.size * Vars.tilesize * 2.5, this.maxHealth * Math.abs(this.delegee.presTmp) * 0.2);
+                    Fx.explosion.at(this.x, this.y, this.block.size * Vars.tilesize * 2.5);
+                };
             },
 
 
             onProximityUpdate: function() {
-                comp_onProximityUpdate(this);
+                this.self.ex_updatePresProximity();
             },
 
 
@@ -486,6 +476,20 @@
             }
             .setProp({
                 boolMode: "and",
+            }),
+
+
+            /**
+             * @memberof INTF_B_pressureBlock
+             * @instance
+             * @func
+             * @return {void}
+             */
+            ex_updatePresProximity: function() {
+                comp_ex_updatePresProximity(this);
+            }
+            .setProp({
+                noSuper: true,
             }),
 
 

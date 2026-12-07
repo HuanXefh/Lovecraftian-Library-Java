@@ -79,6 +79,11 @@
      */
     function comp_updateTile(b) {
         if(GLB_param.UPDATE_SUPPRESSED) return;
+
+        if(GLB_timer.secFive) {
+            b.self.ex_updatePresDumpTargets();
+        };
+
         let presProd = b.self.ex_calcPresDumpRate();
         if(presProd.fEqual(0.0)) return;
         let aux = presProd > 0.0 ? GLB_varGen.auxPres : GLB_varGen.auxVac;
@@ -121,6 +126,7 @@
                 };
                 if(ob == null || tryJsProp(ob, "presBase") == null) return;
                 if(ob.block.rotate && (!MDL_cond.isNoSideBlock(ob.block) ? ob.relativeTo(b) === ob.rotation : b.relativeTo(ob) !== ob.rotation)) return;
+                if(checkSubInsOfTemp(ob.block, "BLK_fluidPipeBridge") && (!ob.block.linkValid(ob.tile, GLB_var.world.tile(ob.link)) || ob.relativeTo(b) === SLCPos.getRotation(ob.tile, GLB_var.world.tile(ob.link)))) return;
                 fldType1 = b.block.delegee.presFldType;
                 fldType2 = tryJsProp(ob.block, "fldType", "any");
                 if(fldType1 !== "any" && fldType2 !== "any" && fldType1 !== fldType2) return;
@@ -130,6 +136,7 @@
             b.proximity.each(ob => {
                 if(tryJsProp(ob, "presBase") == null) return;
                 if(ob.block.rotate && (!MDL_cond.isNoSideBlock(ob.block) ? ob.relativeTo(b) === ob.rotation : b.relativeTo(ob) !== ob.rotation)) return;
+                if(checkSubInsOfTemp(ob.block, "BLK_fluidPipeBridge") && (!ob.block.linkValid(ob.tile, GLB_var.world.tile(ob.link)) || ob.relativeTo(b) === SLCPos.getRotation(ob.tile, GLB_var.world.tile(ob.link)))) return;
                 fldType1 = b.block.delegee.presFldType;
                 fldType2 = tryJsProp(ob.block, "fldType", "any");
                 if(fldType1 !== "any" && fldType2 !== "any" && fldType1 !== fldType2) return;

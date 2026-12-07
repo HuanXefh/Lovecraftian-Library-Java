@@ -64,7 +64,7 @@
      */
     function comp_updateTile(b) {
         if(GLB_timer.secFive) {
-            b.onProximityUpdate();
+            b.self.ex_updatePresProximity();
         };
     };
 
