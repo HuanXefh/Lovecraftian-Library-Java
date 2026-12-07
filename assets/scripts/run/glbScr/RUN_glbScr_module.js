@@ -240,6 +240,7 @@
     require("lovec/run/RUN_logic");
     require("lovec/run/RUN_render");
     require("lovec/run/RUN_mod");
+    require("lovec/tp/TP_patchField");
     require("lovec/tp/TP_part");
     require("lovec/tp/TP_bullet");
     require("lovec/tp/TP_weapon");

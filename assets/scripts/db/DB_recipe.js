@@ -817,6 +817,7 @@ const db = {
             "cooler", "condensation", "condensation",
 
             "filter", "centrifugal", "centrifugal-separation",
+            "filter", "press", "filter-pressing",
 
             "heater", "concentration", "solution-concentration",
 
@@ -1028,13 +1029,6 @@ const db = {
              * @type {RecipeRawData2Array}
              * @lovecAutoRecipe
              */
-            slurry: [],
-
-
-            /**
-             * @type {RecipeRawData2Array}
-             * @lovecAutoRecipe
-             */
             solution: [],
 
 
@@ -1043,6 +1037,13 @@ const db = {
              * @lovecAutoRecipe
              */
             centrifugal: [],
+
+
+            /**
+             * @type {RecipeRawData2Array}
+             * @lovecAutoRecipe
+             */
+            press: [],
 
 
         },
