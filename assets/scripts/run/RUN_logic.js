@@ -24,13 +24,19 @@
      * @return {void}
      */
     function updateTitle() {
-        let nameMap = global.lovecUtil.fun.getMapCur();
-        Core.graphics.setTitle(
-            "${1}${2}".format(
-                fetchSetting("misc-title-name"),
-                !fetchSetting("misc-title-map") ? "" : ": ${1}".format(String.isEmpty(nameMap) ? "menu" : nameMap),
-            ),
-        );
+        try {
+            Core.app.post(() => {
+                let nameMap = global.lovecUtil.fun.getMapCur();
+                Core.graphics.setTitle(
+                    "${1}${2}".format(
+                        fetchSetting("misc-title-name"),
+                        !fetchSetting("misc-title-map") ? "" : ": ${1}".format(String.isEmpty(nameMap) ? "menu" : nameMap),
+                    ),
+                );
+            });
+        } catch(err) {
+            // Do nothing
+        };
     };
 
 
@@ -211,6 +217,12 @@
   ================================================================================
 */
 
+
+    MDL_event.onLoad(() => {
+
+        updateTitle();
+
+    });
 
 
     BOX_trigger.mapChange.addGlobalListener(nameMap => {

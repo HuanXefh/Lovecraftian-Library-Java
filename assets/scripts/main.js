@@ -90,13 +90,7 @@
 
 
     MDL_event.onInit(() => {
-
-
-        // Initialize game window title
-        if(!Vars.headless) {
-            Core.graphics.setTitle("${1}${2}".format(fetchSetting("misc-title-name"), !fetchSetting("misc-title-map") ? "" : ": menu"));
-        };
-
+        
 
         // Map reading fallback addition
         DB_misc.db["block"]["migration"].forEachRow(2, (name_f, name_t) => SaveVersion.fallback.put(name_f, name_t), true);
