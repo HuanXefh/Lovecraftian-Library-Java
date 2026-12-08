@@ -202,7 +202,7 @@
 
                     /**
                      * `INTERNAL`
-                     * @memberof INTF_BLK_tallBuildingHandler
+                     * @memberof INTF_B_tallBuildingHandler
                      * @instance
                      * @type {number}
                      */

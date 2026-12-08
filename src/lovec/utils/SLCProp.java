@@ -2,6 +2,7 @@ package lovec.utils;
 
 import arc.math.Mathf;
 import arc.util.Nullable;
+import lovec.utils.extend.SLCNativeArray;
 import mindustry.Vars;
 import mindustry.entities.bullet.BulletType;
 import mindustry.entities.units.AIController;
@@ -9,6 +10,7 @@ import mindustry.gen.*;
 import mindustry.graphics.Layer;
 import mindustry.type.UnitType;
 import mindustry.world.Block;
+import rhino.NativeArray;
 
 /**
  * Handles generalized properties.
@@ -165,6 +167,31 @@ public class SLCProp {
             return unit.isPlayer() ? null : (AIController) unit.controller();
         };
         return null;
+    };
+
+
+    /**
+     * Gets all stored items as an array.
+     */
+    public static NativeArray getStoredItems(@Nullable NativeArray contArr, Object obj) {
+        NativeArray arr = contArr != null ? SLCNativeArray.clear(contArr) : SLCScript.newArray("SLCProp.getStoredItems.newArr");
+
+        if(obj instanceof Building b && b.items != null) {
+            int len = Vars.content.items().size;
+            int total = b.items.total();
+            for(int i = 0; i < len; i++) {
+                if(b.items.has(i)) {
+                    SLCNativeArray.push(arr, Vars.content.item(i));
+                    if(b.items.get(i) == total) break;
+                };
+            };
+            return arr;
+        } else if(obj instanceof Unit unit) {
+            SLCNativeArray.push(arr, unit.item());
+            return arr;
+        };
+
+        return arr;
     };
 
 

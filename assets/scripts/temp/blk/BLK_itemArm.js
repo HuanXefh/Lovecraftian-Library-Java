@@ -173,6 +173,8 @@
         tb.table(Styles.none, tb1 => {
             MDL_table.btnCfgToggleColor(tb1, b, GLB_varGen.icons.dropLoot, b.delegee.shouldDropLoot)
             .tooltip(MDL_bundle.getInfo("lovec", "tt-switch-loot-dropping"), true);
+            MDL_table.btnCfg(tb1, b, b => b.configure("SPEC: discard"), GLB_varGen.icons.cross)
+            .tooltip(MDL_bundle.getInfo("lovec", "tt-discard-item"), true);
         });
     };
 
@@ -481,6 +483,20 @@
     };
 
 
+    /**
+     * @private
+     * @param {BItemArm} b
+     * @return {void}
+     */
+    function comp_ex_doDiscard(b) {
+        let alreadyInCd = b.delegee.pickCd > 0.0;
+        b.self.ex_moveBack();
+        if(!alreadyInCd) {
+            b.delegee.pickCd = 0;
+        };
+    };
+
+
 /*
   ================================================================================
   Section: Application
@@ -752,6 +768,13 @@
              * @type {boolean}
              */
             playingWithCrank: false,
+            /**
+             * `INTERNAL`
+             * @memberof B_itemArm
+             * @instance
+             * @type {TDynamic<Array<Item>>}
+             */
+            tmpSensoredItems: tprov(() => []),
             /**
              * `INTERNAL`
              * @memberof B_itemArm
@@ -1078,6 +1101,21 @@
 
 
             /**
+             * Discards currently picked item.
+             * @memberof B_itemArm
+             * @instance
+             * @func
+             * @return {void}
+             */
+            ex_doDiscard: function() {
+                comp_ex_doDiscard(this);
+            }
+            .setProp({
+                noSuper: true,
+            }),
+
+
+            /**
              * `REALIZED`
              * @override
              * @memberof B_itemArm
@@ -1214,9 +1252,9 @@
                 return this.delegee.ctTarget != null ?
                     this.delegee.ctTarget :
                     b_f.getPayload() instanceof BuildPayload && b_f.getPayload().build.items != null ?
-                        b_f.getPayload().build.items.first() :
+                        SLCProp.getStoredItems(this.delegee.tmpSensoredItems, b_f.getPayload().build).random() :
                         b_f.items != null ?
-                            b_f.items.first() :
+                            SLCProp.getStoredItems(this.delegee.tmpSensoredItems, b_f).random() :
                             null;
             }
             .setProp({
@@ -1268,6 +1306,11 @@
              * @return {void}
              */
             ex_handleConfigStrDef: function(str) {
+                if(str === "SPEC: discard") {
+                    this.self.ex_doDiscard();
+                    return;
+                };
+
                 let ct = MDL_content.getCt(str, null, true);
                 if(!this.block.delegee.selectionQueue.includes(ct)) return;
                 this.delegee.ctTarget = ct;
