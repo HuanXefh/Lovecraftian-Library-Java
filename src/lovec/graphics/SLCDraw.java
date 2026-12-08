@@ -331,6 +331,7 @@ public class SLCDraw {
 
     /**
      * Draws rectangle with colored lines.
+     * <br> {@code rectW = size + r * 2}
      */
     public static void rect(float x, float y, float r, float size, boolean isDashed) {
         float hw = SLCPos.calcRectHW(r, size);

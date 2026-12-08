@@ -443,6 +443,7 @@ public class SLCPos {
 
     /**
      * Gets tiles in a rectangular range.
+     * <br> {@code rectW = size + r * 2}
      */
     public static NativeArray getTilesRect(@Nullable NativeArray contArr, @Nullable Tile t, int r, int size) {
         NativeArray arr = contArr != null ? SLCNativeArray.clear(contArr) : SLCScript.newArray("SLCPos.getTilesRect.newArr");
@@ -489,8 +490,9 @@ public class SLCPos {
 
     /**
      * Variant of {@link #getTilesRect} where the rectangle is rotated.
+     * <br> {@code rectW = r * 2}
      */
-    public static NativeArray getTilesRectRotCenter(@Nullable NativeArray contArr, @Nullable Tile t, int r, int rot, int size) {
+    public static NativeArray getTilesRectRotCenter(@Nullable NativeArray contArr, @Nullable Tile t, float r, int rot, int size) {
         NativeArray arr = contArr != null ? SLCNativeArray.clear(contArr) : SLCScript.newArray("SLCPos.getTilesRectRotCenter.newArr");
         if(t == null) return arr;
 
@@ -500,7 +502,7 @@ public class SLCPos {
         if(SLCVersionResolver.world.tile(tx, ty) == null) return arr;
 
         int i;
-        int iCap = r * 2;
+        int iCap = (int) (r * 2);
         int j = 0;
         while(j < iCap) {
             i = 0;

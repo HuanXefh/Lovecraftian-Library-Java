@@ -454,6 +454,7 @@ public class SLCDrawf {
 
     /**
      * Draws outlined rectangle.
+     * <br> {@code rectW = size + r * 2}
      */
     public static void rect(float x, float y, float r, float size, boolean isDashed, Color color, float a, float z) {
         SLCDraw.processZ(z, SLCDraw.SHAPE_Z_IND);
