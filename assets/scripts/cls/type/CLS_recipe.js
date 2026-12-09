@@ -427,6 +427,32 @@
     };
 
 
+    /* <------------------------------ display ------------------------------> */
+
+
+    /**
+     * Builds OPT list table.
+     * @param {Table} tb
+     * @param {RecipeIo4Array} opt
+     * @return {void}
+     */
+    CLS_recipe.displayOptLi = function(tb, opt) {
+        tb.table(Styles.none, tb1 => {
+            let i = 0;
+            opt.forEachRow(4, (ct, amt, p, mtp) => {
+                tb1.add("[" + Strings.fixed(i / 4.0 + 1.0, 0) + "]").center().color(GLB_color.accent).padRight(36.0);
+                MDL_table.rcCtIcon(tb1, ct, amt, p, false, {padRight: 72.0});
+                tb1.add(MDL_text.getStat(
+                    MDL_bundle.getTerm("lovec", "efficiency-multiplier"),
+                    mtp.perc(0),
+                )).center().padRight(6.0);
+                tb1.row();
+                i += 4;
+            }, true);
+        }).row();
+    };
+
+
     /* <------------------------------ util ------------------------------> */
 
 
@@ -1331,9 +1357,16 @@
      * @return {Cell}
      */
     CLS_recipe.prototype.displayOpt = function(tb, isBase) {
-        return this.displayIoFrag(tb, "opt", tb1 => {
+        let cell = this.displayIoFrag(tb, "opt", tb1 => {
             tb1.button("?", () => fetchDialog("rcOpt").self.ex_show(MDL_bundle.getTerm("lovec", "opt"), (isBase ? this.baseOpt : this.optNoBase))).size(34.0).pad(3.0);
         });
+        MDL_table.tooltip(cell, tb => {
+            tb.table(Styles.black6, tb1 => {
+                MDL_table.margin(tb1);
+                CLS_recipe.displayOptLi(tb1, isBase ? this.baseOpt : this.optNoBase);
+            });
+        });
+        return cell;
     };
 
 

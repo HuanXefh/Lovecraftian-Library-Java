@@ -596,20 +596,7 @@
                 if(iCap === 0) {
                     MDL_table.textNothing(pnTb);
                 } else {
-                    let tmp, amt, p, mtp;
-                    for(let i = 0; i < iCap; i += 4) {
-                        tmp = opt[i];
-                        amt = opt[i + 1];
-                        p = opt[i + 2];
-                        mtp = opt[i + 3];
-                        pnTb.add("[" + Strings.fixed(i / 4.0 + 1.0, 0) + "]").center().color(GLB_color.accent).padRight(36.0);
-                        MDL_table.rcCtIcon(pnTb, tmp, amt, p, false, {padRight: 72.0, dialToHide: this});
-                        pnTb.add(MDL_text.getStat(
-                            MDL_bundle.getTerm("lovec", "efficiency-multiplier"),
-                            mtp.perc(0),
-                        )).center().padRight(6.0);
-                        pnTb.row();
-                    };
+                    CLS_recipe.displayOptLi(pnTb, opt);
                 };
             })
             .width(MDL_ui.getUiW())

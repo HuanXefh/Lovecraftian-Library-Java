@@ -435,19 +435,7 @@
         if(opt.length === 0) return rawRc;
         addSubInfo(rawRc, tb => {
             tb.row();
-            tb.table(Styles.none, tb1 => {
-                let i = 0;
-                opt.forEachRow(4, (ct, amt, p, mtp) => {
-                    tb1.add("[" + Strings.fixed(i / 4.0 + 1.0, 0) + "]").center().color(GLB_color.accent).padRight(36.0);
-                    MDL_table.rcCtIcon(tb1, ct, amt, p, false, {padRight: 72.0});
-                    tb1.add(MDL_text.getStat(
-                        MDL_bundle.getTerm("lovec", "efficiency-multiplier"),
-                        mtp.perc(0),
-                    )).center().padRight(6.0);
-                    tb1.row();
-                    i += 4;
-                }, true);
-            }).row();
+            CLS_recipe.displayOptLi(tb, opt);
             MDL_table.br(tb);
         });
         return rawRc;
