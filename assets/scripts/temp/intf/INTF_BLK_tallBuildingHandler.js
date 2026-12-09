@@ -76,6 +76,10 @@
                 blk.rotate = true;
             };
         });
+
+        if(blk.delegee.isTallItemBuilding || blk.delegee.isTallLiqBuilding) {
+            blk.self.ex_addDisplayNameAppender(b => "[pink]<" + MDL_bundle.getTerm("lovec", "tall-building") + ">[]");
+        };
     };
 
 

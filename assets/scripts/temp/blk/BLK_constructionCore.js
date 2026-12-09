@@ -64,8 +64,9 @@
                     MDL_event.onLoad(() => {
                         this.buildTime = blk.delegee.constructionTimeReq * 0.5;
                     });
-                    if(this.delegee != null) {
+                    if(checkSubInsOfTemp(this, "BLK_baseBlock")) {
                         this.delegee.hiddenNonPlaceable = true;
+                        this.self.ex_addDisplayNameAppender(b => "[pink]<" + MDL_bundle.getTerm("lovec", "large-building") + ">[]");
                     };
                 });
             });

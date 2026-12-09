@@ -428,6 +428,13 @@
              * `INTERNAL`
              * @memberof BLK_baseBlock
              * @instance
+             * @type {TDynamic<Seq<FFunction<Building, string>>>}
+             */
+            displayNameAppenderSeq: tprov(() => new Seq()),
+            /**
+             * `INTERNAL`
+             * @memberof BLK_baseBlock
+             * @instance
              * @type {TDynamic<Seq<FFunction<Building, number>>>}
              */
             effcMtpFSeq: tprov(() => new Seq()),
@@ -656,6 +663,24 @@
 
 
             /**
+             * Adds a display name appender, which is used to modify display name of a building.
+             * String returned by the appender will be attached to display name in a new line.
+             * @memberof BLK_baseBlock
+             * @instance
+             * @func
+             * @param {FFunction<Building, string>} appender
+             * @return {void}
+             */
+            ex_addDisplayNameAppender: function(appender) {
+                this.delegee.displayNameAppenderSeq.add(appender);
+            }
+            .setProp({
+                noSuper: true,
+                argLen: 1,
+            }),
+
+
+            /**
              * Adds a efficiency multipler getter, which will be applied on `b.efficiency`.
              * @memberof BLK_baseBlock
              * @instance
@@ -763,6 +788,17 @@
             updateEfficiencyMultiplier: function() {
                 this.block.delegee.effcMtpFSeq.each(mtpF => this.efficiency *= mtpF(this));
             },
+
+
+            getDisplayName: function() {
+                let str = this.super$getDisplayName();
+                this.block.delegee.displayNameAppenderSeq.each(appender => str += "\n" + appender(this));
+                return str;
+            }
+            .setProp({
+                noSuper: true,
+                final: true,
+            }),
 
 
             version: function() {
