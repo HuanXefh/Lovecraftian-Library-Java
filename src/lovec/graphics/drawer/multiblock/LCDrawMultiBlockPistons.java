@@ -52,7 +52,7 @@ public class LCDrawMultiBlockPistons extends LCDrawMultiBlock {
         for(int i = 0; i < len; i++) {
             pistonRegs[i] = Core.atlas.find(blk.name + suffix + "-" + i, blk.name + suffix);
             pistonDarkRegs[i] = Core.atlas.find(blk.name + suffix + darkSuffix + "-" + i, Core.atlas.find(blk.name + suffix + "-" + i, blk.name + suffix));
-            iconRegs[i] = Core.atlas.find(blk.name + suffix + "-" + i + "-icon", Core.atlas.find(blk.name + suffix + "-icon", blk.name + suffix));
+            iconRegs[i] = Core.atlas.find(blk.name + suffix + "-" + i + "-icon", Core.atlas.find(blk.name + suffix + "-" + i, blk.name + suffix));
         };
     };
 

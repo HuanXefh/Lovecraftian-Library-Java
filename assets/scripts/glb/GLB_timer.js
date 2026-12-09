@@ -36,7 +36,6 @@
         for(let key in timers) {
             timers[key].clear();
         };
-        console.log("[LOVEC] Synced timer state.");
     };
 
 
