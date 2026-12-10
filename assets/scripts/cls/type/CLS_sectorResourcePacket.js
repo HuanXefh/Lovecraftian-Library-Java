@@ -11,7 +11,7 @@
      * @param {string|unset} nameFrom
      * @param {string} nameTo
      * @param {Item2Array} data
-     * @param {number|unset} [timeReq]
+     * @param {number|string|unset} [timeReq]
      */
     const CLS_sectorResourcePacket = newClass().initClass();
 
@@ -30,7 +30,7 @@
         /** @type {Item2Array} */
         this.data = data;
         /** @type {number} */
-        this.timeReq = timeReq != null ? timeReq : this.calcTimeReq();
+        this.timeReq = this.handleTimeArg(timeReq);
         /** @type {number} */
         this.timeSpent = 0.0;
 
@@ -414,6 +414,24 @@
      */
     CLS_sectorResourcePacket.prototype.isCompleted = function() {
         return this.timeSpent > this.timeReq - 0.0001;
+    };
+
+
+    /**
+     * Handles time argument.
+     * @param {number|string|unset} [timeReq]
+     * @return {number}
+     */
+    CLS_sectorResourcePacket.prototype.handleTimeArg = function(timeReq) {
+        if(typeof timeReq === "number") {
+            return timeReq;
+        } else if(typeof timeReq === "string" && timeReq.startsWith("SCL: ")) {
+            let scl = Number(timeReq.replace("SLC: ", ""));
+            return this.calcTimeReq() * scl;
+        } else if(timeReq == null) {
+            return this.calcTimeReq();
+        };
+        return Number(timeReq);
     };
 
 
