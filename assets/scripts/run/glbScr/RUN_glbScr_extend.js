@@ -90,12 +90,11 @@
      * @global
      * @param {ContentGn} ct_gn
      * @return {UnlockableContent|null}
-     * @lovecTypeSensitive
      */
     findContent = function(ct_gn) {
         return ct_gn == null ?
             null :
-            ct_gn instanceof UnlockableContent ?
+            ct_gn.contentType != null ?
                 ct_gn :
                 Vars.content.byName(ct_gn);
     };
