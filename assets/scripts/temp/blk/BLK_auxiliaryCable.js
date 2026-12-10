@@ -52,7 +52,7 @@
                 };
             },
         );
-        b.blk$maxPowProdAllowed = safeLvl;
+        b.delegee.blk$maxPowProdAllowed = safeLvl === Number.n8 ? b.block.delegee.maxPowProdAllowed : safeLvl;
     };
 
 

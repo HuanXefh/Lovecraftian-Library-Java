@@ -57,7 +57,7 @@ const db = {
         }],
 
         // Item changed to another item
-        "denaturing", [0.01, (paramObj, x, y, b, rs) => {
+        "denaturing", [0.002, (paramObj, x, y, e, rs) => {
             if(e == null || rs == null) return;
             if(e instanceof Building ? e.items == null : e.stack.amount < 1) return;
             let item = MDL_content.getCt(db["denaturingTarget"].read(rs.name), ContentGetModes.RS);
@@ -67,9 +67,11 @@ const db = {
 
             if(e instanceof Building) {
                 e.removeStack(rs, amt);
-                e.handleStack(item, amt, e);
                 Call.setItem(e, rs, e.items.get(rs));
-                Call.setItem(e, item, e.items.get(item));
+                if(e.acceptStack(item, amt, e) > 0) {
+                    e.handleStack(item, amt, e);
+                    Call.setItem(e, item, e.items.get(item));
+                };
             } else {
                 if(Mathf.chance(amt / e.stack.amount)) {
                     FRAG_item.setUnitItem_global(e, item, e.stack.amount);

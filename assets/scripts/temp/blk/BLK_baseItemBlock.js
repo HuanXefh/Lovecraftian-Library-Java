@@ -31,7 +31,10 @@
      * @return {void}
      */
     function comp_init(blk) {
-        blk.isExposed = MDL_cond.isExposedBlock(blk);
+        blk.delegee.isExposed = MDL_cond.isExposedBlock(blk);
+        if(blk.delegee.isExposed && !blk.delegee.noReac) {
+            blk.update = true;
+        };
     };
 
 
@@ -118,7 +121,12 @@
 
             updateTile: function() {
                 this.self.ex_updateExposed();
-            },
+            }
+            .setProp({
+                skipCondition: function(obj) {
+                    return obj.typeData != null && (!obj.typeData.isExposed || obj.typeData.noReac);
+                },
+            }),
 
 
             /**
@@ -130,8 +138,7 @@
             ex_updateExposed: function() {
                 if(
                     !Vars.net.client()
-                        && this.block.delegee.isExposed
-                        && this.items != null && this.items.any() && !this.block.delegee.noReac
+                        && this.items != null && this.items.any()
                         && Mathf.chanceDelta(0.025)
                 ) {
                     this.items.each((item, amt) => MDL_reaction.handleReaction(item, "GROUP: air", 40.0, this));
