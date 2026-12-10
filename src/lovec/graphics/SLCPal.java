@@ -24,6 +24,8 @@ public class SLCPal {
     public static Color lightDef;
     @LCFromScript(source = "GLB_color")
     public static Color heatDef;
+    @LCFromScript(source = "GLB_color")
+    public static Color windLine;
 
 
 };

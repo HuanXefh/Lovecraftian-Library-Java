@@ -291,7 +291,17 @@ public class SLCFx {
             );
             Draw.color();
         })
-        .layer(116.004f);
+        .layer(116.004f),
+
+
+        windLine = new Effect(40f, eff -> {
+            NativeArray arr = (NativeArray) eff.data;
+            float rad = SLCScript.toFloat(arr.get(0));
+            float len = SLCScript.toFloat(arr.get(1));
+            eff.lifetime = SLCScript.toFloat(arr.get(2));
+            SLCDrawf.windLine(eff.x, eff.y, rad, eff.rotation, eff.fin(Interp.pow3Out), len);
+        })
+        .layer(71.14f);
 
 
 };

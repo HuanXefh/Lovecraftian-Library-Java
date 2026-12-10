@@ -9,6 +9,7 @@ import arc.graphics.g2d.Lines;
 import arc.graphics.g2d.TextureRegion;
 import arc.math.Interp;
 import arc.math.Mathf;
+import arc.math.geom.Geometry;
 import arc.math.geom.Vec2;
 import arc.struct.ObjectMap;
 import arc.struct.Seq;
@@ -446,6 +447,55 @@ public class SLCDrawf {
     };
     public static void wire(float x1, float y1, float x2, float y2, String wireMat) {
         wire(x1, y1, x2, y2, wireMat, 1f);
+    };
+
+
+    /**
+     * Draws range line in a direction.
+     */
+    public static void rangeLine(float x, float y, float size, int r, int rot, Color color, float z) {
+        if(r <= 0) return;
+        SLCDraw.processZ(z, SLCDraw.SHAPE_Z_IND);
+        float off1 = size * 0.5f * Vars.tilesize + 2f;
+        float off2 = r * Vars.tilesize + off1;
+        tmpVecs[0].set(x, y).add(Geometry.d4x(rot) * off1, Geometry.d4y(rot) * off1);
+        tmpVecs[1].set(x, y).add(Geometry.d4x(rot) * off2, Geometry.d4y(rot) * off2);
+        Drawf.dashLine(color, tmpVecs[0].x, tmpVecs[0].y, tmpVecs[1].x, tmpVecs[1].y);
+        SLCDraw.processZ(-1f, SLCDraw.SHAPE_Z_IND);
+    };
+    // Overload
+    public static void rangeLine(float x, float y, float size, int r, int rot, Color color) {
+        rangeLine(x, y, size, r, rot, color, shapeLay);
+    };
+    public static void rangeLine(float x, float y, float size, int r, int rot) {
+        rangeLine(x, y, size, r, rot, SLCPal.accent);
+    };
+
+
+    /**
+     * Variant of {@link #rangeLine} that draws multiple lines according to size.
+     */
+    public static void rangeLines(float x, float y, float size, int r, int rot, Color color, float z) {
+        int iCap = SLCScript.toInt(size);
+        if(iCap <= 0) return;
+        if(iCap == 1) {
+            rangeLine(x, y, size, r, rot, color, z);
+        } else {
+            float off, offX, offY;
+            for(int i = 0; i < iCap; i++) {
+                off = (-(iCap - 1) / 2f + i) * Vars.tilesize;
+                offX = Geometry.d4x(rot + 1) * off;
+                offY = Geometry.d4y(rot + 1) * off;
+                rangeLine(x + offX, y + offY, size, r, rot, color, z);
+            };
+        };
+    };
+    // Overload
+    public static void rangeLines(float x, float y, float size, int r, int rot, Color color) {
+        rangeLines(x, y, size, r, rot, color, shapeLay);
+    };
+    public static void rangeLines(float x, float y, float size, int r, int rot) {
+        rangeLines(x, y, size, r, rot, SLCPal.accent);
     };
 
 
@@ -1682,6 +1732,19 @@ public class SLCDrawf {
     // Overload
     public static void planPlace(Block blk, @Nullable Tile t) {
         planPlace(blk, t, 0f);
+    };
+
+
+    /**
+     * Draws a flowing line for wind effect.
+     */
+    public static void windLine(float x, float y, float rad, float ang, float frac, float len) {
+        Lines.stroke(1f, SLCPal.windLine);
+        tmpVecs[0].set(x, y).lerp(x + rad * Mathf.cosDeg(ang), y + rad * Mathf.sinDeg(ang), frac);
+        tmpVecs[1].set(tmpVecs[0]).add(len * Mathf.cosDeg(ang), len * Mathf.sinDeg(ang));
+        Draw.alpha(Draw.getColorAlpha() * Interp.pow3Out.apply(1f - frac));
+        Lines.line(tmpVecs[0].x, tmpVecs[0].y, tmpVecs[1].x, tmpVecs[1].y);
+        Draw.reset();
     };
 
 

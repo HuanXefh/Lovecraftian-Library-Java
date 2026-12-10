@@ -70,6 +70,7 @@
     exports.smogWhiteThick = Color.valueOf("ffffff60");
     exports.smogWhiteThickest = Color.valueOf("ffffffc0");
     exports.rotorWhite = Color.valueOf("ffffff30");
+    exports.windLine = Color.valueOf("ffffff80");
 
     exports.lineGray = Color.valueOf("303030");
 

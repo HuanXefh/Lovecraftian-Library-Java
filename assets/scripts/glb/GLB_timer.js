@@ -25,7 +25,7 @@
         generic: new Interval(14),
         update: new Interval(7),
         param: new Interval(3),
-        effect: new Interval(4),
+        effect: new Interval(5),
     };
 
 
@@ -88,6 +88,7 @@
         exports.coreSignal = timers.effect.get(1, 32.0);
         exports.trailCircle = timers.effect.get(2, 15.0);
         exports.jetTrail = timers.effect.get(3, 2.0);
+        exports.windLine = timers.effect.get(4, 8.0);
 
 
     });

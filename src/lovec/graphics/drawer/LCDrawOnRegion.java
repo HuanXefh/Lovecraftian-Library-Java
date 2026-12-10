@@ -41,7 +41,7 @@ public class LCDrawOnRegion extends LCDrawer{
 
     @Override
     public void load(Block blk) {
-        if(!blk.rotate) {
+        if(!rotate) {
             offReg = Core.atlas.find(blk.name + offSuffix);
             onReg = Core.atlas.find(blk.name + onSuffix);
             onGlowReg = Core.atlas.find(blk.name + onGlowSuffix);
@@ -61,7 +61,7 @@ public class LCDrawOnRegion extends LCDrawer{
     @Override
     public void drawPlan(Block blk, BuildPlan bPlan, Eachable<BuildPlan> bPlans) {
         calcRotatedOff(Tmp.v1, bPlan.rotation).add(bPlan.drawx(), bPlan.drawy());
-        if(!blk.rotate) {
+        if(!rotate) {
             Draw.rect(offReg, Tmp.v1.x, Tmp.v1.y);
         } else {
             Draw.rect(offRegs[bPlan.rotation], Tmp.v1.x, Tmp.v1.y);
@@ -72,7 +72,7 @@ public class LCDrawOnRegion extends LCDrawer{
     @Override
     public void draw(Building b) {
         calcRotatedOff(Tmp.v1, b.rotation).add(b);
-        if(!b.block.rotate) {
+        if(!rotate) {
             Draw.rect(offReg, Tmp.v1.x, Tmp.v1.y);
             Draw.alpha(b.warmup());
             Draw.rect(onReg, Tmp.v1.x, Tmp.v1.y);

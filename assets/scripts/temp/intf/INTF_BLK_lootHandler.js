@@ -19,6 +19,19 @@
      */
 
 
+    /* <------------------------------ auxiliary ------------------------------> */
+
+
+    /**
+     * @private
+     * @param {ExtendObject} obj
+     * @return {boolean}
+     */
+    function skipCondition(obj) {
+        return obj.typeData != null && obj.typeData.delegee.lootCallCooldown < 1.0;
+    };
+
+
     /* <------------------------------ component ------------------------------> */
 
 
@@ -58,8 +71,6 @@
      * @return {void}
      */
     function comp_updateTile(b) {
-        if(b.block.delegee.lootCallCooldown < 1.0) return;
-
         if(b.delegee.lootCallCd < b.block.delegee.lootCallCooldown) {
             b.delegee.lootCallCd += b.edelta();
             if(b.delegee.lootCallCd > b.block.delegee.lootCallCooldown) {
@@ -101,7 +112,7 @@
 
 
                     /**
-                     * `PARAM`: Craft time of this loot block. Loot call is ignored if this is negative.
+                     * `PARAM`: Craft time of this loot block. Loot call is ignored if this is less than one.
                      * @memberof INTF_BLK_lootHandler
                      * @instance
                      * @type {number}
@@ -167,7 +178,10 @@
 
             created: function() {
                 comp_created(this);
-            },
+            }
+            .setProp({
+                skipCondition: skipCondition,
+            }),
 
 
             onProximityUpdate: function() {
@@ -182,7 +196,10 @@
 
             updateTile: function() {
                 comp_updateTile(this);
-            },
+            }
+            .setProp({
+                skipCondition: skipCondition,
+            }),
 
 
             /**

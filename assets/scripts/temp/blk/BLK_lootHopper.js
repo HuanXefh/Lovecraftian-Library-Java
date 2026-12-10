@@ -178,7 +178,7 @@
             /**
              * `REALIZED`
              * @override
-             * @memberof B_baseLootBlock
+             * @memberof B_lootHopper
              * @instance
              * @func
              * @return {void}
@@ -193,7 +193,7 @@
 
 
             /**
-             * @memberof B_baseLootBlock
+             * @memberof B_lootHopper
              * @instance
              * @func
              * @param {Array<LootUnit>} loots
