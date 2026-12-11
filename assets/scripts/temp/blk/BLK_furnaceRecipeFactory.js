@@ -49,23 +49,6 @@
     };
 
 
-    /**
-     * @private
-     * @param {BFurnaceRecipeFactory} b
-     * @return {number}
-     */
-    function comp_ex_calcFailP(b) {
-        if(b.self.ex_getHeatTarget() < 0.0001) return 0.0;
-        let frac = Mathf.clamp(Math.min(
-            Math.pow(b.delegee.tempCur / b.self.ex_getHeatTarget(), 1.5),
-            !isFinite(b.self.ex_getHeatAllowed()) ? Infinity : (b.self.ex_getHeatAllowed() - 2.0 * b.delegee.tempCur) / b.self.ex_getHeatAllowed() + 2.0,
-        ));
-        return frac < 0.1 ?
-            0.0 :
-            frac;
-    };
-
-
 /*
   ================================================================================
   Section: Application
@@ -240,23 +223,6 @@
             .setProp({
                 noSuper: true,
                 override: true,
-            }),
-
-
-            /**
-             * `REALIZED`
-             * @override
-             * @memberof B_furnaceRecipeFactory
-             * @instance
-             * @func
-             * @return {number}
-             */
-            ex_calcFailP: function() {
-                return comp_ex_calcFailP(this);
-            }
-            .setProp({
-                noSuper: true,
-                mergeMode: "mul",
             }),
 
 
