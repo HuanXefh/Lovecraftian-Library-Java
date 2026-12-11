@@ -43,7 +43,7 @@
             let drillTime = b.block.getDrillTime(b.dominantItem);
             if(b.dominantItems > 0 && b.efficiency > 0.0 && b.items.get(b.dominantItem) < b.getMaximumAccepted(b.dominantItem)) {
                 let spd = Mathf.lerp(1.0, b.block.liquidBoostIntensity, b.optionalEfficiency) * b.efficiency;
-                b.lastDrillSpeed = spd * b.dominantItems / drillTime;
+                b.lastDrillSpeed = spd * b.warmup * b.dominantItems / drillTime;
                 b.warmup = Mathf.approachDelta(b.warmup, spd, b.block.warmupSpeed);
                 b.progress += b.delta() * b.dominantItems * spd;
                 if(Mathf.chanceDelta(b.block.updateEffectChance * b.warmup)) {
