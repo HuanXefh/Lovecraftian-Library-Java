@@ -335,6 +335,20 @@ const BOX_trigger = new CLS_objectBox({
 
 
     /**
+     * Triggered when player is healed by item arm.
+     * @type {CLS_eventTrigger}
+     */
+    itemArmHeal: new CLS_eventTrigger("lovec-item-arm-heal"),
+
+
+    /**
+     * Triggered when player item arm interacts with a manual crank.
+     * @type {CLS_eventTrigger}
+     */
+    itemArmSpinCrank: new CLS_eventTrigger("lovec-item-arm-spin-crank"),
+
+
+    /**
      * Triggered when a remote core unloader is placed in front of a core.
      * @type {CLS_eventTrigger}
      */

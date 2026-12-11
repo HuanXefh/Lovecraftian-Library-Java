@@ -112,12 +112,18 @@
                 let unit = SLCEntity.getUnit(b.self.ex_calcMoveIntCoord(false, false) * Vars.tilesize, b.self.ex_calcMoveIntCoord(false, true) * Vars.tilesize);
                 if(unit != null && unit.isGrounded() && MDL_cond.canHeal(unit, b.team)) {
                     FRAG_attack.heal(unit, 1.0);
+                    if(unit.isPlayer()) {
+                        BOX_trigger.itemArmHeal.fire();
+                    };
                 };
             };
             if(!Vars.net.client() && b.delegee.playingWithCrank && GLB_timer.minHalf) {
                 let ob = b.self.ex_findMoveB(false);
                 if(ob != null && checkSubInsOfTemp(ob.block, "BLK_manualTurbine")) {
-                    MDL_call.callOnce("arm plays crank: " + ob.pos(), () => ob.self.ex_configureClick());
+                    MDL_call.callOnce("arm plays crank: " + ob.pos(), () => {
+                        ob.self.ex_configureClick();
+                        BOX_trigger.itemArmSpinCrank.fire();
+                    });
                 };
             };
         };

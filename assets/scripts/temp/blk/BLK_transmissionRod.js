@@ -149,7 +149,7 @@
                 && (
                     MDL_cond.isTransmissionRod(ob.block) ?
                         b.delegee.isVerticalRod === ob.delegee.isVerticalRod :
-                        MDL_cond.isGearBox(ob.block)
+                        MDL_cond.isGearBox(ob.block) && (!b.delegee.isVerticalRod ? ob.tileY() === b.tileY() : ob.tileX() === b.tileX())
                 )
         ) {
             b.delegee.torTransTargets.push(ob);
@@ -160,7 +160,7 @@
                 && (
                     MDL_cond.isTransmissionRod(ob.block) ?
                         b.delegee.isVerticalRod === ob.delegee.isVerticalRod :
-                        MDL_cond.isGearBox(ob.block)
+                        MDL_cond.isGearBox(ob.block) && (!b.delegee.isVerticalRod ? ob.tileY() === b.tileY() : ob.tileX() === b.tileX())
                 )
         ) {
             b.delegee.torTransTargets.push(ob);
@@ -298,6 +298,38 @@
             setStats: function(stats) {
                 comp_setStats(this, getCtStats(this, stats));
             },
+
+
+            /**
+             * @override
+             * @memberof BLK_transmissionRod
+             * @instance
+             * @func
+             * @return {Array<TextureRegion>}
+             */
+            ex_getDefIcons: function() {
+                return [this.delegee.rodRegs[0][0]];
+            }
+            .setProp({
+                noSuper: true,
+                override: true,
+            }),
+
+
+            /**
+             * @override
+             * @memberof BLK_transmissionRod
+             * @instance
+             * @func
+             * @return {TextureRegion}
+             */
+            ex_getDefFullIcon: function() {
+                return this.delegee.rodRegs[0][0];
+            }
+            .setProp({
+                noSuper: true,
+                override: true,
+            }),
 
 
             /**
