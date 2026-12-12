@@ -1054,8 +1054,8 @@
         let arr = contArr != null ? contArr.clear() : [];
         let baseName = "base" + name.firstUpperCase();
         let raw = ignoreBase ?
-            getRcVal(rcMdl, rcHeader, name, Array.air) :
-            getRcBaseVal(rcMdl, baseName, Array.air).concat(getRcVal(rcMdl, rcHeader, name, Array.air));
+            getRcVal(rcMdl, rcHeader, name + "BaseOverwrite", Array.air).concat(getRcVal(rcMdl, rcHeader, name, Array.air)) :
+            getRcVal(rcMdl, rcHeader, name + "BaseOverwrite", getRcBaseVal(rcMdl, baseName, Array.air)).concat(getRcVal(rcMdl, rcHeader, name, Array.air));
         let
             i = 0,
             iCap = raw.iCap(),

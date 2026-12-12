@@ -28,7 +28,7 @@ Due to heavy modification of JavaScript environment, this mod can be incompatibl
 
 Block templates like [BLK_recipeFactory](https://github.com/HuanXefh/Lovecraftian-Library-Java/blob/master/assets/scripts/temp/blk/BLK_recipeFactory.js) are designed to support [TooManyItems](https://github.com/EB-wilson/TooManyItems), where you can search and organize recipes.
 
-Block templates like [BLK_multiBlockRecipeFactory](https://github.com/HuanXefh/Lovecraftian-Library-Java/blob/master/assets/scripts/temp/blk/BLK_multiBlockRecipeFactory.js) uses modified version of code from [MultiBlockLib](https://github.com/LaoHuaJiOfficial/MultiBlockLib), which originates from [New Horizon](https://github.com/Yuria-Shikibe/NewHorizonMod).
+Block template like [BLK_multiBlockRecipeFactory](https://github.com/HuanXefh/Lovecraftian-Library-Java/blob/master/assets/scripts/temp/blk/BLK_multiBlockRecipeFactory.js) uses modified version of code from [MultiBlockLib](https://github.com/LaoHuaJiOfficial/MultiBlockLib), which originates from [New Horizon](https://github.com/Yuria-Shikibe/NewHorizonMod).
 
 LovecLib's recipe dictionary supports collecting recipe data from blocks of following mods:
 

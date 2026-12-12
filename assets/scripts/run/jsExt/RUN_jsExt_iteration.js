@@ -102,6 +102,20 @@
 
 
     /**
+     * Variant of {@link Array#forEachFast} with callback for empty array.
+     * @param {CFunction<Object>} scr
+     * @param {CFunction<this>} callback
+     * @param {boolean|unset} [noWrap]
+     * @return {void}
+     */
+    Array.prototype.forEachFastEmptyCallback = function(scr, callback, noWrap) {
+        this.length === 0 ?
+            callback(this) :
+            this.forEachFast(scr, noWrap);
+    };
+
+
+    /**
      * Variant of {@link Array#forEach} with a condition check.
      * @param {FFunction<Object, boolean>} boolF
      * @param {CFunction<Object>} scr
@@ -114,6 +128,21 @@
 
 
     /**
+     * Variant of {@link Array#forEachCond} with callback for empty array.
+     * @param {FFunction<Object, boolean>} boolF
+     * @param {CFunction<Object>} scr
+     * @param {CFunction<this>} callback
+     * @param {boolean|unset} [noWrap]
+     * @return {void}
+     */
+    Array.prototype.forEachCondEmptyCallback = function(boolF, scr, callback, noWrap) {
+        this.length === 0 ?
+            callback(this) :
+            this.forEachFast(boolF, scr, noWrap);
+    };
+
+
+    /**
      * Variant of {@link Array#forEach} used for formatted array.
      * @param {number} ord
      * @param {(...args: Array<Object>) => void} scr - Arguments here will be elements in each row.
@@ -122,6 +151,21 @@
      */
     Array.prototype.forEachRow = function(ord, scr, noWrap) {
         SLCNativeArray.forEachRow(this, ord, arr => scr.apply(null, arr), tryVal(noWrap, false));
+    };
+
+
+    /**
+     * Variant of {@link Array#forEachRow} with callback for empty array.
+     * @param {number} ord
+     * @param {CFunction<Object>} scr
+     * @param {CFunction<this>} callback
+     * @param {boolean|unset} [noWrap]
+     * @return {void}
+     */
+    Array.prototype.forEachRowEmptyCallback = function(ord, scr, callback, noWrap) {
+        this.length < ord ?
+            callback(this) :
+            this.forEachRow(ord, scr, noWrap)
     };
 
 

@@ -107,6 +107,16 @@
     });
 
 
+    /**
+     * @param {Table} tb
+     * @return {void}
+     */
+    function displayNoContent(tb) {
+        tb.marginLeft(20.0).marginRight(20.0);
+        tb.add("<" + MDL_bundle.getTerm("lovec", "no-content") + ">").height(40.0);
+    };
+
+
 /*
   ================================================================================
   Section: Definition (Static)
@@ -797,6 +807,25 @@
         /** @type {RecipeIo2Array} */
         this.payoNoBase = MDL_recipe.getPayo(null, this.rcMdl, this.rcHeader, true);
 
+        /** @type {boolean} */
+        this.ciBaseOverwritten = MDL_recipe.getRcVal(this.rcMdl, this.rcHeader, "ciBaseOverwrite") != null;
+        /** @type {boolean} */
+        this.biBaseOverwritten = MDL_recipe.getRcVal(this.rcMdl, this.rcHeader, "biBaseOverwrite") != null;
+        /** @type {boolean} */
+        this.auxBaseOverwritten = MDL_recipe.getRcVal(this.rcMdl, this.rcHeader, "auxBaseOverwrite") != null;
+        /** @type {boolean} */
+        this.optBaseOverwritten = MDL_recipe.getRcVal(this.rcMdl, this.rcHeader, "optBaseOverwrite") != null;
+        /** @type {boolean} */
+        this.payiBaseOverwritten = MDL_recipe.getRcVal(this.rcMdl, this.rcHeader, "payiBaseOverwrite") != null;
+        /** @type {boolean} */
+        this.coBaseOverwritten = MDL_recipe.getRcVal(this.rcMdl, this.rcHeader, "coBaseOverwrite") != null;
+        /** @type {boolean} */
+        this.boBaseOverwritten = MDL_recipe.getRcVal(this.rcMdl, this.rcHeader, "boBaseOverwrite") != null;
+        /** @type {boolean} */
+        this.foBaseOverwritten = MDL_recipe.getRcVal(this.rcMdl, this.rcHeader, "foBaseOverwrite") != null;
+        /** @type {boolean} */
+        this.payoBaseOverwritten = MDL_recipe.getRcVal(this.rcMdl, this.rcHeader, "payoBaseOverwrite") != null;
+
         /* event fields */
 
         /** @type {FFunction<Building, boolean>} */
@@ -1003,16 +1032,30 @@
      * @param {Table} tb
      * @param {string} name
      * @param {CFunction<Table>} tableM
+     * @param {boolean|unset} [isBase]
      * @return {Cell}
      */
-    CLS_recipe.prototype.displayIoFrag = function(tb, name, tableM) {
+    CLS_recipe.prototype.displayIoFrag = function(tb, name, tableM, isBase) {
+        let hasBaseOverwrite = !isBase && this[name + "BaseOverwritten"];
         return tb.table(Styles.none, tb1 => {
             tb1.left();
             MDL_table.margin(tb1);
             // `TABLE`: Title
-            tb1.add("${1}:".format(name.toUpperCase())).left().tooltip(MDL_bundle.getTerm("lovec", name), true).row();
+            tb1.add("${1}:".format(name.toUpperCase()))
+            .left()
+            .color(hasBaseOverwrite ? GLB_color.techBlue : Color.white)
+            .tooltip(MDL_bundle.getTerm("lovec", name), true)
+            .row();
             // `TABLE`: I/O contents
-            tb1.table(Styles.none, tableM);
+            if(!hasBaseOverwrite) {
+                tb1.table(Styles.none, tableM);
+            } else {
+                tb1.table(Tex.whiteui, tb2 => {
+                    tb2.left().setColor(Tmp.c1.set(GLB_color.techBlue).lerp(Color.black, 0.65));
+                    MDL_table.margin(tb2, 0.5);
+                    tableM(tb2);
+                });
+            };
         })
         .left()
         .marginRight(24.0);
@@ -1105,11 +1148,11 @@
     CLS_recipe.prototype.displayInput = function(tb, isBase, noPane) {
         return tb.table(Styles.none, tb1 => {
             tb1.left();
-            if((isBase ? this.baseBi : this.biNoBase).length > 0) this.displayBi(tb1, isBase, noPane);
-            if((isBase ? this.baseCi : this.ciNoBase).length > 0) this.displayCi(tb1, isBase, noPane);
-            if((isBase ? this.baseAux : this.auxNoBase).length > 0) this.displayAux(tb1, isBase);
-            if((isBase ? this.baseOpt : this.optNoBase).length > 0) this.displayOpt(tb1, isBase);
-            if((isBase ? this.basePayi : this.payiNoBase).length > 0) this.displayPayi(tb1, isBase);
+            if(this.biBaseOverwritten || (isBase ? this.baseBi : this.biNoBase).length > 0) this.displayBi(tb1, isBase, noPane);
+            if(this.ciBaseOverwritten || (isBase ? this.baseCi : this.ciNoBase).length > 0) this.displayCi(tb1, isBase, noPane);
+            if(this.auxBaseOverwritten || (isBase ? this.baseAux : this.auxNoBase).length > 0) this.displayAux(tb1, isBase);
+            if(this.optBaseOverwritten || (isBase ? this.baseOpt : this.optNoBase).length > 0) this.displayOpt(tb1, isBase);
+            if(this.payiBaseOverwritten || (isBase ? this.basePayi : this.payiNoBase).length > 0) this.displayPayi(tb1, isBase);
             tb1.table(Styles.none, tb2 => {}).left().width(18.0).growX().growY();
         })
         .left()
@@ -1126,10 +1169,10 @@
     CLS_recipe.prototype.displayOutput = function(tb, isBase) {
         return tb.table(Styles.none, tb1 => {
             tb1.left();
-            if((isBase ? this.baseBo : this.boNoBase).length > 0) this.displayBo(tb1, isBase);
-            if((isBase ? this.baseCo : this.coNoBase).length > 0) this.displayCo(tb1, isBase);
-            if((isBase ? this.baseFo : this.foNoBase).length > 0) this.displayFo(tb1, isBase);
-            if((isBase ? this.basePayo : this.payoNoBase).length > 0) this.displayPayo(tb1, isBase);
+            if(this.boBaseOverwritten || (isBase ? this.baseBo : this.boNoBase).length > 0) this.displayBo(tb1, isBase);
+            if(this.coBaseOverwritten || (isBase ? this.baseCo : this.coNoBase).length > 0) this.displayCo(tb1, isBase);
+            if(this.foBaseOverwritten || (isBase ? this.baseFo : this.foNoBase).length > 0) this.displayFo(tb1, isBase);
+            if(this.payoBaseOverwritten || (isBase ? this.basePayo : this.payoNoBase).length > 0) this.displayPayo(tb1, isBase);
         })
         .left()
         .growY();
@@ -1296,7 +1339,7 @@
      */
     CLS_recipe.prototype.displayBi = function(tb, isBase, noPane) {
         return this.displayIoFrag(tb, "bi", tb1 => {
-            (isBase ? this.baseBi : this.biNoBase).forEachRow(3, (tmp, amt, p) => {
+            (isBase ? this.baseBi : this.biNoBase).forEachRowEmptyCallback(3, (tmp, amt, p) => {
                 if(!(tmp instanceof Array)) {
                     MDL_table.rcCtIcon(tb1, tmp, amt, p, true, {ctDial: GLB_var.dialog.ct1});
                 } else {
@@ -1306,8 +1349,10 @@
                         }, true);
                     }, noPane);
                 };
+            }, arr => {
+                displayNoContent(tb1);
             });
-        });
+        }, isBase);
     };
 
 
@@ -1320,7 +1365,7 @@
      */
     CLS_recipe.prototype.displayCi = function(tb, isBase, noPane) {
         return this.displayIoFrag(tb, "ci", tb1 => {
-            (isBase ? this.baseCi : this.ciNoBase).forEachRow(2, (tmp, amt) => {
+            (isBase ? this.baseCi : this.ciNoBase).forEachRowEmptyCallback(2, (tmp, amt) => {
                 if(!(tmp instanceof Array)) {
                     MDL_table.rcCtIcon(tb1, tmp, amt, null, false, {ctDial: GLB_var.dialog.ct1});
                 } else {
@@ -1330,8 +1375,10 @@
                         }, true);
                     }, noPane);
                 };
+            }, arr => {
+                displayNoContent(tb1);
             });
-        });
+        }, isBase);
     };
 
 
@@ -1343,10 +1390,12 @@
      */
     CLS_recipe.prototype.displayAux = function(tb, isBase) {
         return this.displayIoFrag(tb, "aux", tb1 => {
-            (isBase ? this.baseAux : this.auxNoBase).forEachRow(2, (tmp, amt) => {
+            (isBase ? this.baseAux : this.auxNoBase).forEachRowEmptyCallback(2, (tmp, amt) => {
                 MDL_table.rcCtIcon(tb1, tmp, amt, null, false, {ctDial: GLB_var.dialog.ct1});
+            }, arr => {
+                displayNoContent(tb1);
             }, true);
-        });
+        }, isBase);
     };
 
 
@@ -1359,7 +1408,7 @@
     CLS_recipe.prototype.displayOpt = function(tb, isBase) {
         let cell = this.displayIoFrag(tb, "opt", tb1 => {
             tb1.button("?", () => fetchDialog("rcOpt").self.ex_show(MDL_bundle.getTerm("lovec", "opt"), (isBase ? this.baseOpt : this.optNoBase))).size(34.0).pad(3.0);
-        });
+        }, isBase);
         MDL_table.tooltip(cell, tb => {
             tb.table(Styles.black6, tb1 => {
                 MDL_table.margin(tb1);
@@ -1378,10 +1427,12 @@
      */
     CLS_recipe.prototype.displayPayi = function(tb, isBase) {
         return this.displayIoFrag(tb, "payi", tb1 => {
-            (isBase ? this.basePayi : this.payiNoBase).forEachRow(2, (name, amt) => {
+            (isBase ? this.basePayi : this.payiNoBase).forEachRowEmptyCallback(2, (name, amt) => {
                 MDL_table.rcCtIcon(tb1, MDL_content.getCt(name, null, true), amt, 1.0, true, {ctDial: GLB_var.dialog.ct1});
+            }, arr => {
+                displayNoContent(tb1);
             }, true);
-        });
+        }, isBase);
     };
 
 
@@ -1393,10 +1444,12 @@
      */
     CLS_recipe.prototype.displayBo = function(tb, isBase) {
         return this.displayIoFrag(tb, "bo", tb1 => {
-            (isBase ? this.baseBo : this.boNoBase).forEachRow(3, (tmp, amt, p) => {
+            (isBase ? this.baseBo : this.boNoBase).forEachRowEmptyCallback(3, (tmp, amt, p) => {
                 MDL_table.rcCtIcon(tb1, tmp, amt, p, true, {ctDial: GLB_var.dialog.ct1});
+            }, arr => {
+                displayNoContent(tb1);
             }, true);
-        });
+        }, isBase);
     };
 
 
@@ -1408,10 +1461,12 @@
      */
     CLS_recipe.prototype.displayCo = function(tb, isBase) {
         return this.displayIoFrag(tb, "co", tb1 => {
-            (isBase ? this.baseCo : this.coNoBase).forEachRow(2, (tmp, amt) => {
+            (isBase ? this.baseCo : this.coNoBase).forEachRowEmptyCallback(2, (tmp, amt) => {
                 MDL_table.rcCtIcon(tb1, tmp, amt, null, false, {ctDial: GLB_var.dialog.ct1});
+            }, arr => {
+                displayNoContent(tb1);
             }, true);
-        });
+        }, isBase);
     };
 
 
@@ -1423,10 +1478,12 @@
      */
     CLS_recipe.prototype.displayFo = function(tb, isBase) {
         return this.displayIoFrag(tb, "fo", tb1 => {
-            (isBase ? this.baseFo : this.foNoBase).forEachRow(3, (tmp, amt, p) => {
+            (isBase ? this.baseFo : this.foNoBase).forEachRowEmptyCallback(3, (tmp, amt, p) => {
                 MDL_table.rcCtIcon(tb1, tmp, amt, p, true, {ctDial: GLB_var.dialog.ct1});
+            }, arr => {
+                displayNoContent(tb1);
             }, true);
-        });
+        }, isBase);
     };
 
 
@@ -1438,10 +1495,12 @@
      */
     CLS_recipe.prototype.displayPayo = function(tb, isBase) {
         return this.displayIoFrag(tb, "payo", tb1 => {
-            (isBase ? this.basePayo : this.payoNoBase).forEachRow(2, (name, amt) => {
+            (isBase ? this.basePayo : this.payoNoBase).forEachRowEmptyCallback(2, (name, amt) => {
                 MDL_table.rcCtIcon(tb1, MDL_content.getCt(name, null, true), amt, 1.0, true, {ctDial: GLB_var.dialog.ct1});
+            }, arr => {
+                displayNoContent(tb1);
             }, true);
-        });
+        }, isBase);
     };
 
 

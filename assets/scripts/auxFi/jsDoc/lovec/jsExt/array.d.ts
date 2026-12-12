@@ -24,8 +24,11 @@ interface Array<T> {
     printFormat(ord: number): void
 
     forEachFast(scr: CFunction<T>, noWrap?: boolean): void
+    forEachFastEmptyCallback(scr: CFunction<T>, callback: CFunction<this>, noWrap?: boolean): void
     forEachCond(boolF: FFunction<T, boolean>, scr: CFunction<T>, noWrap?: boolean): void
+    forEachCondEmptyCallback(boolF: FFunction<T, boolean>, scr: CFunction<T>, callback: CFunction<this>, noWrap?: boolean): void
     forEachRow(ord: number, scr: (...args: Array<T>) => void, noWrap?: boolean): void
+    forEachRowEmptyCallback(ord: number, scr: (...args: Array<T>) => void, callback: CFunction<this>, noWrap?: boolean): void
     forEachAll(scr: C3Function<Object, number, Array<Object>>, noWrap?: boolean): void
 
     first(): T|null

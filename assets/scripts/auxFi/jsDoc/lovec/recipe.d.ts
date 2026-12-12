@@ -102,27 +102,45 @@ type RecipeObject = {
 
     /** Continuous input. */
     ci?: RecipeIo2Array;
+    /** Overwrites `baseCi` if defined. */
+    ciBaseOverwrite?: RecipeIo2Array;
     /** Batch input. */
     bi?: RecipeIo3Array;
+    /** Overwrites `baseBi` if defined. */
+    biBaseOverwrite?: RecipeIo3Array;
     /** Auxiliary input. */
     aux?: RecipeIo2Array;
+    /** Overwrites `baseAux` if defined. */
+    auxBaseOverwrite?: RecipeIo2Array;
     /** If true, at least one optional input should exist for the crafter to run. */
     reqOpt?: boolean;
     /** Optional input. */
     opt?: RecipeIo4Array;
+    /** Overwrites `baseOpt` if defined. */
+    optBaseOverwrite?: RecipeIo4Array;
     /** Payload input. */
     payi?: RecipeIo2Array;
+    /** Overwrites `basePayi` if defined. */
+    payiBaseOverwrite?: RecipeIo2Array;
 
     /** Continuous output. */
     co?: RecipeIo2Array;
+    /** Overwrites `baseCo` if defined. */
+    coBaseOverwrite?: RecipeIo2Array;
     /** Batch output. */
     bo?: RecipeIo3Array;
+    /** Overwrites `baseBo` if defined. */
+    boBaseOverwrite?: RecipeIo3Array;
     /** Chance to fail this recipe. */
     failP?: number;
     /** Failed output. */
     fo?: RecipeIo3Array;
+    /** Overwrites `baseFo` if defined. */
+    foBaseOverwrite?: RecipeIo3Array;
     /** Payload output. */
     payo?: RecipeIo2Array;
+    /** Overwrites `basePayo` if defined. */
+    payoBaseOverwrite?: RecipeIo2Array;
 
     /** Called when this crafter updates. */
     updateScr?: CFunction<Building>;
