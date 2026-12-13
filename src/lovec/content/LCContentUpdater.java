@@ -2,6 +2,7 @@ package lovec.content;
 
 import arc.Events;
 import lovec.utils.SLCScript;
+import mindustry.Vars;
 import mindustry.game.EventType;
 
 import java.lang.annotation.ElementType;
@@ -14,6 +15,7 @@ public abstract class LCContentUpdater<T> {
 
 
     protected T target;
+    protected long lastResolveFrameId = -1;
 
 
     public LCContentUpdater(T target, boolean beforeClientLoad) throws NoSuchFieldException, IllegalAccessException {
@@ -59,6 +61,17 @@ public abstract class LCContentUpdater<T> {
      */
     protected void resolve() throws NoSuchFieldException, IllegalAccessException {
 
+    };
+
+
+    /**
+     * Variant of {@link #resolve} that is called only once each tick.
+     */
+    protected void resolveOnce() throws NoSuchFieldException, IllegalAccessException {
+        if(lastResolveFrameId != Vars.state.updateId) {
+            lastResolveFrameId = Vars.state.updateId;
+            resolve();
+        };
     };
 
 

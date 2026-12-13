@@ -16,27 +16,27 @@ import static lovec.utils.SLCScript.FRAG_item;
 public class LCRecipeUpdater extends LCContentUpdater<NativeObject> {
 
 
-    protected float rcTimeScl;
-    protected boolean ignoreItemFullness;
-    protected NativeArray ci;
-    protected NativeArray bi;
-    protected NativeArray aux;
-    protected boolean reqOpt;
-    protected NativeArray opt;
-    protected NativeArray co;
-    protected NativeArray bo;
-    protected NativeArray fo;
-    protected boolean hasAnyFldOutputIncludeAux;
-    protected NativeArray dumpTup;
+    public float rcTimeScl;
+    public boolean ignoreItemFullness;
+    public NativeArray ci;
+    public NativeArray bi;
+    public NativeArray aux;
+    public boolean reqOpt;
+    public NativeArray opt;
+    public NativeArray co;
+    public NativeArray bo;
+    public NativeArray fo;
+    public boolean hasAnyFldOutputIncludeAux;
+    public NativeArray dumpTup;
 
-    protected Object[] ciArr;
-    protected Object[] biArr;
-    protected Object[] auxArr;
-    protected Object[] optArr;
-    protected Object[] coArr;
-    protected Object[] boArr;
-    protected Object[] foArr;
-    protected Object[][] dumpArr;
+    public Object[] ciArr;
+    public Object[] biArr;
+    public Object[] auxArr;
+    public Object[] optArr;
+    public Object[] coArr;
+    public Object[] boArr;
+    public Object[] foArr;
+    public Object[][] dumpArr;
 
     public int lastResolvedId = -1;
 

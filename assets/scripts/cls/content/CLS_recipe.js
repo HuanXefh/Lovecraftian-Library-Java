@@ -1607,17 +1607,6 @@
 
 
     /**
-     * Lets a multi-crafter consume liquids.
-     * @param {INTFBRecipeHandler} b
-     * @param {number} progIncLiq
-     * @return {void}
-     */
-    CLS_recipe.prototype.consumeContinuous = function(b, progIncLiq) {
-        this.updater.consumeContinuous(b, progIncLiq);
-    };
-
-
-    /**
      * Lets a multi-crafter produce items.
      * @param {INTFBRecipeHandler} b
      * @param {number} failP
@@ -1632,17 +1621,6 @@
             MDL_effect.showAt(b.x, b.y, b.self.ex_getFailEff(), 0.0);
             b.self.ex_onRcFail();
         };
-    };
-
-
-    /**
-     * Lets a multi-crafter produce liquids.
-     * @param {INTFBRecipeHandler} b
-     * @param {number} progIncLiq
-     * @return {void}
-     */
-    CLS_recipe.prototype.craftContinuous = function(b, progIncLiq) {
-        this.updater.craftContinuous(b, progIncLiq);
     };
 
 
@@ -1672,16 +1650,6 @@
                 i += 2;
             };
         };
-    };
-
-
-    /**
-     * Lets a multi-crafter dump resource in it.
-     * @param {INTFBRecipeHandler} b
-     * @return {void}
-     */
-    CLS_recipe.prototype.dump = function(b) {
-        this.updater.dump(b);
     };
 
 

@@ -25,13 +25,6 @@
     /* <------------------------------ auxiliary ------------------------------> */
 
 
-    /**
-     * @private
-     * @type {number}
-     */
-    const STOP_TIME = 300.0;
-
-
     let
         /**
          * @private
@@ -75,31 +68,6 @@
         p,
         /**
          * @private
-         * @type {boolean}
-         */
-        cond,
-        /**
-         * @private
-         * @type {number}
-         */
-        val,
-        /**
-         * @private
-         * @type {number}
-         */
-        tmpVal,
-        /**
-         * @private
-         * @type {number}
-         */
-        scl,
-        /**
-         * @private
-         * @type {number}
-         */
-        inc,
-        /**
-         * @private
          * @type {RecipeModule}
          */
         rcMdl,
@@ -108,21 +76,6 @@
          * @type {string}
          */
         header;
-
-
-    /**
-     * @private
-     * @param {Building} b
-     * @return {boolean}
-     */
-    function checkSelectedUnloader(b) {
-        // Unloaders must be configured, otherwise auto-selection will break
-        return b.block instanceof Unloader ?
-            b.sortItem != null :
-            b.block instanceof DirectionalUnloader ?
-                b.unloadItem != null :
-                true;
-    };
 
 
     /* <------------------------------ component ------------------------------> */
@@ -171,6 +124,8 @@
                 consHeat.apply(blk);
             };
         });
+
+        blk.delegee.recipeHandlerUpdater = new INTFBLKRecipeHandlerUpdater(blk);
     };
 
 
@@ -216,119 +171,12 @@
      * @param {INTFBRecipeHandler} b
      * @return {void}
      */
-    function comp_updateTile(b) {
-        if(GLB_param.UPDATE_SUPPRESSED || DEBUG.skipRcUpdate) return;
-
-        b.delegee.rc.updateAutoSelection(b);
-
-        b.self.ex_updateRcParam(b.block.delegee.rcMdl, b.delegee.rcHeader, false);
-        b.self.ex_onRcUpdate();
-        b.delegee.hasStopped = b.delegee.stopTimeCur > STOP_TIME;
-
-        b.delegee.rc.updateErekirHeat(b);
-
-        if(b.efficiency < 0.0001 || !b.shouldConsume()) {
-            // Crafter is inactive
-            b.warmup = Mathf.approachDelta(b.warmup, 0.0, b.block.warmupSpeed);
-            if(b.delegee.hasRun) {
-                b.delegee.stopTimeCur = b.warmup < 0.1 ?
-                    (b.delegee.stopTimeCur + Time.delta) :
-                    0.0;
-            };
-        } else {
-            // Crafter is active
-            b.warmup = Mathf.approachDelta(b.warmup, b.warmupTarget(), b.block.warmupSpeed);
-            b.progress += b.delegee.lastProgInc * b.warmup;
-            if(b.warmup > 0.9) {
-                b.delegee.hasRun = true;
-                b.delegee.stopTimeCur = b.efficiency < 0.3 ?
-                    (b.delegee.stopTimeCur + Time.delta) :
-                    0.0;
-            };
-            if(b.progress >= 1.0) {
-                b.progress %= 1.0;
-                b.craft();
-            };
-
-            b.delegee.rc.craftContinuous(b, b.delegee.lastLiqProgInc);
-            b.delegee.rc.consumeContinuous(b, b.delegee.lastLiqProgInc);
-            if(Mathf.chanceDelta(b.block.updateEffectChance * b.warmup)) {
-                MDL_effect.showAround(b.x, b.y, b.block.updateEffect, b.block.size * 0.5 * Vars.tilesize, 0.0);
-            };
-            b.self.ex_onRcRun();
-            if(b.delegee.hasStopped) {
-                b.self.ex_onRcStoppedRun();
-            };
-        };
-
-        b.totalProgress += b.warmup * b.edelta();
-        if(!b.block.delegee.disableDump) {
-            b.delegee.rc.dump(b);
-        };
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBRecipeHandler} b
-     * @return {void}
-     */
     function comp_craft(b) {
         b.delegee.rc.craftBatch(b, b.self.ex_calcFailP());
         b.delegee.rc.craftPay(b);
         b.delegee.rc.consumeBatch(b);
 
         b.self.ex_onRcCraft();
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBRecipeHandler} b
-     * @param {Building} b_f
-     * @param {Item} item
-     * @return {boolean}
-     */
-    function comp_acceptItem(b, b_f, item) {
-        if(b.items == null || b.items.get(item) >= b.getMaximumAccepted(item)) return false;
-        if(
-            b.delegee.blk$useAutoSelection && GLB_timer.secTwo && b.delegee.rc.keyItemHeaderMap != null
-                && item !== b.delegee.keyCt && b_f !== b && checkSelectedUnloader(b_f)
-                && b.delegee.rc.keyItemHeaderMap.containsKey(item) && !b.delegee.rc.checkOutput(item)
-        ) {
-            b.delegee.keyCt = item;
-        };
-
-        if(b.delegee.itemAcceptCacheArr[item.id] == null) {
-            b.delegee.itemAcceptCacheArr[item.id] = b.delegee.rc.checkInput(item);
-        };
-
-        return b.delegee.itemAcceptCacheArr[item.id];
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBRecipeHandler} b
-     * @param {Building} b_f
-     * @param {Liquid} liq
-     * @return {boolean}
-     */
-    function comp_acceptLiquid(b, b_f, liq) {
-        if(b.liquids == null || b.liquids.get(liq) >= b.block.liquidCapacity) return false;
-        if(
-            b.delegee.blk$useAutoSelection && GLB_timer.secTwo && b.delegee.rc.keyFldHeaderMap != null
-                && liq !== b.delegee.keyCt && b_f !== b
-                && b.delegee.rc.keyFldHeaderMap.containsKey(liq) && !b.delegee.rc.checkOutput(liq)
-        ) {
-            b.delegee.keyCt = liq;
-        };
-
-        if(b.delegee.liqAcceptCacheArr[liq.id] == null) {
-            b.delegee.liqAcceptCacheArr[liq.id] = b.delegee.rc.checkInput(liq);
-        };
-
-        return b.delegee.liqAcceptCacheArr[liq.id];
     };
 
 
@@ -556,21 +404,8 @@
     function comp_ex_justCreated(b, blk, team) {
         // Use empty recipe to prevent null pointer
         b.delegee.rc = CLS_recipe.get(blk, "SPEC: empty");
-    };
 
-
-    /**
-     * @private
-     * @param {INTFBRecipeHandler} b
-     * @return {void}
-     */
-    function comp_ex_onRcParamUpdate(b) {
-        b.delegee.rcEffc = b.self.ex_calcRcEffcTarget();
-        b.delegee.lastProgInc = b.self.ex_calcProgInc(b.block.craftTime);
-        b.delegee.lastLiqProgInc = b.self.ex_calcProgInc(1.0);
-        b.delegee.lastCanAdd = b.delegee.rc.checkCanAdd(b);
-
-        b.self.ex_updateAttrEffc();
+        b.delegee.recipeHandlerBuildUpdater = new INTFBRecipeHandlerUpdater(blk.delegee.recipeHandlerUpdater, b);
     };
 
 
@@ -606,33 +441,6 @@
     /**
      * @private
      * @param {INTFBRecipeHandler} b
-     * @return {void}
-     */
-    function comp_ex_resetRcParam(b) {
-        b.delegee.itemAcceptCacheArr.clear();
-        b.delegee.liqAcceptCacheArr.clear();
-        forceUpdateBlockFrag();
-
-        if(!GLB_param.UPDATE_SUPPRESSED) {
-            b.progress = 0.0;
-            if(b.liquids != null) {
-                b.liquids.clear();
-            };
-        };
-        b.efficiency = 0.0;
-        b.delegee.lastOptEffc = 1.0;
-        b.delegee.rcEffc = 0.0;
-        b.delegee.rcEffcMeanArr.clear();
-
-        b.proximity.each(ob => {
-            ob.onProximityUpdate();
-        });
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBRecipeHandler} b
      * @param {RecipeModule} rcMdl
      * @param {string} rcHeader
      * @return {void}
@@ -657,47 +465,6 @@
             Object.clear(b.delegee.consTmpObj);
             Object.clear(b.delegee.prodTmpObj);
         });
-    };
-
-
-    /**
-     * @private
-     * @param {INTFBRecipeHandler} b
-     * @param {number} time
-     * @return {number}
-     */
-    function comp_ex_calcProgInc(b, time) {
-        if(b.block.ignoreLiquidFullness) {
-            inc = b.edelta() / time / b.delegee.rc.rcTimeScl;
-        } else {
-            val = 1.0;
-            scl = 1.0;
-            cond = false;
-            iCap = b.delegee.rc.co.iCap();
-            if(b.liquids != null && iCap > 0) {
-                val = 0.0;
-                i = 0;
-                while(i < iCap) {
-                    tmp = b.delegee.rc.co[i];
-                    amt = b.delegee.rc.co[i + 1];
-                    tmpVal = amt < 0.0001 ? 1.0 : (b.block.liquidCapacity - b.liquids.get(tmp)) / (amt * b.edelta());
-                    val = Math.max(val, tmpVal);
-                    if(!MDL_cond.isAuxiliaryFluid(tmp)) {
-                        scl = Math.min(scl, tmpVal);
-                    };
-                    cond = true;
-                    i += 2;
-                };
-            };
-            if(!cond) {
-                val = 1.0;
-            };
-            inc = b.edelta() / time * (b.block.dumpExtraLiquid ? Math.min(val, 1.0) : scl) / b.delegee.rc.rcTimeScl;
-        };
-
-        return isNaN(inc) ?
-            0.0 :
-            inc;
     };
 
 
@@ -790,6 +557,13 @@
                     /* <------------------------------ internal ------------------------------> */
 
 
+                    /**
+                     * `INTERNAL`
+                     * @memberof INTF_BLK_recipeHandler
+                     * @instance
+                     * @type {LCContentUpdater<GenericCrafter>}
+                     */
+                    recipeHandlerUpdater: null,
                     /**
                      * `INTERNAL`: Whether this block consumes Erekir heat.
                      * @memberof INTF_BLK_recipeHandler
@@ -897,6 +671,13 @@
                     /* <------------------------------ internal ------------------------------> */
 
 
+                    /**
+                     * `INTERNAL`
+                     * @memberof INTF_B_recipeHandler
+                     * @instance
+                     * @type {LCBuildUpdater<GenericCrafter.GenericCrafterBuild, GenericCrafter>}
+                     */
+                    recipeHandlerBuildUpdater: null,
                     /**
                      * `INTERNAL`: Recipe header currently selected.
                      * @memberof INTF_B_recipeHandler
@@ -1013,20 +794,6 @@
                      * `INTERNAL`
                      * @memberof INTF_B_recipeHandler
                      * @instance
-                     * @type {TDynamic<Array<boolean>>}
-                     */
-                    itemAcceptCacheArr: tprov(() => []),
-                    /**
-                     * `INTERNAL`
-                     * @memberof INTF_B_recipeHandler
-                     * @instance
-                     * @type {TDynamic<Array<boolean>>}
-                     */
-                    liqAcceptCacheArr: tprov(() => []),
-                    /**
-                     * `INTERNAL`
-                     * @memberof INTF_B_recipeHandler
-                     * @instance
                      * @type {TDynamic<Object<string, number>>}
                      */
                     consTmpObj: tprov(() => ({})),
@@ -1051,13 +818,6 @@
                      * @type {boolean}
                      */
                     hasStopped: false,
-                    /**
-                     * `INTERNAL`
-                     * @memberof INTF_B_recipeHandler
-                     * @instance
-                     * @type {number}
-                     */
-                    stopTimeCur: 0.0,
                     /**
                      * `INTERNAL`
                      * @memberof INTF_B_recipeHandler
@@ -1094,7 +854,9 @@
 
 
             updateTile: function() {
-                comp_updateTile(this);
+                if(!GLB_param.UPDATE_SUPPRESSED && !DEBUG.skipRcUpdate) {
+                    this.delegee.recipeHandlerBuildUpdater.updateTile();
+                };
             }
             .setProp({
                 noSuper: true,
@@ -1120,7 +882,7 @@
 
 
             acceptItem: function(b_f, item) {
-                return comp_acceptItem(this, b_f, item);
+                return this.delegee.recipeHandlerBuildUpdater.acceptItem(b_f, item);
             }
             .setProp({
                 noSuper: true,
@@ -1129,7 +891,7 @@
 
 
             acceptLiquid: function(b_f, liq) {
-                return comp_acceptLiquid(this, b_f, liq);
+                return this.delegee.recipeHandlerBuildUpdater.acceptLiquid(b_f, liq);
             }
             .setProp({
                 noSuper: true,
@@ -1270,7 +1032,7 @@
              * @return {void}
              */
             ex_onRcParamUpdate: function() {
-                comp_ex_onRcParamUpdate(this);
+                this.delegee.recipeHandlerBuildUpdater.ex_onRcParamUpdate();
             }
             .setProp({
                 noSuper: true,
@@ -1394,7 +1156,7 @@
              * @return {void}
              */
             ex_resetRcParam: function() {
-                comp_ex_resetRcParam(this);
+                this.delegee.recipeHandlerBuildUpdater.ex_resetRcParam();
             }
             .setProp({
                 noSuper: true,
@@ -1507,21 +1269,6 @@
              */
             ex_shouldUpdateRcParam: function() {
                 return GLB_timer.effc;
-            }
-            .setProp({
-                noSuper: true,
-            }),
-
-
-            /**
-             * @memberof INTF_B_recipeHandler
-             * @instance
-             * @func
-             * @param {number} time
-             * @return {number}
-             */
-            ex_calcProgInc: function(time) {
-                return comp_ex_calcProgInc(this, time);
             }
             .setProp({
                 noSuper: true,

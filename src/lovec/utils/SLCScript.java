@@ -45,7 +45,7 @@ public class SLCScript {
 
 
     public static void init() {
-        GLB_param = toObject(get("PARAM"));
+        GLB_param = toObject(get("GLB_param"));
         GLB_timer = toObject(get("GLB_timer"));
         BOX_trigger = toObject(get("BOX_trigger"));
         GLB_var = toObject(get("GLB_var"));
@@ -328,6 +328,14 @@ public class SLCScript {
     // Overload
     public static @Nullable Object invoke(Function fun, Scriptable scope, Object... args) {
         return thisInvoke(fun, scope, Vars.mods.getScripts().scope, args);
+    };
+
+
+    /**
+     * Variant of {@link #invoke} for global methods.
+     */
+    public static @Nullable Object globalInvoke(String nameFun, Object... args) throws NullPointerException {
+        return thisInvoke(nameFun, Vars.mods.getScripts().scope, Vars.mods.getScripts().scope, args);
     };
 
 
