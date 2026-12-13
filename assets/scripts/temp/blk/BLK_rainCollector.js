@@ -231,6 +231,30 @@
             },
 
 
+            draw: function() {
+                this.self.ex_drawRcIcon();
+            },
+
+
+            /**
+             * `REALIZED`
+             * @override
+             * @memberof B_rainCollector
+             * @instance
+             * @func
+             * @return {TextureRegion|null}
+             */
+            ex_getRcIcon: function() {
+                return this.delegee.rsTarget == null ?
+                    null :
+                    this.delegee.rsTarget.uiIcon;
+            }
+            .setProp({
+                noSuper: true,
+                override: true,
+            }),
+
+
         }),
 
 

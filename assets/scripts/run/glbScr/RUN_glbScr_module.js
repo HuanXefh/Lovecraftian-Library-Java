@@ -51,11 +51,11 @@
     /** @global */
     CLS_damageTextMode = require("lovec/cls/ui/CLS_damageTextMode");
     /** @global */
-    CLS_contentTemplate = require("lovec/cls/util/CLS_contentTemplate");
+    CLS_contentTemplate = require("lovec/cls/content/CLS_contentTemplate");
     /** @global */
     DB_parser = require("lovec/db/DB_parser");
     /** @global */
-    CLS_contentTemplateParser = require("lovec/cls/util/CLS_contentTemplateParser");
+    CLS_contentTemplateParser = require("lovec/cls/content/CLS_contentTemplateParser");
     /** @global */
     TP_attr = require("lovec/tp/TP_attr");
     /** @global */
@@ -72,7 +72,7 @@
     MDL_file = require("lovec/mdl/MDL_file");
     require("lovec/run/RUN_classExposure");
     /** @global */
-    CLS_recipeRawDataProcessor = require("lovec/cls/util/CLS_recipeRawDataProcessor");
+    CLS_recipeRawDataProcessor = require("lovec/cls/content/CLS_recipeRawDataProcessor");
     /** @global */
     MDL_net = require("lovec/mdl/MDL_net");
     /** @global */
@@ -145,13 +145,13 @@
     /** @global */
     UTIL_rand = require("lovec/cls/util/UTIL_rand");
     /** @global */
-    UTIL_graph = require("lovec/cls/util/UTIL_graph");
-    /** @global */
     UTIL_keyBind = require("lovec/cls/util/UTIL_keyBind");
     /** @global */
-    UTIL_unitData = require("lovec/cls/util/UTIL_unitData");
+    UTIL_unitData = require("lovec/cls/type/UTIL_unitData");
     /** @global */
-    UTIL_remains = require("lovec/cls/util/UTIL_remains");
+    UTIL_graph = require("lovec/cls/world/UTIL_graph");
+    /** @global */
+    UTIL_remains = require("lovec/cls/world/UTIL_remains");
     /** @global */
     MDL_pollution = require("lovec/mdl/MDL_pollution");
     /** @global */
@@ -183,17 +183,17 @@
     /** @global */
     FRAG_unit = require("lovec/frag/FRAG_unit");
     /** @global */
-    CLS_recipe = require("lovec/cls/type/CLS_recipe");
+    CLS_recipe = require("lovec/cls/content/CLS_recipe");
     /** @global */
     MDL_recipe = require("lovec/mdl/MDL_recipe");
     /** @global */
     CLS_recipeBuilder = require("lovec/cls/util/builder/CLS_recipeBuilder");
     /** @global */
-    CLS_recipeGenerator = require("lovec/cls/util/CLS_recipeGenerator");
+    CLS_recipeGenerator = require("lovec/cls/content/CLS_recipeGenerator");
     /** @global */
     TP_recipeGen = require("lovec/tp/TP_recipeGen");
     /** @global */
-    UTIL_templatePatch = require("lovec/cls/util/UTIL_templatePatch");
+    UTIL_templatePatch = require("lovec/cls/content/UTIL_templatePatch");
     /** @global */
     MDL_ui = require("lovec/mdl/MDL_ui");
     /** @global */
@@ -201,7 +201,7 @@
     /** @global */
     CLS_dialogFlowBuilder = require("lovec/cls/util/builder/CLS_dialogFlowBuilder");
     /** @global */
-    UTIL_dialogFlow = require("lovec/cls/util/UTIL_dialogFlow");
+    UTIL_dialogFlow = require("lovec/cls/content/UTIL_dialogFlow");
     /** @global */
     CLS_sectorResourcePacket = require("lovec/cls/type/CLS_sectorResourcePacket");
     /** @global */
