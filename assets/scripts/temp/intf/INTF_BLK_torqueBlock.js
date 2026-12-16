@@ -122,8 +122,10 @@
         // RPM spontaneously drops
         b.delegee.rpmCur = Mathf.maxZero(b.delegee.rpmCur - b.delegee.rpmCur * b.block.delegee.rpmDropRate * Time.delta / b.block.size);
         // Infinite RPM kill
-        if(b.delegee.rpmCur > Number.n8) {
-            b.kill();
+        if(GLB_timer.secTwo && b.delegee.rpmCur > Number.n4) {
+            Core.app.post(() => {
+                b.kill();
+            });
         };
     };
 

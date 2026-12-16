@@ -23,6 +23,17 @@
     const INTF_BLK_graphBlock = require("lovec/temp/intf/INTF_BLK_graphBlock");
 
 
+    /* <------------------------------ auxiliary ------------------------------> */
+
+
+    /**
+     * To avoid a bug.
+     * @private
+     * @type {number}
+     */
+    const MAX_JUNCTION_AMOUNT = 3;
+
+
     /* <------------------------------ component ------------------------------> */
 
 
@@ -64,6 +75,33 @@
     function comp_setStats(blk, stats) {
         if(blk.delegee.maxRodAmt >= 0) {
             stats.add(Stat.range, blk.delegee.maxRodAmt, StatUnit.blocks);
+        };
+    };
+
+
+    /**
+     * @private
+     * @param {BLKTransmissionRod} blk
+     * @param {Seq<BuildPlan>} planSeq
+     * @return {void}
+     */
+    function comp_handlePlacementLine(blk, planSeq) {
+        if(blk.delegee.maxRodAmt >= 0 && planSeq.size > blk.delegee.maxRodAmt) {
+            planSeq.truncate(Math.floor(blk.delegee.maxRodAmt));
+        };
+    };
+
+
+    /**
+     * @private
+     * @param {BLKTransmissionRod} blk
+     * @param {Seq<Point2>} ponSeq
+     * @return {void}
+     */
+    function comp_changePlacementPath(blk, ponSeq) {
+        if(!Core.settings.getBool("blockreplace")) {
+            // noinspection JSValidateTypes
+            comp_handlePlacementLine(blk, ponSeq);
         };
     };
 
@@ -143,7 +181,12 @@
      */
     function comp_ex_updateTorTransTargets(b) {
         b.delegee.torTransTargets.clear();
+        let i = 0;
         let ob = b.back();
+        while(i < MAX_JUNCTION_AMOUNT && ob != null && MDL_cond.isTransmissionRodJunction(ob.block)) {
+            ob = tryFun(ob.ex_getTargetRod, ob, null, b);
+            i++
+        };
         if(
             ob != null && ob.team === b.team
                 && (
@@ -154,7 +197,12 @@
         ) {
             b.delegee.torTransTargets.push(ob);
         };
+        i = 0;
         ob = b.front();
+        while(i < MAX_JUNCTION_AMOUNT && ob != null && MDL_cond.isTransmissionRodJunction(ob.block)) {
+            ob = tryFun(ob.ex_getTargetRod, ob, null, b);
+            i++;
+        };
         if(
             ob != null && ob.team === b.team
                 && (
@@ -298,6 +346,22 @@
             setStats: function(stats) {
                 comp_setStats(this, getCtStats(this, stats));
             },
+
+
+            handlePlacementLine: function(planSeq) {
+                comp_handlePlacementLine(this, planSeq);
+            }
+            .setProp({
+                noSuper: true,
+            }),
+
+
+            changePlacementPath: function(ponSeq, rot) {
+                comp_changePlacementPath(this, ponSeq);
+            }
+            .setProp({
+                noSuper: true,
+            }),
 
 
             /**

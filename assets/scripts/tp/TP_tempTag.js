@@ -21,7 +21,7 @@
 
 
         /* <------------------------------ content ------------------------------> */
-        
+
 
         // Intermediate
         this.registerTag("ct-intmd");
@@ -55,6 +55,8 @@
         this.registerTag("blk-cog-box");
         // Transmission rod
         this.registerTag("blk-tor-rod");
+        // Transmission rod junction
+        this.registerTag("blk-tor-rod-junc");
         // Power relay, transmitters without this tag will be treated as nodes
         this.registerTag("blk-pow-relay");
         // Not a factory

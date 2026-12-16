@@ -527,6 +527,18 @@
 
 
     /**
+     * Whether this block is a transmission rod junction.
+     * @param {BlockGn} blk_gn
+     * @return {boolean}
+     */
+    const isTransmissionRodJunction = function(blk_gn) {
+        return matchTag(blk_gn, "blk-tor-rod-junc", ContentGetModes.BLK);
+    }
+    .setCache();
+    exports.isTransmissionRodJunction = isTransmissionRodJunction;
+
+
+    /**
      * Whether this block is related to power generation or transmission.
      * @param {BlockGn} blk_gn
      * @return {boolean}

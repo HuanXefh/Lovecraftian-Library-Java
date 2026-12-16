@@ -411,7 +411,7 @@
              * @return {number}
              */
             ex_calcRpmTrans: function(b_t) {
-                return this.delegee.rpmCur * this.block.size;
+                return this.delegee.rpmCur * (checkSubInsOfTemp(b_t, "B_cogwheel") ? this.block.size : 1.0);
             }
             .setProp({
                 noSuper: true,
@@ -430,7 +430,7 @@
              * @return {number}
              */
             ex_calcRpmAcceptScl: function(b_f) {
-                return 1.0 / this.block.size;
+                return 1.0 / (checkSubInsOfTemp(b_f, "B_cogwheel") ? this.block.size : 1.0);
             }
             .setProp({
                 noSuper: true,
