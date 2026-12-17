@@ -42,6 +42,17 @@
     };
 
 
+    /**
+     * @private
+     * @param {BLKTransmissionRodJunction} blk
+     * @return {void}
+     */
+    function comp_setBars(blk) {
+        blk.removeBar("lovec-rpm");
+        blk.removeBar("lovec-tor");
+    };
+
+
 /*
   ================================================================================
   Section: Application
@@ -108,11 +119,8 @@
             },
 
 
-            onProximityUpdate: function() {
-                this.proximity.each(
-                    ob => MDL_cond.isTransmissionRod(ob.block),
-                    ob => ob.onProximityUpdate(),
-                );
+            setBars: function() {
+                comp_setBars(this);
             },
 
 

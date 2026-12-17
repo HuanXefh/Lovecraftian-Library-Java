@@ -613,6 +613,22 @@
     exports.pnFixed = pnFixed;
 
 
+    /**
+     * Only this scroll pane will be affected by scrolling.
+     * @param {ScrollPane} pn
+     * @return {void}
+     */
+    const fixPnScroll = function(pn) {
+        pn.addListener(extend(InputListener, {
+            scrolled(inputEv, x, y, amtX, amtY) {
+                inputEv.stop();
+                return true;
+            },
+        }));
+    };
+    exports.fixPnScroll = fixPnScroll;
+
+
     /* <------------------------------ UI pieces ------------------------------> */
 
 
@@ -1762,6 +1778,7 @@
 
         contPn.setScrollingDisabled(false, false);
         contPn.setOverscroll(false, false);
+        fixPnScroll(contPn);
 
         tb.left();
         br(tb, 1);

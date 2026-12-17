@@ -1081,16 +1081,29 @@
                 return;
             };
 
-            let pn = tb1.pane(pnTb => {
+            let pnCell = tb1.pane(pnTb => {
                 pnTb.setBackground(Tex.whiteui);
                 pnTb.setColor(GLB_color.darkerGray);
                 pnTb.left();
                 tableM(pnTb);
             })
-            .growX()
-            .get();
+            .growX();
+            let pn = pnCell.get();
             pn.setOverscroll(false, false);
             pn.setScrollBarPositions(true, false);
+            MDL_table.fixPnScroll(pn);
+            let pnStyle = pn.getStyle();
+            let barW = bgW = 0.0;
+            if(pnStyle.vScroll != null) {
+                barW = Math.max(barW, pnStyle.vScroll.getMinWidth());
+            };
+            if(pnStyle.vScrollKnob != null) {
+                barW = Math.max(barW, pnStyle.vScrollKnob.getMinWidth());
+            };
+            if(pnStyle.background != null) {
+                bgW = pnStyle.background.getLeftWidth() + pnStyle.background.getRightWidth();
+            };
+            pnCell.minWidth(pn.getWidget().getPrefWidth() + barW + bgW + 4.0);
         })
         .marginRight(16.0)
         .maxHeight(82.0);
@@ -1297,7 +1310,8 @@
                     })
                     .height(90.0)
                     .padTop(20.0).padBottom(20.0)
-                    .growX();
+                    .growX()
+                    .get();
                 };
             })
             .left()
@@ -1347,7 +1361,7 @@
                         tmp.forEachRow(3, (tmp1, amt, p) => {
                             MDL_table.rcCtIcon(tb2, tmp1, amt, p, true, {ctDial: GLB_var.dialog.ct1}).row();
                         }, true);
-                    }, noPane);
+                    }, noPane || tmp.length <= 3);
                 };
             }, arr => {
                 displayNoContent(tb1);
@@ -1373,7 +1387,7 @@
                         tmp.forEachRow(2, (tmp1, amt) => {
                             MDL_table.rcCtIcon(tb2, tmp1, amt, null, false, {ctDial: GLB_var.dialog.ct1}).row();
                         }, true);
-                    }, noPane);
+                    }, noPane || tmp.length <= 2);
                 };
             }, arr => {
                 displayNoContent(tb1);

@@ -181,9 +181,12 @@
      */
     function comp_ex_updateTorTransTargets(b) {
         b.delegee.torTransTargets.clear();
-        let i = 0;
-        let ob = b.back();
+        let
+            i = 0,
+            hasJunc = false,
+            ob = b.back();
         while(i < MAX_JUNCTION_AMOUNT && ob != null && MDL_cond.isTransmissionRodJunction(ob.block)) {
+            hasJunc = true;
             ob = tryFun(ob.ex_getTargetRod, ob, null, b);
             i++
         };
@@ -192,14 +195,18 @@
                 && (
                     MDL_cond.isTransmissionRod(ob.block) ?
                         b.delegee.isVerticalRod === ob.delegee.isVerticalRod :
-                        MDL_cond.isGearBox(ob.block) && (!b.delegee.isVerticalRod ? ob.tileY() === b.tileY() : ob.tileX() === b.tileX())
+                        hasJunc ?
+                            false :
+                            MDL_cond.isGearBox(ob.block) && (!b.delegee.isVerticalRod ? ob.tileY() === b.tileY() : ob.tileX() === b.tileX())
                 )
         ) {
             b.delegee.torTransTargets.push(ob);
         };
         i = 0;
+        hasJunc = false;
         ob = b.front();
         while(i < MAX_JUNCTION_AMOUNT && ob != null && MDL_cond.isTransmissionRodJunction(ob.block)) {
+            hasJunc = true;
             ob = tryFun(ob.ex_getTargetRod, ob, null, b);
             i++;
         };
@@ -208,7 +215,9 @@
                 && (
                     MDL_cond.isTransmissionRod(ob.block) ?
                         b.delegee.isVerticalRod === ob.delegee.isVerticalRod :
-                        MDL_cond.isGearBox(ob.block) && (!b.delegee.isVerticalRod ? ob.tileY() === b.tileY() : ob.tileX() === b.tileX())
+                        hasJunc ?
+                            false :
+                            MDL_cond.isGearBox(ob.block) && (!b.delegee.isVerticalRod ? ob.tileY() === b.tileY() : ob.tileX() === b.tileX())
                 )
         ) {
             b.delegee.torTransTargets.push(ob);

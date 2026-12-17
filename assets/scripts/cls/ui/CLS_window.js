@@ -163,6 +163,18 @@
             };
         });
         tb.released(() => win.isDragged = false);
+        tb.addCaptureListener(extend(InputListener, {
+            touchDown(inputEv, x, y, pointer, key) {
+                if(key !== KeyCode.mouseLeft || (!Core.input.keyDown(KeyCode.shiftLeft) && !Core.input.keyDown(KeyCode.shiftRight))) return false;
+                selectWin(win);
+                win.isDragged = true;
+                inputEv.stop();
+                return true;
+            },
+            touchUp(inputEv, x, y, pointer, key) {
+                win.isDragged = false;
+            },
+        }));
         tb.visibility = () => Vars.ui.hudfrag.shown && GLB_param.SHOULD_SHOW_WINDOW;
         return tb;
     };
