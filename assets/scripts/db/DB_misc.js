@@ -222,6 +222,20 @@ const db = {
 
 
         /**
+         * Maps a mod name to a mod family.
+         * Contents of mods in the same family are highly associated with each other.
+         * <br> `ROW`: nameMod, modFami.
+         * @type {F2Array<string, string>}
+         */
+        modFami: [
+
+            "loveclab", "lovec",
+            "projreind", "lovec",
+
+        ],
+
+
+        /**
          * Overwrites the vanilla list of menu flyers.
          * @type {Array<UnitTypeGn>}
          */

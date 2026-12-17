@@ -777,6 +777,7 @@
          */
         ex_shouldBreak(ct, lastCt) {
             return ct.getContentType() !== lastCt.getContentType()
+                || MDL_cond.fromDiffModFamis(ct, lastCt)
                 || (ct.ex_getFluid != null && lastCt.ex_getFluid == null) || (ct.ex_getFluid == null && lastCt.ex_getFluid != null)
                 || (MDL_cond.isAuxiliaryFluid(ct) && !MDL_cond.isAuxiliaryFluid(lastCt));
         },

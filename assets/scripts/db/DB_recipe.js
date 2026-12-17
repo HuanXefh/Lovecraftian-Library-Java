@@ -43,6 +43,7 @@ const db = {
 
                 ConsumeItemFilter,
                 function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                    if(!(blk.itemFilter instanceof Array)) return;
                     Vars.content.items().each(item => {
                         if(blk.itemFilter[item.id]) dictConsItem[item.id].push(blk, 1, mergeObj({icon: MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
                     });
@@ -85,6 +86,7 @@ const db = {
 
                 ConsumeLiquidFilter,
                 function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
+                    if(!(blk.liquidFilter instanceof Array)) return;
                     Vars.content.liquids().each(liq => {
                         if(cons.amount < 0.0001) return;
                         if(blk.liquidFilter[liq.id]) dictConsFld[liq.id].push(blk, cons.amount, mergeObj({icon: MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));

@@ -48,6 +48,25 @@
     exports.isVanilla = isVanilla;
 
 
+    /**
+     * Whether two contents are from the same mod family.
+     * @param {ContentGn} ct1_gn
+     * @param {ContentGn} ct2_gn
+     * @return {boolean}
+     */
+    const fromDiffModFamis = function(ct1_gn, ct2_gn) {
+        let ct1 = MDL_content.getCt(ct1_gn, null, true);
+        let ct2 = MDL_content.getCt(ct2_gn, null, true);
+        if(ct1 == null || ct2 == null) return true;
+        if(ct1.minfo.mod == null && ct2.minfo.mod == null) return false;
+        if(ct1.minfo.mod == null || ct2.minfo.mod == null) return true;
+        return ct1.minfo.mod !== ct2.minfo.mod
+            && DB_misc.db["mod"]["modFami"].read(ct1.minfo.mod.name, "!UNDEF") !== DB_misc.db["mod"]["modFami"].read(ct2.minfo.mod.name, undefined);
+    }
+    .setCache();
+    exports.fromDiffModFamis = fromDiffModFamis;
+
+
   /* <------------------------------ resource ------------------------------> */
 
 
