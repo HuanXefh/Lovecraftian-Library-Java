@@ -226,6 +226,12 @@ public class MultiBlockCrafter extends GenericCrafter implements MultiBlockLinkC
 
 
         @Override
+        public void setIsLinkValid(boolean bool) {
+            isLinkValid = bool;
+        };
+
+
+        @Override
         public Seq<Building> getLinkedBuilds() {
             return linkedBuilds;
         };

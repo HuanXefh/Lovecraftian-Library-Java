@@ -4,6 +4,7 @@ import arc.math.geom.Point2;
 import arc.math.geom.Vec2;
 import arc.struct.IntSeq;
 import arc.struct.Seq;
+import arc.util.Nullable;
 import arc.util.Tmp;
 import lovec.content.SLCMultiBlockHandler;
 import lovec.utils.SLCVersionResolver;
@@ -37,6 +38,7 @@ public interface MultiBlockLinkCenterBlockFrag {
 
     default void createLinkConstructBuilds(Tile t, int size) {
         if(Vars.state.rules.infiniteResources || t == null || t.build == null) return;
+        if(checkDiffMultiBlockAt(t, size, t.build.rotation, t.build)) return;
 
         Seq<Point2> seq1 = getLinkPoints();
         IntSeq seq2 = getLinkSizes();
@@ -49,8 +51,11 @@ public interface MultiBlockLinkCenterBlockFrag {
             size_i = seq2.get(i);
             ponRot_i = rotateLinkPos(Tmp.p3, pon_i, size, size_i, t.build.rotation);
             t_i = SLCVersionResolver.world.tile(t.x + ponRot_i.x, t.y + ponRot_i.y);
+            if(t_i == null) continue;
             t_i.setBlock(SLCMultiBlockHandler.linkConstructBlocks[size_i - 1], t.team(), 0);
-            ((MultiBlockLinkConstructBlock.MultiBlockLinkConstructBuild) t_i.build).updateLink(t);
+            if(t_i.build instanceof MultiBlockLinkConstructBlock.MultiBlockLinkConstructBuild mlblk) {
+                mlblk.updateLink(t);
+            };
         };
     };
 
@@ -74,25 +79,73 @@ public interface MultiBlockLinkCenterBlockFrag {
     };
 
 
-    default Seq<Building> createLinkBuilds(Seq<Building> out, Building b, Block blk, Tile t, Team team, int size, int rot) {
-        out.clear();
+    default void claimExistingLinkBuilds(Building b, Block blk, Tile t, Team team, int size, int rot) {
+        MultiBlockLinkBlock[] linkBlks = findLinkBlocks(blk);
+        if(linkBlks == null) return;
         Seq<Point2> seq1 = getLinkPoints();
         IntSeq seq2 = getLinkSizes();
         Point2 pon_i;
         Point2 ponRot_i;
         int size_i;
         Tile t_i;
+        MultiBlockLinkBlock blk_i;
+        for(int i = 0; i < seq1.size; i++) {
+            pon_i = seq1.get(i);
+            size_i = seq2.get(i);
+            if(size_i < 1 || size_i > linkBlks.length) continue;
+            blk_i = linkBlks[size_i - 1];
+            if(blk_i == null) continue;
+            ponRot_i = rotateLinkPos(Tmp.p3, pon_i, size, size_i, rot);
+            t_i = SLCVersionResolver.world.tile(t.x + ponRot_i.x, t.y + ponRot_i.y);
+            if(t_i == null || !(t_i.build instanceof MultiBlockLinkBlock.MultiBlockLinkBuild mlb)) continue;
+            if(mlb.block != blk_i || mlb.team != team || mlb.tile != t_i) continue;
+            if(mlb.linkedBuild != null && mlb.linkedBuild != b) continue;
+            mlb.updateLink(b);
+        };
+    };
+
+
+    default Seq<Building> createLinkBuilds(Seq<Building> out, Building b, Block blk, Tile t, Team team, int size, int rot) {
+        out.clear();
+        claimExistingLinkBuilds(b, blk, t, team, size, rot);
+        if(checkDiffMultiBlockAt(t, size, t.build.rotation, b)) {
+            if(b instanceof MultiBlockLinkCenterBuildFrag mb) {
+                mb.setIsLinkValid(false);
+            };
+            return out;
+        };
+
+        MultiBlockLinkBlock[] linkBlks = findLinkBlocks(blk);
+        Seq<Point2> seq1 = getLinkPoints();
+        IntSeq seq2 = getLinkSizes();
+        Point2 pon_i;
+        Point2 ponRot_i;
+        int size_i;
+        Tile t_i;
+        MultiBlockLinkBlock blk_i;
         MultiBlockLinkBlock.MultiBlockLinkBuild b_i;
         for(int i = 0; i < seq1.size; i++) {
             pon_i = seq1.get(i);
             size_i = seq2.get(i);
+            if(linkBlks == null || size_i < 1 || size_i > linkBlks.length || linkBlks[size_i - 1] == null) {
+                if(b instanceof MultiBlockLinkCenterBuildFrag mb) {
+                    mb.setIsLinkValid(false);
+                };
+                out.clear();
+                return out;
+            };
+            blk_i = linkBlks[size_i - 1];
             ponRot_i = rotateLinkPos(Tmp.p3, pon_i, size, size_i, t.build.rotation);
             t_i = SLCVersionResolver.world.tile(t.x + ponRot_i.x, t.y + ponRot_i.y);
-            if(t_i.build == null || t_i.build.team != team || t_i.build.block != findLinkBlocks(blk)[size_i - 1]) {
-                t_i.setBlock(
-                    findLinkBlocks(blk)[size_i - 1],
-                    team, 0
-                );
+            if(t_i == null) {
+                if(b instanceof MultiBlockLinkCenterBuildFrag mb) {
+                    mb.setIsLinkValid(false);
+                };
+                out.clear();
+                return out;
+            };
+            if(t_i.build == null || t_i.build.team != team || t_i.build.block != blk_i) {
+                t_i.setBlock(blk_i, team, 0);
             };
             b_i = (MultiBlockLinkBlock.MultiBlockLinkBuild) t_i.build;
             b_i.updateLink(b);
@@ -117,6 +170,7 @@ public interface MultiBlockLinkCenterBlockFrag {
 
 
     default boolean checkLink(Tile t, Team team, int size, int rot) {
+        MultiBlockLinkBlock[] linkBlks = findLinkBlocks((Block) this);
         Seq<Point2> seq1 = getLinkPoints();
         IntSeq seq2 = getLinkSizes();
         Point2 pon_i;
@@ -125,10 +179,62 @@ public interface MultiBlockLinkCenterBlockFrag {
         for(int i = 0; i < seq1.size; i++) {
             pon_i = seq1.get(i);
             size_i = seq2.get(i);
+            if(linkBlks == null || size_i < 1 || size_i > linkBlks.length || linkBlks[size_i - 1] == null) return false;
             ponRot_i = rotateLinkPos(Tmp.p3, pon_i, size, size_i, rot);
-            if(!Build.validPlace(SLCMultiBlockHandler.linkBlocks[size_i - 1], team, t.x + ponRot_i.x, t.y + ponRot_i.y, 0, false)) return false;
+            if(!Build.validPlace(linkBlks[size_i - 1], team, t.x + ponRot_i.x, t.y + ponRot_i.y, 0, false)) return false;
+        };
+        return !checkDiffMultiBlockAt(t, size, rot, null);
+    };
+
+
+    default boolean checkMultiBlockBuild(Building ob) {
+        return ob instanceof MultiBlockLinkCenterBuildFrag || ob instanceof MultiBlockLinkBlock.MultiBlockLinkBuild || ob instanceof MultiBlockLinkConstructBlock.MultiBlockLinkConstructBuild;
+    };
+
+
+    default boolean checkDiffMultiBlockBuild(Building ob, @Nullable Building center) {
+        if(!checkMultiBlockBuild(ob)) return false;
+        if(center == null) return true;
+        if(ob == center) return false;
+        if(ob instanceof MultiBlockLinkBlock.MultiBlockLinkBuild mlb) {
+            return mlb.linkedBuild != center;
+        };
+        if(ob instanceof MultiBlockLinkConstructBlock.MultiBlockLinkConstructBuild mlcb) {
+            return mlcb.linkedTile == null || mlcb.linkedTile != center.tile;
         };
         return true;
+    };
+
+
+    default boolean checkDiffMultiBlockInRect(int tx, int ty, int w, int h, @Nullable Building center) {
+        Tile ot;
+        for(int j = 0; j < h; j++) {
+            for(int i = 0; i < w; i++) {
+                ot = SLCVersionResolver.world.tile(tx + i, ty + j);
+                if(ot != null && ot.build != null && checkDiffMultiBlockBuild(ot.build, center)) return true;
+            };
+        };
+        return false;
+    };
+
+
+    default boolean checkDiffMultiBlockAt(Tile t, int size, int rot, @Nullable Building center) {
+        int offCenter = -(size - 1) / 2;
+        if(checkDiffMultiBlockInRect(t.x + offCenter, t.y + offCenter, size, size, center)) return true;
+
+        Seq<Point2> seq1 = getLinkPoints();
+        IntSeq seq2 = getLinkSizes();
+        int size_i;
+        Point2 ponRot_i;
+        int offLink;
+        for(int i = 0; i < seq1.size; i++) {
+            size_i = seq2.get(i);
+            if(size_i < 1) continue;
+            ponRot_i = rotateLinkPos(Tmp.p3, seq1.get(i), size, size_i, rot);
+            offLink = -(size_i - 1) / 2;
+            if(checkDiffMultiBlockInRect(t.x + ponRot_i.x + offLink, t.y + ponRot_i.y + offLink, size_i, size_i, center)) return true;
+        };
+        return false;
     };
 
 

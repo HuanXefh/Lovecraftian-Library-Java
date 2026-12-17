@@ -2,7 +2,13 @@ package lovec.type.block.factory;
 
 import arc.Core;
 import arc.graphics.g2d.TextureRegion;
+import arc.math.geom.Point2;
+import arc.struct.IntSeq;
+import arc.struct.Seq;
 import arc.util.Nullable;
+import arc.util.Tmp;
+import lovec.content.SLCMultiBlockHandler;
+import lovec.utils.SLCVersionResolver;
 import mindustry.Vars;
 import mindustry.game.Team;
 import mindustry.gen.Building;
@@ -73,6 +79,9 @@ public class MultiBlockLinkConstructBlock extends Block {
             super.updateTile();
 
             if(!shouldCheck && linkedBuild == null) {
+                if(linkedTile == null) {
+                    linkedTile = findLinkCenterTile();
+                };
                 if(linkedTile != null) {
                     updateLink(linkedTile);
                     shouldCheck = true;
@@ -110,7 +119,9 @@ public class MultiBlockLinkConstructBlock extends Block {
         public String getDisplayName() {
             String name = linkedBuild == null ?
                 block.localizedName :
-                linkedBuild.block.localizedName;
+                linkedBuild.current != null ?
+                    linkedBuild.current.localizedName :
+                    linkedBuild.block.localizedName;
             return team == Team.derelict ?
                 (name + "\n" + Core.bundle.get("block.derelict")) :
                 (name + ((team != Vars.player.team() && !team.emoji.isEmpty()) ? " " + team.emoji : ""));
@@ -128,6 +139,38 @@ public class MultiBlockLinkConstructBlock extends Block {
             if(t.build instanceof ConstructBlock.ConstructBuild) {
                 linkedBuild = (ConstructBlock.ConstructBuild) t.build;
             };
+        };
+
+
+        protected @Nullable Tile findLinkCenterTile() {
+            Seq<Block> blkSeq = Vars.content.blocks();
+            Block oblk;
+            Seq<Point2> seq1;
+            IntSeq seq2;
+            int iCap;
+            int size_i;
+            Point2 ponRot_i;
+            Tile t_i;
+            for(int j = 0; j < blkSeq.size; j++) {
+                oblk = blkSeq.get(j);
+                if(!(oblk instanceof MultiBlockLinkCenterBlockFrag mblk)) continue;
+                seq1 = mblk.getLinkPoints();
+                seq2 = mblk.getLinkSizes();
+                iCap = Math.min(seq1.size, seq2.size);
+                for(int i = 0; i < iCap; i++) {
+                    size_i = seq2.get(i);
+                    if(size_i < 1 || size_i > SLCMultiBlockHandler.maxLinkBlockSize) continue;
+                    for(int rot = 0; rot < 4; rot++) {
+                        ponRot_i = mblk.rotateLinkPos(Tmp.p3, seq1.get(i), oblk.size, size_i, rot);
+                        t_i = SLCVersionResolver.world.tile(tileX() + ponRot_i.x, tileY() + ponRot_i.y);
+                        if(t_i == null) continue;
+                        if(!(t_i.build instanceof ConstructBlock.ConstructBuild cb)) continue;
+                        if(cb.current != oblk || cb.rotation != rot || cb.team != team) continue;
+                        return t_i;
+                    };
+                };
+            };
+            return null;
         };
 
 

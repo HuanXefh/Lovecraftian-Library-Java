@@ -296,7 +296,7 @@
         vec = Core.input.mouseWorld();
 
         processZ(Layer.max - 0.1, 2);
-        if(GLB_param.IS_TELEPORTING && unitPlayer != null) {
+        if(GLB_param.IS_TELEPORTING && !Core.app.isMobile() && unitPlayer != null) {
             Drawf.target(vec.x, vec.y, 6.0, 1.0, unitPlayer.canPass(vec.x.toIntCoord(), vec.y.toIntCoord()) ? GLB_color.accent : GLB_color.remove);
         };
         processZ(null, 2);

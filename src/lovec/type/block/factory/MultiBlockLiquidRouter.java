@@ -263,6 +263,12 @@ public class MultiBlockLiquidRouter extends LiquidRouter implements MultiBlockLi
 
 
         @Override
+        public void setIsLinkValid(boolean bool) {
+            isLinkValid = bool;
+        };
+
+
+        @Override
         public Seq<Building> getLinkedBuilds() {
             return linkedBuilds;
         };

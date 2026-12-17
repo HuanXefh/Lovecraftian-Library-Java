@@ -862,11 +862,16 @@
             "padBottom", 4.0,
             "align", Align.left,
         );
-        let str = amt < 0.0001 ?
-            "" :
-            ct.getContentType() === ContentType.liquid && !cancelLiq ?
-                (Strings.autoFixed(amt * 60.0, 2) + "/s") :
-                Strings.autoFixed(amt, 0) + "      ";
+        let str = "";
+        let padRight = 0.0;
+        if(amt < 0.0001) {
+            str = "";
+        } else if(ct.getContentType() === ContentType.liquid && !cancelLiq) {
+            str = Strings.autoFixed(amt * 60.0, 2) + "/s";
+        } else {
+            str = Strings.autoFixed(amt, 0);
+            padRight = 30.0;
+        };
 
         let cell = tb.table(Styles.none, tb1 => {
             tb1.left();
@@ -903,7 +908,7 @@
                     .color(Color.gray)
                     .row();
                     // Amount (bottom right)
-                    tb3.add(str).left().fontScale(0.85).style(Styles.outlineLabel);
+                    tb3.add(str).left().fontScale(0.85).style(Styles.outlineLabel).padRight(padRight);
                 });
             }).marginRight(4.0);
         });

@@ -12,6 +12,7 @@ public interface MultiBlockLinkCenterBuildFrag {
     boolean getIsLinkCreated();
     void setIsLinkCreated(boolean bool);
     boolean getIsLinkValid();
+    void setIsLinkValid(boolean bool);
     Seq<Building> getLinkedBuilds();
     Seq<Building[]> getLinkedProximityMap();
     int getDumpIndex();

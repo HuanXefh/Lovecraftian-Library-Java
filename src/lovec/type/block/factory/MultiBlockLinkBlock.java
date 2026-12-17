@@ -90,6 +90,8 @@ public class MultiBlockLinkBlock extends Block {
 
         public @Nullable Building linkedBuild;
 
+        protected boolean linkClaimed = false;
+
 
         @Override
         public void created() {
@@ -116,7 +118,13 @@ public class MultiBlockLinkBlock extends Block {
 
         @Override
         public void updateTile() {
-            if(linkedBuild == null || !linkedBuild.isValid()) {
+            if(linkedBuild == null) {
+                if(!linkClaimed) {
+                    linkClaimed = true;
+                    return;
+                };
+                kill();
+            } else if(!linkedBuild.isValid()) {
                 kill();
             };
         };

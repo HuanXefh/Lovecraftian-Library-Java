@@ -402,7 +402,7 @@
                         i,
                         iCap,
                         j,
-                        colAmt = 10,
+                        colAmt = MDL_ui.getColAmt(72.0, 4.0, 2),
                         nameMod;
 
                     CLS_achievement.getAll().forEachFast(achievement => {
@@ -426,7 +426,7 @@
                     });
                 };
             })
-            .width(MDL_ui.getUiW() * 1.25)
+            .width(MDL_ui.getUiW())
             .row();
 
             // `TABLE`: buttons
