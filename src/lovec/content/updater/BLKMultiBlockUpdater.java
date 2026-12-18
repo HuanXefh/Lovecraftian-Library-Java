@@ -220,21 +220,28 @@ public class BLKMultiBlockUpdater extends LCContentUpdater<Block> {
                 };
 
                 Building[] pair;
+                Building b_f;
                 Building b_t;
                 float frac = b.liquids.get(liq) / blk.liquidCapacity;
                 float ofrac;
+                float amtTrans;
                 int dumpInd = mb.getDumpIndex();
                 int iCap = mb.getLinkedProximityMap().size;
                 for(int i = 0; i < iCap; i++) {
                     incrementDumpIndex(iCap);
                     pair = mb.getLinkedProximityMap().get((i + dumpInd) % iCap);
+                    b_f = pair[1];
                     b_t = pair[0];
                     if(dir != -1 && (dir + b.rotation) % 4 != b.relativeTo(b_t)) continue;
-                    b_t = b_t.getLiquidDestination(b, liq);
+                    b_t = b_t.getLiquidDestination(b_f, liq);
                     if(b_t != null && b_t.block.hasLiquids && b.canDumpLiquid(b_t, liq) && b_t.liquids != null) {
                         ofrac = b_t.liquids.get(liq) / b_t.block.liquidCapacity;
                         if(ofrac < frac) {
-                            b.transferLiquid(b_t, (frac - ofrac) * blk.liquidCapacity / scl, liq);
+                            amtTrans = Math.min(b_t.block.liquidCapacity - b_t.liquids.get(liq), (frac - ofrac) * blk.liquidCapacity / scl);
+                            if(amtTrans > 0f && b_t.acceptLiquid(b_f, liq)) {
+                                b_t.handleLiquid(b_f, liq, amtTrans);
+                                b.liquids.remove(liq, amtTrans);
+                            };
                         };
                     };
                 };

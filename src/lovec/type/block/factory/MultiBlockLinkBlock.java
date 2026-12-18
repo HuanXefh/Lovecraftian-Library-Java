@@ -170,6 +170,13 @@ public class MultiBlockLinkBlock extends Block {
 
 
         @Override
+        public void dumpLiquid(Liquid liq, float scl, int dir) {
+            if(linkedBuild == null) return;
+            linkedBuild.dumpLiquid(liq, scl, dir);
+        };
+
+
+        @Override
         public boolean conductsTo(Building ob) {
             if(linkedBuild == null) return false;
             if(ob == linkedBuild || linkedBuild.block.conductivePower) return true;
