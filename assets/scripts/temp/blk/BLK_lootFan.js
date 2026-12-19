@@ -222,7 +222,7 @@
              * @memberof BLK_lootFan
              * @instance
              * @type {number}
-             * @default 4.0
+             * @default 8.0
              */
             blowPow: 8.0,
             /**

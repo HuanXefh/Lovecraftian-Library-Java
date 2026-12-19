@@ -9,13 +9,13 @@
 
 
     /**
-     * @typedef {TemplateInstance<GenericCrafter, BLK_fluidFurnaceRecipeFactory>} BLKFluidFurnaceRecipeFactory
+     * @typedef {TemplateInstance<GenericCrafter, BLK_fluidElectricFurnaceRecipeFactory>} BLKFluidElectricFurnaceRecipeFactory
      */
 
 
     /**
-     * @typedef {TemplateInstance<GenericCrafter.GenericCrafterBuild, B_fluidFurnaceRecipeFactory>} BFluidFurnaceRecipeFactory
-     * @prop {BLKFluidFurnaceRecipeFactory} block
+     * @typedef {TemplateInstance<GenericCrafter.GenericCrafterBuild, B_fluidElectricFurnaceRecipeFactory>} BFluidElectricFurnaceRecipeFactory
+     * @prop {BLKFluidElectricFurnaceRecipeFactory} block
      */
 
 

@@ -113,7 +113,7 @@
 
             /**
              * `LATER`
-             * @memberof INTF_BLK_rangeDisplay
+             * @memberof INTF_BLK_radiusDisplay
              * @instance
              * @func
              * @param {boolean} valid

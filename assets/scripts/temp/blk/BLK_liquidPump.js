@@ -204,7 +204,7 @@
             /**
              * `REALIZED`
              * @override
-             * @memberof B_wallHarvester
+             * @memberof B_liquidPump
              * @instance
              * @func
              * @return {TextureRegion|null}

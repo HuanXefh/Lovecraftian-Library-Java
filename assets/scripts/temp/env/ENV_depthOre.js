@@ -9,7 +9,7 @@
 
 
     /**
-     * @typedef {TemplateInstance<OverlayFloor, ENV_baseOverlay>} ENVBaseOverlay
+     * @typedef {TemplateInstance<OverlayFloor, ENV_depthOre>} ENVDepthOre
      */
 
 
@@ -22,7 +22,7 @@
 
     /**
      * @private
-     * @param {ENVBaseOverlay} blk
+     * @param {ENVDepthOre} blk
      * @return {void}
      */
     function comp_init(blk) {

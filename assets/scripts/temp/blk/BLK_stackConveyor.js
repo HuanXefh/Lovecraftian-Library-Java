@@ -85,7 +85,7 @@
         .setParamAlias([
             /**
              * `ALIAS`: `loadEffect`.
-             * @memberof BLK_baseFactory
+             * @memberof BLK_stackConveyor
              * @instance
              * @name loadEff
              * @type {Effect}
@@ -94,7 +94,7 @@
             "loadEff", "loadEffect", Fx.conveyorPoof,
             /**
              * `ALIAS`: `unloadEffect`.
-             * @memberof BLK_baseFactory
+             * @memberof BLK_stackConveyor
              * @instance
              * @name unloadEff
              * @type {Effect}

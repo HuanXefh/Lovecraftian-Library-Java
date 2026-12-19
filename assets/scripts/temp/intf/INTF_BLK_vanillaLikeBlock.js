@@ -51,7 +51,7 @@
                      * `INTERNAL`
                      * <br> `REALIZED`
                      * @override
-                     * @memberof EXT_BLK_recipeFactory
+                     * @memberof INTF_BLK_vanillaLikeBlock
                      * @instance
                      * @type {boolean}
                      */
@@ -60,7 +60,7 @@
                      * `INTERNAL`
                      * <br> `REALIZED`
                      * @override
-                     * @memberof EXT_BLK_recipeFactory
+                     * @memberof INTF_BLK_vanillaLikeBlock
                      * @instance
                      * @type {boolean}
                      */
@@ -69,7 +69,7 @@
                      * `INTERNAL`
                      * <br> `REALIZED`
                      * @override
-                     * @memberof EXT_BLK_recipeFactory
+                     * @memberof INTF_BLK_vanillaLikeBlock
                      * @instance
                      * @type {boolean}
                      */
@@ -78,7 +78,7 @@
                      * `INTERNAL`
                      * <br> `REALIZED`
                      * @override
-                     * @memberof EXT_BLK_recipeFactory
+                     * @memberof INTF_BLK_vanillaLikeBlock
                      * @instance
                      * @type {boolean}
                      */

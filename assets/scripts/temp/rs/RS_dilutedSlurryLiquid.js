@@ -47,7 +47,7 @@
          * `INTERNAL`
          * <br> `REALIZED`
          * @override
-         * @memberof RS_slurryLiquid
+         * @memberof RS_dilutedSlurryLiquid
          * @instance
          * @type {string}
          */

@@ -78,6 +78,7 @@
          * @memberof RS_solutionLiquid
          * @instance
          * @type {string}
+         * @default "water"
          */
         solvent: "water",
 

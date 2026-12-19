@@ -150,7 +150,7 @@
             /**
              * `REALIZED`
              * @override
-             * @memberof B_baseFactory
+             * @memberof B_recipeFactory
              * @instance
              * @func
              * @return {TextureRegion|null}

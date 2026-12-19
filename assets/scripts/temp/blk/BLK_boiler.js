@@ -227,7 +227,7 @@
              * @memberof BLK_boiler
              * @instance
              * @type {LiquidGn}
-             * @default "lovveclab-gas0int-steam-hp"
+             * @default "loveclab-gas0int-steam-hp"
              */
             exploFldTarget: "loveclab-gas0int-steam-hp",
             /**

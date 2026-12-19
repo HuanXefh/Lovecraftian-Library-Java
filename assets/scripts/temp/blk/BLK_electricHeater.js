@@ -78,7 +78,7 @@
              * `INTERNAL`
              * <br> `REALIZED`
              * @override
-             * @memberof BLK_furnaceHeater
+             * @memberof BLK_electricHeater
              * @instance
              * @type {boolean}
              */
@@ -87,7 +87,7 @@
              * `INTERNAL`
              * <br> `REALIZED`
              * @override
-             * @memberof BLK_furnaceHeater
+             * @memberof BLK_electricHeater
              * @instance
              * @type {boolean}
              */
@@ -96,7 +96,7 @@
              * `INTERNAL`
              * <br> `REALIZED`
              * @override
-             * @memberof BLK_furnaceHeater
+             * @memberof BLK_electricHeater
              * @instance
              * @type {boolean}
              */

@@ -66,7 +66,7 @@
          * @override
          * @memberof RS_dustItem
          * @instance
-         * @return {string}
+         * @type {string}
          */
         recolorRegStr: "lovec-gen-dust-item",
 

@@ -575,7 +575,7 @@
 
             /**
              * @override
-             * @memberof INTF_BLK_furnaceBlock
+             * @memberof INTF_B_furnaceBlock
              * @instance
              * @func
              * @return {number}
@@ -591,7 +591,7 @@
 
             /**
              * @override
-             * @memberof INTF_BLK_furnaceBlock
+             * @memberof INTF_B_furnaceBlock
              * @instance
              * @func
              * @return {number}
@@ -607,7 +607,7 @@
 
             /**
              * @override
-             * @memberof INTF_BLK_furnaceBlock
+             * @memberof INTF_B_furnaceBlock
              * @instance
              * @func
              * @return {number}
@@ -639,7 +639,7 @@
 
             /**
              * @override
-             * @memberof INTF_BLK_furnaceBlock
+             * @memberof INTF_B_furnaceBlock
              * @instance
              * @func
              * @return {boolean}

@@ -70,6 +70,7 @@
          * @instance
          * @name showOreOnMinimap
          * @type {boolean}
+         * @default false
          */
         "showOreOnMinimap", "useColor", false,
     ])

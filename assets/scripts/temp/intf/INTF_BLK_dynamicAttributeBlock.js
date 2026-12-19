@@ -314,7 +314,7 @@
                      * @memberof INTF_BLK_dynamicAttributeBlock
                      * @instance
                      * @type {ENumber}
-                     * @default ENumber
+                     * @default AttrModes.FLOOR
                      */
                     attrMode: AttrModes.FLOOR,
                     /**
@@ -322,7 +322,7 @@
                      * @memberof INTF_BLK_dynamicAttributeBlock
                      * @instance
                      * @type {ENumber}
-                     * @default ENumber
+                     * @default AttrRecipeTypes.FLOOR
                      */
                     attrRcType: AttrRecipeTypes.FLOOR,
                     /**

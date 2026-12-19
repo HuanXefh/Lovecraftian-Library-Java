@@ -638,7 +638,7 @@
 
 
             /**
-             * @memberof INTF_BLK_pressureBlock
+             * @memberof INTF_B_pressureBlock
              * @instance
              * @func
              * @param {Writes|Reads} wr0rd

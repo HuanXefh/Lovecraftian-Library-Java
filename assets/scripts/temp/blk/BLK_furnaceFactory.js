@@ -111,7 +111,7 @@
             /**
              * `REALIZED`
              * @override
-             * @memberof B_boiler
+             * @memberof B_furnaceFactory
              * @instance
              * @func
              * @return {number}

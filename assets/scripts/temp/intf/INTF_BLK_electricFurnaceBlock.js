@@ -197,7 +197,7 @@
                      * `INTERNAL`
                      * <br> `REALIZED`
                      * @override
-                     * @memberof INTF_BLK_furnaceBlock
+                     * @memberof INTF_BLK_electricFurnaceBlock
                      * @instance
                      * @type {boolean}
                      */
@@ -206,7 +206,7 @@
                      * `INTERNAL`
                      * <br> `REALIZED`
                      * @override
-                     * @memberof INTF_BLK_furnaceBlock
+                     * @memberof INTF_BLK_electricFurnaceBlock
                      * @instance
                      * @type {boolean}
                      */

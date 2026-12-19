@@ -385,7 +385,7 @@
             /**
              * `REALIZED`
              * @override
-             * @memberof B_wallHarvester
+             * @memberof B_depthPump
              * @instance
              * @func
              * @return {TextureRegion|null}

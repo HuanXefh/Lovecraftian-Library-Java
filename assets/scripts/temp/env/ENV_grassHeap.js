@@ -112,7 +112,7 @@
         /**
          * `REALIZED`
          * @override
-         * @memberof ENV_baseTree
+         * @memberof ENV_grassHeap
          * @instance
          * @func
          * @param {number} tx
