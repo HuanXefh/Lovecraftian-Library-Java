@@ -194,7 +194,7 @@
             ob != null && ob.team === b.team
                 && (
                     MDL_cond.isTransmissionRod(ob.block) ?
-                        b.delegee.isVerticalRod === ob.delegee.isVerticalRod :
+                        b.block === ob.block && b.delegee.isVerticalRod === ob.delegee.isVerticalRod :
                         hasJunc ?
                             false :
                             MDL_cond.isGearBox(ob.block) && (!b.delegee.isVerticalRod ? ob.tileY() === b.tileY() : ob.tileX() === b.tileX())
@@ -214,7 +214,7 @@
             ob != null && ob.team === b.team
                 && (
                     MDL_cond.isTransmissionRod(ob.block) ?
-                        b.delegee.isVerticalRod === ob.delegee.isVerticalRod :
+                        b.block === ob.block && b.delegee.isVerticalRod === ob.delegee.isVerticalRod :
                         hasJunc ?
                             false :
                             MDL_cond.isGearBox(ob.block) && (!b.delegee.isVerticalRod ? ob.tileY() === b.tileY() : ob.tileX() === b.tileX())
@@ -518,7 +518,7 @@
              * @return {boolean}
              */
             ex_isSameGraphType: function(ob) {
-                return tryJsProp(ob, "isVerticalRod", null) === this.delegee.isVerticalRod && (this.front() === ob || this.back() === ob);
+                return ob.block === this.block && ob.delegee.isVerticalRod === this.delegee.isVerticalRod && (this.front() === ob || this.back() === ob);
             }
             .setProp({
                 noSuper: true,
