@@ -25,6 +25,7 @@
             i,
             iCap,
             graph,
+            firstData,
             scr;
         MDL_event.onUpdate(() => {
             if(Vars.state.isPaused()) return;
@@ -32,6 +33,15 @@
             iCap = updateQueue.iCap();
             while(i < iCap) {
                 graph = updateQueue[i];
+                if(graph.getSize() <= 0) {
+                    i++;
+                    continue;
+                };
+                firstData = graph.getData(0);
+                if(firstData != null && firstData.delegee.graphCur != null && firstData.delegee.graphCur !== graph) {
+                    i++;
+                    continue;
+                };
                 if(graph.graphData == null) {
                     graph.graphData = {
                         justShrunk: false,

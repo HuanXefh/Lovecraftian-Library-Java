@@ -147,7 +147,7 @@
         if(!b.block.delegee.skipPresSupply && b.delegee.presSupplyTargets.length > 0 && Math.abs(b.delegee.presTmp) > 0.0) {
             b.delegee.presSupplyIncre++;
             let b_t = b.delegee.presSupplyTargets[b.delegee.presSupplyIncre % b.delegee.presSupplyTargets.length];
-            if(b_t.isAdded() && b_t.enabled && !b_t.isPayload()) {
+            if(b_t.isValid() && b_t.enabled && !b_t.isPayload()) {
                 let addAmt = Math.abs(b.delegee.presTmp.roundFixed(0)) / 60.0;
                 let consAmt = MDL_recipeDict.getConsAmtByBuild(b.delegee.presTmp > 0.0 ? GLB_varGen.auxPres : GLB_varGen.auxVac, b_t);
                 SLCCraftingHandler.addLiquid(b_t, null, b.delegee.presTmp > 0.0 ? GLB_varGen.auxPres : GLB_varGen.auxVac, addAmt, false, false, true);
@@ -262,7 +262,7 @@
     function comp_ex_updatePresTarget(b) {
         b.delegee.presTarget = b.delegee.presBase;
         b.delegee.presFetchTargets.forEachFast(ob => {
-            if(ob.isAdded() && ob.enabled && !ob.isPayload()) {
+            if(ob.isValid() && ob.enabled && !ob.isPayload()) {
                 b.delegee.presTarget += tryFun(ob.ex_getPres, ob, 0.0) * tryFun(ob.ex_getPresTransScl, ob, 1.0, b);
             };
         }, true);

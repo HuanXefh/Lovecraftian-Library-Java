@@ -19,6 +19,21 @@
      */
 
 
+    /* <------------------------------ auxiliary ------------------------------> */
+
+
+    /**
+     * @private
+     * @type {Seq<LCGraph>}
+     */
+    const tmpCompSeq = new Seq();
+    /**
+     * @private
+     * @type {Array<LCGraph>}
+     */
+    const tmpGraphs = [];
+
+
     /* <------------------------------ component ------------------------------> */
 
 
@@ -38,7 +53,7 @@
      * @return {void}
      */
     function comp_ex_updateGraph(b) {
-        if(b.isAdded() && !b.isPayload()) {
+        if(b.isValid() && !b.isPayload()) {
             UTIL_graph.queueUpdate(b.delegee.graphCur);
             if(GLB_timer.secFive) {
                 b.self.ex_updateGraphState();
@@ -53,20 +68,10 @@
      * @return {void}
      */
     function comp_ex_updateGraphState(b) {
-        b.delegee.graphProximity.each(
-            ob => ob.delegee.graphCur !== b.delegee.graphCur && ob.delegee.graphCur.getSize() >= b.delegee.graphCur.getSize(),
-            ob => {
-                ob.delegee.graphCur.merge(b.delegee.graphCur);
-                b.delegee.graphCur = ob.delegee.graphCur;
-            },
-        );
-        if(b.delegee.graphCur.graphData != null && !b.delegee.graphCur.graphData.justShrunk) {
-            b.delegee.graphCur.graphData.justShrunk = true;
-            Core.app.post(() => {
-                b.delegee.graphCur.shrink((ob, vert) => !ob.self.ex_isExpiredVert());
-                b.delegee.graphCur.shrink((ob, vert) => ob.isAdded() && !ob.isPayload());
-                b.delegee.graphCur.graphData.justShrunk = false;
-            });
+        if(b.delegee.graphCur != null) {
+            b.delegee.graphCur.isDirty ?
+                b.self.ex_rebuildGraph() :
+                b.self.ex_cleanGraph();
         };
     };
 
@@ -77,11 +82,10 @@
      * @return {void}
      */
     function comp_ex_updateGraphProximity(b) {
-        b.delegee.graphProximity.clear();
-        b.proximity.each(
-            ob => b.self.ex_isSameGraphType(ob),
-            ob => b.delegee.graphProximity.add(ob),
-        );
+        b.block.self.ex_refreshGraphProximity(b);
+        if(b.delegee.graphCur != null) {
+            b.delegee.graphCur.isDirty = true;
+        };
         b.self.ex_updateGraphState();
         b.self.ex_updateGraphEdge();
     };
@@ -154,6 +158,117 @@
     };
 
 
+    /**
+     * @private
+     * @param {INTFBGraphBlock} b
+     * @return {LCGraph}
+     */
+    function comp_ex_mergeGraph(b) {
+        let graph = b.delegee.graphCur;
+        if(graph == null) return null;
+
+        tmpGraphs.with(graph);
+        let
+            gi = 0,
+            i,
+            iCap,
+            j,
+            jCap,
+            ob,
+            ob1,
+            graph_gi;
+        while(gi < tmpGraphs.length) {
+            graph_gi = tmpGraphs[gi];
+            gi++;
+            i = 0;
+            iCap = graph_gi.getSize();
+            while(i < iCap) {
+                ob = graph_gi.getData(i);
+                i++;
+                if(!b.block.self.ex_checkValidVert(ob)) continue;
+                j = 0;
+                jCap = ob.proximity.size;
+                while(j < jCap) {
+                    ob1 = ob.proximity.get(j);
+                    j++;
+                    if(!checkSubInsOfTemp(ob1, "INTF_B_graphBlock") || !b.block.self.ex_checkValidVert(ob1) || !ob.self.ex_isSameGraphType(ob1)) continue;
+                    if(ob1.delegee.graphCur == null || tmpGraphs.indexOf(ob1.delegee.graphCur) !== -1) continue;
+                    tmpGraphs.push(ob1.delegee.graphCur);
+                };
+            };
+        };
+        gi = 1;
+        iCap = tmpGraphs.iCap();
+        while(gi < iCap) {
+            if(tmpGraphs[gi].getSize() > graph.getSize()) {
+                graph = tmpGraphs[gi];
+            };
+            gi++;
+        };
+        gi = 0;
+        while(gi < iCap) {
+            graph_gi = tmpGraphs[gi];
+            gi++;
+            if(graph_gi === graph) continue;
+            graph.merge(graph_gi);
+            graph_gi.each((ob, vert) => {
+                ob.delegee.graphCur = graph;
+            });
+        };
+        graph.each((ob, vert) => {
+            ob.delegee.graphCur = graph;
+            b.block.self.ex_refreshGraphProximity(ob);
+        });
+
+        return graph;
+    };
+
+
+    /**
+     * @private
+     * @param {INTFBGraphBlock} b
+     * @return {void}
+     */
+    function comp_ex_rebuildGraph(b) {
+        let graph = b.self.ex_mergeGraph();
+        if(graph == null) return;
+        graph.shrink((ob, vert) => b.block.self.ex_checkValidVert(ob));
+        if(graph.getSize() === 0) {
+            graph.isDirty = false;
+            return;
+        };
+
+        graph.clearEdges();
+        let
+            i = 0,
+            ob;
+        while(i < graph.getSize()) {
+            ob = graph.getData(i);
+            i++;
+            if(!b.block.self.ex_checkValidVert(ob) || ob.delegee.graphCur !== graph) continue;
+            ob.self.ex_updateGraphEdge();
+        };
+        b.block.self.ex_splitGraph(graph);
+        graph.isDirty = false;
+    };
+
+
+    /**
+     * @private
+     * @param {INTFBGraphBlock} b
+     * @return {void}
+     */
+    function comp_ex_cleanGraph(b) {
+        let graph = b.delegee.graphCur;
+        if(graph == null) return;
+        let oldSize = graph.getSize();
+        graph.shrink((ob, vert) => b.block.self.ex_checkValidVert(ob));
+        if(graph.getSize() !== oldSize) {
+            b.block.self.ex_splitGraph(graph);
+        };
+    };
+
+
 /*
   ================================================================================
   Section: Application
@@ -194,6 +309,84 @@
 
                 };
             },
+
+
+            /**
+             * Rebuilds adjacency list of a graph building.
+             * <br> `AI`
+             * @memberof INTF_BLK_graphBlock
+             * @instance
+             * @func
+             * @param {INTFBGraphBlock} b
+             * @return {void}
+             */
+            ex_refreshGraphProximity: function(b) {
+                b.delegee.graphProximity.clear();
+                b.proximity.each(
+                    ob => checkSubInsOfTemp(ob, "INTF_B_graphBlock") && ob.block.self.ex_checkValidVert(ob) && ob.self.ex_isSameGraphType(b),
+                    ob => b.delegee.graphProximity.add(ob),
+                );
+            }
+            .setProp({
+                noSuper: true,
+                argLen: 1,
+            }),
+
+
+            /**
+             * Splits a graph into component graphs, re-points buildings to their own component.
+             * <br> `AI`
+             * @memberof INTF_BLK_graphBlock
+             * @instance
+             * @func
+             * @param {LCGraph} graph
+             * @return {void}
+             */
+            ex_splitGraph: function(graph) {
+                if(graph == null) return;
+                let compSeq = graph.splitComponents(tmpCompSeq);
+                if(compSeq.size === 1) {
+                    graph.each((ob, vert) => {
+                        ob.delegee.graphCur = graph;
+                    });
+                    return;
+                };
+                let
+                    i = 0,
+                    iCap = compSeq.size,
+                    comp_i;
+                while(i < iCap) {
+                    comp_i = compSeq.get(i);
+                    i++;
+                    comp_i.graphData = null;
+                    comp_i.isDirty = false;
+                    comp_i.each((ob, vert) => {
+                        ob.delegee.graphCur = comp_i;
+                    });
+                    UTIL_graph.queueUpdate(comp_i);
+                };
+            }
+            .setProp({
+                noSuper: true,
+                argLen: 1,
+            }),
+
+
+            /**
+             * Whether a vertex represents a live and connected building.
+             * @memberof INTF_BLK_graphBlock
+             * @instance
+             * @func
+             * @param {INTFBGraphBlock} b
+             * @return {boolean}
+             */
+            ex_checkValidVert: function(b) {
+                return b.isValid() && !b.isPayload() && !tryFun(b.ex_isExpiredVert, b, false);
+            }
+            .setProp({
+                noSuper: true,
+                argLen: 1,
+            }),
 
 
             /**
@@ -281,6 +474,7 @@
             ex_justCreated: function(blk, team) {
                 this.delegee.graphCur = new LCGraph(1, this, true);
                 this.delegee.graphCur.graphTag = blk.delegee.graphType;
+                this.delegee.graphCur.isDirty = true;
             }
             .setProp({
                 noSuper: true,
@@ -306,6 +500,7 @@
 
             /**
              * Updates graph structure, removes expired vertices.
+             * <br> `AI`
              * @memberof INTF_B_graphBlock
              * @instance
              * @func
@@ -321,6 +516,7 @@
 
             /**
              * Updates {@link INTF_B_graphBlock#graphProximity}.
+             * <br> `AI`
              * @memberof INTF_B_graphBlock
              * @instance
              * @func
@@ -350,6 +546,54 @@
 
 
             /**
+             * Merges every reachable graph.
+             * <br> `AI`
+             * @memberof INTF_B_graphBlock
+             * @instance
+             * @func
+             * @return {LCGraph}
+             */
+            ex_mergeGraph: function() {
+                return comp_ex_mergeGraph(this);
+            }
+            .setProp({
+                noSuper: true,
+            }),
+
+
+            /**
+             * Rebuilds current graph.
+             * <br> `AI`
+             * @memberof INTF_B_graphBlock
+             * @instance
+             * @func
+             * @return {void}
+             */
+            ex_rebuildGraph: function() {
+                comp_ex_rebuildGraph(this);
+            }
+            .setProp({
+                noSuper: true,
+            }),
+
+
+            /**
+             * Cleans up current graph.
+             * <br> `AI`
+             * @memberof INTF_B_graphBlock
+             * @instance
+             * @func
+             * @return {void}
+             */
+            ex_cleanGraph: function() {
+                comp_ex_cleanGraph(this);
+            }
+            .setProp({
+                noSuper: true,
+            }),
+
+
+            /**
              * Whether this building shares the same graph type with another building.
              * @memberof INTF_B_graphBlock
              * @instance
@@ -368,13 +612,14 @@
 
             /**
              * If true, this building will be removed from graph.
+             * <br> `LATER`
              * @memberof INTF_B_graphBlock
              * @instance
              * @func
              * @return {boolean}
              */
             ex_isExpiredVert: function() {
-                return !this.isAdded() || this.isPayload();
+                return false;
             }
             .setProp({
                 noSuper: true,

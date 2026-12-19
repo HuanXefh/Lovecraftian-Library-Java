@@ -128,7 +128,7 @@
             } else {
                 let b_t = b.delegee.payOutputBs[b.delegee.payDumpIncre % b.delegee.payOutputBs.length];
                 b.delegee.payDumpIncre++;
-                if(b_t.isAdded() && !b_t.isPayload() && FRAG_payload.produceAt(b_t, b.delegee.lastDumpPay)) {
+                if(b_t.isValid() && !b_t.isPayload() && FRAG_payload.produceAt(b_t, b.delegee.lastDumpPay)) {
                     MDL_effect.payloadDeposit(b.x, b.y, b_t.x, b_t.y, b.delegee.lastDumpPay.content(), true);
                     SLCNativeObject.numIncre(b.delegee.payStockObj, b.delegee.lastDumpPay.content().name, -1);
                     b.delegee.lastDumpPay = null;

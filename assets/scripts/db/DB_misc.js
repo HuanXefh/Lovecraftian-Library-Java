@@ -147,7 +147,7 @@ const db = {
                     };
                     if(graph.graphData.overloadTimeCur > GLB_var.timeParam.powTransOverloadTime) {
                         graph.each(
-                            (ob, vert) => ob.isAdded() && !ob.isPayload(),
+                            (ob, vert) => ob.isValid() && !ob.isPayload(),
                             (ob, vert) => ob.damagePierce(ob.maxHealth * GLB_var.param.shortCircuitDmgFrac / 30.0 * ob.block.delegee.transmitterOverloadDmgScl),
                         );
                     };
@@ -155,6 +155,7 @@ const db = {
 
                 "torque-rod",
                 function(graph) {
+                    if(graph.getSize() === 0) return;
                     let rodProg = graph.getData(0).delegee.rodProg;
                     graph.each((ob, vert) => ob.delegee.rodProg = rodProg);
                 },

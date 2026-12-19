@@ -23,6 +23,7 @@ public class LCGraph implements Iterable<Integer> {
     protected FloatSeq weightSeq;
     private @Nullable GraphIterator iterator;
 
+    public boolean isDirty = false;
     public String graphTag = "";
     public @Nullable Object graphData;
 
@@ -423,9 +424,42 @@ public class LCGraph implements Iterable<Integer> {
 
 
     /**
+     * Removes all edges. Vertices are kept.
+     */
+    public LCGraph clearEdges() {
+        for(int i = 0; i < adjSeq.size; i++) {
+            adjSeq.get(i).clear();
+        };
+        return this;
+    };
+
+
+    /**
      * Merge another graph into this graph.
+     * <br> {@code AI}
      */
     public LCGraph merge(LCGraph graph, Boolf2 equalCheck) {
+        if(graph == null || graph == this) return this;
+
+        if(graphTag.isEmpty() && !graph.graphTag.isEmpty()) {
+            graphTag = graph.graphTag;
+        };
+        if(graphData == null && graph.graphData != null) {
+            graphData = graph.graphData;
+        };
+        if(graph.vertices == 0) return this;
+        if(vertices == 0) {
+            for(int i = 0; i < graph.vertices; i++) {
+                addVert(graph.getData(i), graph.getWeight(i));
+            };
+            for(int i = 0; i < graph.vertices; i++) {
+                for(GraphEdge edge : graph.adjSeq.get(i)) {
+                    addEdge(edge.vert_f, edge.vert_t, edge.dst);
+                };
+            };
+            return this;
+        };
+
         mergeVertMap.clear();
         // Set up migration map
         for(int i = 0; i < graph.vertices; i++) {
@@ -444,12 +478,6 @@ public class LCGraph implements Iterable<Integer> {
                 addEdge(mergeVertMap.get(edge.vert_f), mergeVertMap.get(edge.vert_t), edge.dst);
             };
         };
-        if(graphTag.isEmpty() && !graph.graphTag.isEmpty()) {
-            graphTag = graph.graphTag;
-        };
-        if(graphData == null && graph.graphData != null) {
-            graphData = graph.graphData;
-        };
         return this;
     };
     // Overload
@@ -460,36 +488,159 @@ public class LCGraph implements Iterable<Integer> {
 
     /**
      * Removes unnecessary vertices.
+     * <br> {@code AI}
      */
     public LCGraph shrink(Boolf2<Object, Integer> filter) {
         mergeVertMap.clear();
         // Set up migration map
         for(int i = 0, j = 0; i < vertices; i++) {
             if(filter.get(getData(i), i)) {
-                mergeVertMap.put(j, i);
+                mergeVertMap.put(i, j);
                 j++;
             };
         };
         if(mergeVertMap.size == vertices) return this;
 
         var graph = new LCGraph(isDirectional);
+        int newFrom, newTo;
         // Set up vertices
-        for(int i = 0; i < mergeVertMap.size; i++) {
-            graph.addVert(getData(mergeVertMap.get(i)), getWeight(mergeVertMap.get(i)));
+        for(int i = 0; i < vertices; i++) {
+            newFrom = mergeVertMap.get(i, -1);
+            if(newFrom != -1) {
+                graph.addVert(getData(i), getWeight(i));
+            };
         };
         // Set up edges
-        for(int i = 0; i < mergeVertMap.size; i++) {
-            for(GraphEdge edge : adjSeq.get(mergeVertMap.get(i))) {
-                if(mergeVertMap.containsKey(edge.vert_f) && mergeVertMap.containsKey(edge.vert_t)) {
-                    graph.addEdge(mergeVertMap.findKey(edge.vert_f, 0), mergeVertMap.findKey(edge.vert_t, 0), edge.dst);
+        for(int i = 0; i < vertices; i++) {
+            newFrom = mergeVertMap.get(i, -1);
+            if(newFrom != -1) {
+                for(GraphEdge edge : adjSeq.get(i)) {
+                    newTo = mergeVertMap.get(edge.vert_t, -1);
+                    if(newTo != -1) {
+                        graph.addEdge(newFrom, newTo, edge.dst);
+                    };
                 };
             };
         };
+        graph.graphTag = graphTag;
+        graph.graphData = graphData;
         vertices = graph.vertices;
         adjSeq = graph.adjSeq;
         dataSeq = graph.dataSeq;
         weightSeq = graph.weightSeq;
         return this;
+    };
+
+
+    private static int findRoot(int[] parent, int vert) {
+        int root = vert;
+        while(parent[root] != root) {
+            root = parent[root];
+        };
+        int next;
+        while(parent[vert] != root) {
+            next = parent[vert];
+            parent[vert] = root;
+            vert = next;
+        };
+        return root;
+    };
+    private static final IntIntMap rootToComp = new IntIntMap();
+    private static final Seq<IntSeq> compVerts = new Seq<>();
+
+
+    /**
+     * Splits this graph into weakly-connected component graphs.
+     * <br> First graph - this graph.
+     * <br> Rest graphs - components without {@code graphData}.
+     * <br> {@code AI}
+     */
+    public Seq<LCGraph> splitComponents(Seq<LCGraph> contSeq) {
+        Seq<LCGraph> seq = contSeq != null ? contSeq.clear() : new Seq<>();
+
+        if(vertices <= 1) {
+            seq.add(this);
+            return seq;
+        };
+
+        final int totalVertices = vertices;
+        int[] parent = new int[totalVertices];
+        for(int i = 0; i < totalVertices; i++) {
+            parent[i] = i;
+        };
+        int root_f, root_t;
+        for(int i = 0; i < totalVertices; i++) {
+            for(GraphEdge edge : adjSeq.get(i)) {
+                root_f = findRoot(parent, i);
+                root_t = findRoot(parent, edge.vert_t);
+                if(root_f != root_t) {
+                    parent[root_f] = root_t;
+                };
+            };
+        };
+
+        rootToComp.clear();
+        compVerts.clear();
+        for(int i = 0; i < totalVertices; i++) {
+            root_f = findRoot(parent, i);
+            root_t = rootToComp.get(root_f, -1);
+            if(root_t == -1) {
+                root_t = compVerts.size;
+                rootToComp.put(root_f, root_t);
+                compVerts.add(new IntSeq());
+            };
+            compVerts.get(root_t).add(i);
+        };
+        if(compVerts.size <= 1) {
+            seq.add(this);
+            return seq;
+        };
+
+        Seq<Seq<GraphEdge>> oldAdjSeq = adjSeq;
+        Seq oldDataSeq = dataSeq;
+        FloatSeq oldWeightSeq = weightSeq;
+        IntSeq compVerts_i;
+        LCGraph compGraph;
+        int[] oldToNew;
+        int oldVert, newVert_f, newVert_t;
+        for(int i = 0; i < compVerts.size; i++) {
+            compVerts_i = compVerts.get(i);
+            if(i == 0) {
+                compGraph = this;
+                compGraph.vertices = 0;
+                compGraph.adjSeq = new Seq<>();
+                compGraph.dataSeq = new Seq<>();
+                compGraph.weightSeq = new FloatSeq();
+            } else {
+                compGraph = new LCGraph(isDirectional);
+                compGraph.graphTag = graphTag;
+                compGraph.graphData = null;
+            };
+            oldToNew = new int[totalVertices];
+            Arrays.fill(oldToNew, -1);
+            for(int j = 0; j < compVerts_i.size; j++) {
+                oldVert = compVerts_i.get(j);
+                oldToNew[oldVert] = compGraph.vertices;
+                compGraph.addVert(oldDataSeq.get(oldVert), oldWeightSeq.get(oldVert));
+            };
+            for(int j = 0; j < compVerts_i.size; j++) {
+                oldVert = compVerts_i.get(j);
+                newVert_f = oldToNew[oldVert];
+                for(GraphEdge edge : oldAdjSeq.get(oldVert)) {
+                    newVert_t = oldToNew[edge.vert_t];
+                    if(newVert_t != -1) {
+                        compGraph.addEdge(newVert_f, newVert_t, edge.dst);
+                    };
+                };
+            };
+            seq.add(compGraph);
+        };
+
+        return seq;
+    };
+    // Overload
+    public Seq<LCGraph> splitComponents() {
+        return splitComponents(null);
     };
 
 

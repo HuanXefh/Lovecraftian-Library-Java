@@ -180,7 +180,7 @@ public class INTFBLKTorqueBlockUpdater extends LCContentUpdater<Block> {
                 float rpmFetched;
                 while(i < iCap) {
                     ob = (Building) torFetchTargets.get(i);
-                    if(ob.isAdded() && ob.enabled && !ob.isPayload()) {
+                    if(ob.isValid() && ob.enabled && !ob.isPayload()) {
                         amt = SLCScript.toFloat(torFetchTargets.get(i + 1));
                         if(ob instanceof LiquidSource.LiquidSourceBuild ob1) {
                             if(ob1.source == SLCScriptUtil.auxTor) {
@@ -203,7 +203,7 @@ public class INTFBLKTorqueBlockUpdater extends LCContentUpdater<Block> {
                 iCap = torTransTargets.getLength();
                 while(i < iCap) {
                     ob = (Building) torTransTargets.get(i);
-                    if(ob.isAdded() && ob.enabled && !ob.isPayload() && has(ob, "ex_calcRpmTrans") && (boolean) invoke("ex_checkTorTransValid", ob)) {
+                    if(ob.isValid() && ob.enabled && !ob.isPayload() && has(ob, "ex_calcRpmTrans") && (boolean) invoke("ex_checkTorTransValid", ob)) {
                         float rpmTrans = SLCScript.toFloat(invoke(ob, "ex_calcRpmTrans", b));
                         rpmTarget = Math.max(rpmTarget, rpmTrans * SLCScript.toFloat(invoke("ex_calcRpmAcceptScl", ob)));
                         torCap = Math.max(torCap, rpmTrans);

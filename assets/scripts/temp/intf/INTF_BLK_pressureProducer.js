@@ -157,7 +157,7 @@
         if(b.delegee.presDumpTargets.length === 0) return false;
         let b_t = b.delegee.presDumpTargets[b.delegee.presDumpIncre % b.delegee.presDumpTargets.length];
         b.delegee.presDumpIncre++;
-        if(!b_t.isAdded() || b_t.isPayload()) return false;
+        if(!b_t.isValid() || b_t.isPayload()) return false;
         let amtTrans = SLCCraftingHandler.addLiquid(b, b, !isVac ? GLB_varGen.auxPres : GLB_varGen.auxVac, -(rate - 0.0001));
         if(amtTrans < 0.0001) return false;
         b_t.delegee.presBase = b_t.delegee.presBase + amtTrans * (isVac ? -1.0 : 1.0);

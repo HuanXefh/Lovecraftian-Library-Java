@@ -89,7 +89,7 @@
         if(GLB_timer.secTwo) {
             b.delegee.sendBCur = b.self.ex_findSendB();
         };
-        if(b.delegee.sendBCur == null || !b.delegee.sendBCur.isAdded()) return;
+        if(b.delegee.sendBCur == null || !b.delegee.sendBCur.isValid()) return;
 
         b.delegee.itemSendCd = Mathf.maxZero(b.delegee.itemSendCd - b.edelta());
         if(b.delegee.itemSendCd < 0.0001 && b.items.total() >= b.block.itemCapacity) {

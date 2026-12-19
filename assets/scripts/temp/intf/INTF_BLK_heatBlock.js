@@ -200,7 +200,7 @@
         if(!b.block.delegee.skipHeatSupply && b.delegee.heatSupplyTargets.length > 0) {
             b.delegee.heatSupplyIncre++;
             let b_t = b.delegee.heatSupplyTargets[b.delegee.heatSupplyIncre % b.delegee.heatSupplyTargets.length];
-            if(b_t.isAdded() && b_t.enabled && !b_t.isPayload()) {
+            if(b_t.isValid() && b_t.enabled && !b_t.isPayload()) {
                 let heatAmt = !b.block.delegee.isHeatRouter ?
                     b.delegee.heatSupplied :
                     (b.delegee.heatSupplied / 3.0);
@@ -322,7 +322,7 @@
 
         if(!b.block.delegee.skipHeatFetch) {
             b.delegee.heatFetchTargets.forEachRow(2, (ob, sideFrac) => {
-                if(!ob.isAdded() || !ob.enabled || ob.isPayload()) return;
+                if(!ob.isValid() || !ob.enabled || ob.isPayload()) return;
                 heat = ob.ex_getHeatProd != null ?
                     (ob.self.ex_getHeatProd() * sideFrac) :
                     (SLCCraftingHandler.addLiquid(ob, ob, GLB_varGen.auxHeat, -MDL_recipeDict.getProdAmtByBuild(GLB_varGen.auxHeat, ob) * 30.0 * sideFrac, true, true) * MDL_recipeDict.getProdAmtByBuild(GLB_varGen.auxHeat, ob) * sideFrac * 6000.0 / Time.delta);
@@ -335,7 +335,7 @@
             heat = 0.0;
             b.delegee.heatTransCount = 0;
             b.delegee.heatTransTargets.forEachFast(ob => {
-                if(!ob.isAdded() || !ob.enabled || ob.isPayload()) return;
+                if(!ob.isValid() || !ob.enabled || ob.isPayload()) return;
                 heat += !ob.block.delegee.isHeatRouter ?
                     ob.self.ex_getHeatTransferred() :
                     (ob.self.ex_getHeatTransferred() / 3.0);
