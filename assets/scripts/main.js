@@ -74,8 +74,7 @@
         // Register global category for {@link UTIL_dragButtonInfoList}
         UTIL_dragButtonInfoList
         .add("achievement", () => fetchDialog("achievement").self.ex_show())
-        .add("recipe-database", () => fetchDialog("rcDatabase").self.ex_show())
-        .add("recipe-dictionary", () => fetchDialog("rcDictDatabase").self.ex_show());
+        .add("recipe-database", () => fetchDialog("rcDatabase").self.ex_show());
 
 
         // Register custom fields for recipe dictionary
@@ -90,7 +89,7 @@
 
 
     MDL_event.onInit(() => {
-        
+
 
         // Map reading fallback addition
         DB_misc.db["block"]["migration"].forEachRow(2, (name_f, name_t) => SaveVersion.fallback.put(name_f, name_t), true);

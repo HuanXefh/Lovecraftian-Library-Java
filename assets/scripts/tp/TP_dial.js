@@ -183,7 +183,7 @@
          */
         ex_show(countWave) {
             if(countWave == null) countWave = Vars.state.wave;
-            this.tmpCount = countWave;
+            this.delegee.tmpCount = countWave;
             resetDial(this, MDL_bundle.getInfo("lovec", "dial-wave-enemies") + " (" + countWave + ")");
 
             // `TABLE`: list
@@ -236,8 +236,8 @@
             // `TABLE`: buttons
             MDL_table.br(this.cont);
             MDL_table.btnClose(this.buttons, this);
-            MDL_table.btn(this.buttons, MDL_bundle.getTerm("lovec", "previous-wave"), () => this.self.ex_show(Math.max(this.tmpCount - 1, 1)));
-            MDL_table.btn(this.buttons, MDL_bundle.getTerm("lovec", "next-wave"), () => this.self.ex_show(this.tmpCount + 1));
+            MDL_table.btn(this.buttons, MDL_bundle.getTerm("lovec", "previous-wave"), () => this.self.ex_show(Math.max(this.delegee.tmpCount - 1, 1)));
+            MDL_table.btn(this.buttons, MDL_bundle.getTerm("lovec", "next-wave"), () => this.self.ex_show(this.delegee.tmpCount + 1));
 
             this.show();
         },
@@ -319,20 +319,20 @@
             this.cont.pane(pnTb => {
                 MDL_table.margin(pnTb);
                 map.each((subCateg, subMap) => {
-                    this.hasAnyName = false;
+                    this.delegee.hasAnyName = false;
                     subMap.each((name, scr) => {
-                        if(this.hasAnyName) return;
-                        this.lastInfoString = UTIL_dragButtonInfoList.getInfoString(name, categ, subCateg);
-                        this.hasAnyName = GLB_param.MODDED || !moddedNames.includes(this.lastInfoString);
+                        if(this.delegee.hasAnyName) return;
+                        this.delegee.lastInfoString = UTIL_dragButtonInfoList.getInfoString(name, categ, subCateg);
+                        this.delegee.hasAnyName = GLB_param.MODDED || !moddedNames.includes(this.delegee.lastInfoString);
                     });
-                    if(this.hasAnyName) {
+                    if(this.delegee.hasAnyName) {
                         if(subCateg !== "uncategorized") {
                             MDL_table.br(pnTb);
                             pnTb.add(UTIL_dragButtonInfoList.getLocalizedCategName(subCateg)).color(Color.lightGray).row();
                         };
                         subMap.each((name, scr) => {
-                            this.lastInfoString = UTIL_dragButtonInfoList.getInfoString(name, categ, subCateg);
-                            if(!GLB_param.MODDED && moddedNames.includes(this.lastInfoString)) return;
+                            this.delegee.lastInfoString = UTIL_dragButtonInfoList.getInfoString(name, categ, subCateg);
+                            if(!GLB_param.MODDED && moddedNames.includes(this.delegee.lastInfoString)) return;
                             MDL_table.btn(
                                 pnTb,
                                 UTIL_dragButtonInfoList.getLocalizedInfoName(name),
@@ -634,17 +634,17 @@
          * @return {void}
          */
         ex_show() {
-            if(this.hasBuilt) {
+            if(this.delegee.hasBuilt) {
                 this.show();
                 return;
             };
             resetDial(this);
 
-            if(this.map.size > 0) {
+            if(this.delegee.map.size > 0) {
                 let lastRc = null, data;
-                this.map.each((blk, rcs) => {
-                    if(!this.modDataMap.containsKey(blk.minfo.mod)) {
-                        this.modDataMap.put(blk.minfo.mod, {
+                this.delegee.map.each((blk, rcs) => {
+                    if(!this.delegee.modDataMap.containsKey(blk.minfo.mod)) {
+                        this.delegee.modDataMap.put(blk.minfo.mod, {
                             rcs: [],
                             icons: [],
                             ttArgs: [],
@@ -652,7 +652,7 @@
                             breakBools: [],
                         });
                     };
-                    data = this.modDataMap.get(blk.minfo.mod);
+                    data = this.delegee.modDataMap.get(blk.minfo.mod);
                     rcs.forEachFast(rc => {
                         data.rcs.push(rc);
                         data.icons.push(rc.altIcon);
@@ -668,7 +668,7 @@
             MDL_table.br(this.cont);
             let pnCell = this.cont.pane(pnTb => {
                 MDL_table.margin(pnTb, 0.5);
-                this.modDataMap.each((mod, data) => {
+                this.delegee.modDataMap.each((mod, data) => {
                     pnTb.table(Styles.none, modCont => {
                         let listTb = new Table();
                         let coll = new Collapser(listTb, true);
@@ -711,7 +711,7 @@
             MDL_table.br(this.cont);
             MDL_table.btnClose(this.buttons, this);
 
-            this.hasBuilt = true;
+            this.delegee.hasBuilt = true;
             this.show();
         },
 
@@ -732,8 +732,16 @@
         w: 36.0,
         /** @type {number} */
         pad: 4.0,
+        /** @type {TextField} */
+        search: null,
+        /** @type {string} */
+        lastText: "SPEC: none",
+        /** @type {Array<UnlockableContent>} */
+        lastCts: [],
         /** @type {ScrollPane} */
         lastPn: null,
+        /** @type {Table} */
+        lastPnTb: null,
         /** @type {number} */
         lastScrollY: 0.0,
         /** @type {UnlockableContent|null} */
@@ -750,23 +758,77 @@
             let icon = isCustomField ?
                 MDL_recipeDict.rcDict.customFieldMap.get(ct).icon :
                 new TextureRegionDrawable(ct.uiIcon);
-            let btn = tb.button(icon, this.w, () => {
-                this.lastScrollY = this.lastPn.getScrollY();
-                this.lastChecked = ct;
+            let btn = tb.button(icon, this.delegee.w, () => {
+                this.delegee.lastScrollY = this.delegee.lastPn.getScrollY();
+                this.delegee.lastChecked = ct;
                 this.hide();
                 fetchDialog("rcDict").self.ex_show(isCustomField ? MDL_recipeDict.getCustomFieldBundle(ct) : ct.localizedName, ct, true);
             })
             .left()
-            .pad(this.pad)
+            .pad(this.delegee.pad)
             .tooltip(isCustomField ? MDL_recipeDict.getCustomFieldBundle(ct) : ct.localizedName)
             .get();
             btn.margin(3.0);
-            btn.setChecked(ct === this.lastChecked);
+            btn.setChecked(ct === this.delegee.lastChecked);
             let btnStyle = btn.getStyle();
             btnStyle.up = Styles.none;
             btnStyle.down = Styles.none;
             btnStyle.over = Styles.flatOver;
             btnStyle.checked = Styles.flatDown;
+        },
+
+
+        /**
+         * @return {void}
+         */
+        ex_buildCts() {
+            this.delegee.lastPnTb.clearChildren();
+
+            MDL_table.margin(this.delegee.lastPnTb);
+            let
+                i = 0,
+                j = 0,
+                colAmt = MDL_ui.getColAmt(this.delegee.w, 0.0, 2),
+                lastCt = null;
+            this.delegee.lastPnTb.table(Tex.whiteui, tb => {
+                tb.left().setColor(GLB_color.darkestGray);
+                MDL_table.margin(tb, 0.5);
+                MDL_recipeDict.rcDict.customFieldMap.each((name, obj) => {
+                    this.self.ex_buildCtBtn(tb, name, true);
+                    if(j % colAmt === colAmt - 1) tb.row();
+                    i++;
+                    j++;
+                });
+                j = -1;
+                tb.row();
+                tb.add("").fontScale(0.85).row();
+                if(this.delegee.lastCts.length === 0) {
+                    MDL_table.textNothing(tb);
+                } else {
+                    this.delegee.lastCts.forEachFast(ct => {
+                        if(lastCt != null && this.self.ex_shouldBreak(ct, lastCt)) {
+                            j = -1;
+                            tb.row();
+                            tb.add("").fontScale(0.85).row();
+                        } else if(j % colAmt === colAmt - 1) {
+                            j = -1;
+                            tb.row();
+                        };
+                        this.self.ex_buildCtBtn(tb, ct, false);
+                        i++;
+                        j++;
+                        lastCt = ct;
+                    }, true);
+                };
+            });
+        },
+
+
+        /**
+         * @return {void}
+         */
+        ex_updateCts() {
+            this.delegee.lastCts.cpy(GLB_varGen.rcDictCts).inSituFilter(ct => !ct.isHidden() && (this.delegee.lastText === "SPEC: none" || MDL_text.checkSearchValid(ct, this.delegee.lastText)));
         },
 
 
@@ -789,49 +851,39 @@
         ex_show() {
             resetDial(this);
 
-            // `TABLE`: list
+            // `TABLE`: search box
             MDL_table.br(this.cont);
-            let pnCell = this.cont.pane(pnTb => {
-                MDL_table.margin(pnTb);
-                let
-                    i = 0,
-                    j = 0,
-                    colAmt = MDL_ui.getColAmt(this.w, 0.0, 2),
-                    lastCt = null;
-                pnTb.table(Tex.whiteui, tb => {
-                    tb.left().setColor(GLB_color.darkestGray);
-                    MDL_table.margin(tb, 0.5);
-                    MDL_recipeDict.rcDict.customFieldMap.each((name, obj) => {
-                        this.self.ex_buildCtBtn(tb, name, true);
-                        if(j % colAmt === colAmt - 1) tb.row();
-                        i++;
-                        j++;
-                    });
-                    j = -1;
-                    tb.row();
-                    MDL_table.br(tb);
-                    GLB_varGen.rcDictCts.filter(ct => !ct.isHidden()).forEachFast(ct => {
-                        if(lastCt != null && this.self.ex_shouldBreak(ct, lastCt)) {
-                            j = -1;
-                            tb.row();
-                            MDL_table.br(tb);
-                        } else if(j % colAmt === colAmt - 1) {
-                            j = -1;
-                            tb.row();
+            this.cont.table(Styles.none, tb1 => {
+                tb1.image(Icon.zoom).padLeft(4.0);
+                this.delegee.search = tb1.field(null, text => {
+                    if(text.endsWith("=")) {
+                        this.delegee.lastText = text.replace(/=/g, "");
+                        if(String.isBlank(this.delegee.lastText)) {
+                            this.delegee.lastText = "SPEC: none";
                         };
-                        this.self.ex_buildCtBtn(tb, ct, false);
-                        i++;
-                        j++;
-                        lastCt = ct;
-                    }, true);
-                });
+                        this.self.ex_updateCts();
+                        this.self.ex_buildCts();
+                    };
+                })
+                .left()
+                .width(MDL_ui.getUiW())
+                .get();
+                this.delegee.search.setMessageText(this.delegee.lastText !== "SPEC: none" ? this.delegee.lastText : "@info.lovec-info-search.name");
+            }).growX().row();
+
+            // `TABLE`: list
+            MDL_table.br(this.cont, 1);
+            this.self.ex_updateCts();
+            let pnCell = this.cont.pane(pnTb => {
+                this.delegee.lastPnTb = pnTb;
+                this.self.ex_buildCts();
             });
             pnCell
             .width(MDL_ui.getUiW())
             .row();
-            this.lastPn = pnCell.get();
+            this.delegee.lastPn = pnCell.get();
             Core.app.post(() => {
-                this.lastPn.setScrollY(this.lastScrollY);
+                this.delegee.lastPn.setScrollY(this.delegee.lastScrollY);
             });
 
             // `TABLE`: buttons

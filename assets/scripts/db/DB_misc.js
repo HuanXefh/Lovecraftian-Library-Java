@@ -288,6 +288,15 @@ const db = {
                     },
                 },
 
+                "lovec-info-recipe-dictionary",
+                {
+                    rowInd: 0,
+                    icon: "lovec-icon-recipe-dictionary",
+                    clickScr: function() {
+                        fetchDialog("rcDictDatabase").self.ex_show();
+                    },
+                },
+
                 "lovec-setting-unit-health",
                 {
                     rowInd: 0,
