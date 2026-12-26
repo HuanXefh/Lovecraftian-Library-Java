@@ -83,7 +83,7 @@
      */
     function comp_ex_findPlaceRestrictTs(blk, contArr, t, rot) {
         return blk.rotate ?
-            SLCPos.getTilesRectRotCenter(contArr, t, blk.delegee.placeRestrictR, blk.size, rot) :
+            SLCPos.getTilesRectRotCenter(contArr, t, blk.delegee.placeRestrictR, rot, blk.size) :
             !blk.delegee.useCircularPlaceRestrict ?
                 SLCPos.getTilesRect(contArr, t, blk.delegee.placeRestrictR, blk.size) :
                 SLCPos.getTilesCircle(contArr, t, blk.delegee.placeRestrictR, blk.size);

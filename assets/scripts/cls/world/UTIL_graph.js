@@ -76,7 +76,7 @@
      */
     UTIL_graph.queueUpdate = function(graph) {
         if(Vars.state.isPaused() || graph == null) return;
-        updateQueue.pushUnique(graph);
+        if(updateQueue.indexOf(graph) === -1) updateQueue.push(graph);
     };
 
 

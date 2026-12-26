@@ -48,6 +48,23 @@ public class SLCPos {
             new Point2(-2, 1), new Point2(-1, 1), new Point2(0, 1), new Point2(1, 1), new Point2(2, 1),
             new Point2(-2, 2), new Point2(-1, 2), new Point2(0, 2), new Point2(1, 2), new Point2(2, 2),
         },
+        {
+            new Point2(-2, -2), new Point2(-1, -2), new Point2(0, -2), new Point2(1, -2), new Point2(2, -2), new Point2(3, -2),
+            new Point2(-2, -1), new Point2(-1, -1), new Point2(0, -1), new Point2(1, -1), new Point2(2, -1), new Point2(3, -1),
+            new Point2(-2, 0), new Point2(-1, 0), new Point2(0, 0), new Point2(1, 0), new Point2(2, 0), new Point2(3, 0),
+            new Point2(-2, 1), new Point2(-1, 1), new Point2(0, 1), new Point2(1, 1), new Point2(2, 1), new Point2(3, 1),
+            new Point2(-2, 2), new Point2(-1, 2), new Point2(0, 2), new Point2(1, 2), new Point2(2, 2), new Point2(3, 2),
+            new Point2(-2, 3), new Point2(-1, 3), new Point2(0, 3), new Point2(1, 3), new Point2(2, 3), new Point2(3, 3),
+        },
+        {
+            new Point2(-3, -3), new Point2(-2, -3), new Point2(-1, -3), new Point2(0, -3), new Point2(1, -3), new Point2(2, -3), new Point2(3, -3),
+            new Point2(-3, -2), new Point2(-2, -2), new Point2(-1, -2), new Point2(0, -2), new Point2(1, -2), new Point2(2, -2), new Point2(3, -2),
+            new Point2(-3, -1), new Point2(-2, -1), new Point2(-1, -1), new Point2(0, -1), new Point2(1, -1), new Point2(2, -1), new Point2(3, -1),
+            new Point2(-3, 0), new Point2(-2, 0), new Point2(-1, 0), new Point2(0, 0), new Point2(1, 0), new Point2(2, 0), new Point2(3, 0),
+            new Point2(-3, 1), new Point2(-2, 1), new Point2(-1, 1), new Point2(0, 1), new Point2(1, 1), new Point2(2, 1), new Point2(3, 1),
+            new Point2(-3, 2), new Point2(-2, 2), new Point2(-1, 2), new Point2(0, 2), new Point2(1, 2), new Point2(2, 2), new Point2(3, 2),
+            new Point2(-3, 3), new Point2(-2, 3), new Point2(-1, 3), new Point2(0, 3), new Point2(1, 3), new Point2(2, 3), new Point2(3, 3),
+        },
     };
 
 
@@ -213,6 +230,7 @@ public class SLCPos {
      */
     public static void eachLinePoint(float x1, float y1, float x2, float y2, Cons3<Float, Float, Float> cons3, float segScl, boolean noStart, boolean noEnd) {
         int segAmt = Mathf.ceil(Mathf.dst(x1, y1, x2, y2) / segScl / 48f);
+        if(segAmt <= 0) return;
         int i = noStart ? 1 : 0;
         int iCap = noEnd ? segAmt : (segAmt + 1);
         float ang = Mathf.angle(x2 - x1, y2 - y1);
@@ -313,7 +331,7 @@ public class SLCPos {
             ax = x1 - rad1 * nx;
             ay = y1 - rad1 * ny;
             bx = inner ? (x2 + rad2 * nx) : (x2 - rad2 * nx);
-            by = inner ? (2 + rad2 * ny) : (y2 - rad2 * ny);
+            by = inner ? (y2 + rad2 * ny) : (y2 - rad2 * ny);
             (i == 0 ? out1_f : out2_f).set(ax, ay);
             (i == 0 ? out1_t : out2_t).set(bx, by);
         };
@@ -398,7 +416,7 @@ public class SLCPos {
                     case 2 -> {px = size / -2; py = i;}
                     case 3 -> {px = i; py = size / -2;}
                 };
-                SLCNativeArray.pushUnique(arr, t.nearby(px, py));
+                SLCNativeArray.pushNonNull(arr, t.nearby(px, py));
                 i++;
             };
         } else {
@@ -409,7 +427,7 @@ public class SLCPos {
                     case 2 -> {px = (size + 1) / -2; py = i;}
                     case 3 -> {px = i; py = (size + 1) / -2;}
                 };
-                SLCNativeArray.pushUnique(arr, t.nearby(px, py));
+                SLCNativeArray.pushNonNull(arr, t.nearby(px, py));
                 i++;
             };
         };
@@ -428,8 +446,12 @@ public class SLCPos {
         Point2[] pons = isInnerEdge ? Edges.getInsideEdges(size) : Edges.getEdges(size);
         int i = 0;
         int iCap = size * 4;
+        Tile ot;
         while(i < iCap) {
-            SLCNativeArray.pushNonNull(arr, t.nearby(pons[i]));
+            ot = t.nearby(pons[i]);
+            if(ot != null && !SLCNativeArray.includes(arr, ot)) {
+                SLCNativeArray.push(arr, ot);
+            };
             i++;
         };
 

@@ -111,7 +111,7 @@
      */
     CLS_contentTemplateParser.prototype.findJsonFis = function() {
         if(this.dirCt.exists()) {
-            this.dirCt.findAll(fi => (fi.extension() === "json") || (fi.extension() === "hjson") && fi.nameWithoutExtension().endsWith(this.targetSuffix)).each(fi => this.jsonFis.push(fi));
+            this.dirCt.findAll(fi => (fi.extension() === "json" || fi.extension() === "hjson") && fi.nameWithoutExtension().endsWith(this.targetSuffix)).each(fi => this.jsonFis.push(fi));
         };
         return this.jsonFis;
     };
