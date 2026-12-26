@@ -1000,7 +1000,7 @@
                                 }).left();
                                 if(data.ctTableF != null) {
                                     let blk = rcDictArr[i];
-                                    MDL_table.tooltip(btnCell, tb => data.ctTableF(tb, blk, ct), MDL_bundle.getTerm("lovec", "recipe-display"));
+                                    MDL_table.tooltip(btnCell, tb => data.ctTableF(tb, blk, ct), MDL_bundle.getTerm("lovec", "temporary-display"));
                                 } else if(data.ctText) {
                                     btnCell.tooltip(data.ctText, true);
                                 } else if(isOtherCustomField) {
@@ -1015,7 +1015,10 @@
                         // `TABLE`: tag icon
                         if(data.icon != null) {
                             let iconCell = tb2.image(Core.atlas.find(data.icon)).left().width(26.0).height(26.0);
-                            if(data.iconCts != null) {
+                            if(data.iconTableF != null) {
+                                let blk = rcDictArr[i];
+                                MDL_table.tooltip(iconCell, ttTb => data.iconTableF(ttTb, blk, ct), MDL_bundle.getTerm("lovec", "temporary-display"));
+                            } else if(data.iconCts != null) {
                                 MDL_table.tooltip(iconCell, ttTb => MDL_table.setCtLi(ttTb, data.iconCts, {size: 40.0}, {colAmt: 4}));
                             };
                         };

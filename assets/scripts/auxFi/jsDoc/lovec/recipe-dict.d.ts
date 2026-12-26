@@ -5,6 +5,8 @@ type RecipeDictionaryData = {
     icon?: string;
     /** Contents displayed in icon tooltip. */
     iconCts?: Array<ContentGn>;
+    /** Table builder for icon tooltip. */
+    iconTableF?: C3Function<Table, Block, UnlockableContent>;
     /** Text following icon. */
     iconText?: string;
     /** An icon button of some content. */

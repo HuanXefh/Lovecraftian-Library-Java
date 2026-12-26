@@ -164,6 +164,57 @@
 
 
     /**
+     * Adds an ammo consumption term.
+     * Should be called strictly after CLIENT LOAD.
+     * @param {BlockGn} blk_gn
+     * @param {ResourceGn} rs_gn
+     * @param {RecipeDictionaryData|unset} [data]
+     * @return {void}
+     */
+    const addAmmoConsTerm = function(blk_gn, rs_gn, data) {
+        if(!rcDict.hasInit) throw new SLCError.RecipeDictionaryUninitializedError();
+
+        let blk = MDL_content.getCt(blk_gn, ContentGetModes.BLK);
+        if(blk == null) return;
+        let rs = MDL_content.getCt(rs_gn, ContentGetModes.RS);
+        if(rs == null) return;
+
+        if(blk instanceof ItemTurret && rs instanceof Item && blk.ammoTypes.containsKey(rs)) {
+            let tmpMap = new ObjectMap();
+            rcDict.cons.item[rs.id].push(
+                blk,
+                1,
+                mergeObj(data, {
+                    icon: "lovec-icon-ammo",
+                    iconTableF: function(tb, blk, ct) {
+                        tmpMap.clear();
+                        tmpMap.put(ct, blk.ammoTypes.get(ct));
+                        StatValues.ammo(tmpMap, blk.name).display(tb);
+                    },
+                    time: Infinity,
+                }),
+            );
+        } else if(blk instanceof LiquidTurret && rs instanceof Liquid) {
+            let tmpMap = new ObjectMap();
+            rcDict.cons.fluid[rs.id].push(
+                blk,
+                1.0,
+                mergeObj(data, {
+                    icon: "lovec-icon-ammo",
+                    iconTableF: function(tb, blk, ct) {
+                        tmpMap.clear();
+                        tmpMap.put(ct, blk.ammoTypes.get(ct));
+                        StatValues.ammo(tmpMap, blk.name).display(tb);
+                    },
+                    time: Infinity,
+                }),
+            );
+        };
+    };
+    exports.addAmmoConsTerm = addAmmoConsTerm;
+
+
+    /**
      * Adds an item production term.
      * Should be called strictly after CLIENT LOAD.
      * @param {BlockGn} blk_gn
@@ -524,7 +575,7 @@
             rcDict.cons.block[blk.id] = [];
             rcDict.prod.block[blk.id] = [];
         });
-        Vars.content.units().each(utp => !utp.internal, utp => {
+        Vars.content.units().each(utp => !utp.internal && !checkSubInsOfTemp(utp, "UNIT_technicalUnit"), utp => {
             rcDict.cons.unit[utp.id] = [];
             rcDict.prod.unit[utp.id] = [];
         });

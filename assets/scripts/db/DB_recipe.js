@@ -45,7 +45,11 @@ const db = {
                 function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     if(!(blk.itemFilter instanceof Array)) return;
                     Vars.content.items().each(item => {
-                        if(blk.itemFilter[item.id]) dictConsItem[item.id].push(blk, 1, mergeObj({icon: MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
+                        if(blk.itemFilter[item.id]) {
+                            blk instanceof ItemTurret ?
+                                MDL_recipeDict.addAmmoConsTerm(blk, item) :
+                                dictConsItem[item.id].push(blk, 1, mergeObj({icon: MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
+                        };
                     });
                 },
 
@@ -59,22 +63,22 @@ const db = {
 
                 ConsumeItemFlammable,
                 function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
-                    Vars.content.items().each(item => item.flammability >= cons.minFlammability, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
+                    Vars.content.items().each(item => cons.minFlammability > 0.0 && item.flammability >= cons.minFlammability, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
                 },
 
                 ConsumeItemExplosive,
                 function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
-                    Vars.content.items().each(item => item.explosiveness >= cons.minExplosiveness, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
+                    Vars.content.items().each(item => cons.minExplosiveness > 0.0 && item.explosiveness >= cons.minExplosiveness, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
                 },
 
                 ConsumeItemRadioactive,
                 function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
-                    Vars.content.items().each(item => item.radioactivity >= cons.minRadioactivity, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
+                    Vars.content.items().each(item => cons.minRadioactivity > 0.0 && item.radioactivity >= cons.minRadioactivity, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
                 },
 
                 ConsumeItemCharged,
                 function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
-                    Vars.content.items().each(item => item.charge >= cons.minCharge, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
+                    Vars.content.items().each(item => cons.minCharge > 0.0 && item.charge >= cons.minCharge, item => dictConsItem[item.id].push(blk, 1, mergeObj(data)));
                 },
 
                 ConsumeItemExplode,
@@ -89,13 +93,18 @@ const db = {
                     if(!(blk.liquidFilter instanceof Array)) return;
                     Vars.content.liquids().each(liq => {
                         if(cons.amount < 0.0001) return;
-                        if(blk.liquidFilter[liq.id]) dictConsFld[liq.id].push(blk, cons.amount, mergeObj({icon: MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
+                        if(blk.liquidFilter[liq.id]) {
+                            blk instanceof LiquidTurret ?
+                                MDL_recipeDict.addAmmoConsTerm(blk, liq) :
+                                dictConsFld[liq.id].push(blk, cons.amount, mergeObj({icon: MDL_cond.isTurret(blk) ? "lovec-icon-ammo" : null}, data));
+                        };
                     });
                 },
 
                 ConsumeLiquid,
                 function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     if(blk instanceof LandingPad) {
+                        if(cons.amount < 0.0001) return;
                         // Why is it not another consumer class...
                         dictConsFld[blk.consumeLiquid.id].push(blk, blk.consumeLiquidAmount / blk.cooldownTime, {});
                     } else {
@@ -123,7 +132,7 @@ const db = {
                 ConsumeLiquidFlammable,
                 function(blk, cons, data, dictConsItem, dictConsFld, dictConsBlk, dictConsUtp) {
                     if(cons.amount < 0.0001) return;
-                    Vars.content.liquids().each(liq => liq.flammability >= cons.minFlammability, liq => dictConsFld[liq.id].push(blk, cons.amount, mergeObj(data)));
+                    Vars.content.liquids().each(liq => cons.minFlammability > 0.0 && liq.flammability >= cons.minFlammability, liq => dictConsFld[liq.id].push(blk, cons.amount, mergeObj(data)));
                 },
 
                 /* <------------------------------ power ------------------------------> */
